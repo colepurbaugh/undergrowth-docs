@@ -60,6 +60,28 @@ seconds and it appears as a node of its own, already wired to the board.
 | <img src="images/hardware/bno08x.png" width="80" alt="BNO08x 9-DoF sensor"> | BNO08x | Heading, roll and pitch | Should work |
 | <img src="images/hardware/gps-breakout.png" width="80" alt="Adafruit Ultimate GPS breakout"> | GPS | Position, speed, course and time | Should work |
 
+## Webcams
+
+Plugged into a computer by USB. A webcam shows up in **+ Add Node** on the
+Nodes page, and **Add** makes it a node, wired to that computer:
+
+```
+Webcam C920 ─USB→ This computer
+```
+
+Its node has a **Camera on** switch, which stops the camera and its microphone
+altogether, and two readings missions can use: **motion**, how much of the
+picture changed, and **sound level**. A camera tile shows its live picture.
+When motion or sound goes over the camera's line, it saves a clip with sound,
+from 5 seconds before to 10 seconds after, at most a minute. Pictures and clips
+stay on the camera's own computer; other computers in its clusters can watch
+them from there.
+
+| | Camera | Status | Notes |
+|---|---|---|---|
+| | Logitech HD Pro Webcam C920 | **Tested** on a Windows 10 PC and a Raspberry Pi Zero 2 W. **Should work** on Linux. | Picture at 640×480, 15 frames a second, and its own microphone. On the Pi it used about 15% of one core. |
+| | Other USB webcams | Should work | Any webcam the computer itself can see. |
+
 ## Bluetooth sensors
 
 These broadcast their readings to anything nearby every few seconds.
