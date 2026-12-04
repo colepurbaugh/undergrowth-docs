@@ -80,6 +80,7 @@ them from there.
 | | Camera | Status | Notes |
 |---|---|---|---|
 | | Logitech HD Pro Webcam C920 | **Tested** on a Windows 10 PC and a Raspberry Pi Zero 2 W. **Should work** on Linux. | Picture at 640×480, 15 frames a second, and its own microphone. On the Pi it used about 15% of one core. |
+| | Logitech Brio 101 | **Tested** on a Windows 10 PC. **Should work** on Linux and a Raspberry Pi. | Picture at 640×480, 15 frames a second, and its own microphone. |
 | | Other USB webcams | Should work | Any webcam the computer itself can see. |
 
 ## Bluetooth sensors
