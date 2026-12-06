@@ -1,44 +1,41 @@
 #!/usr/bin/env bash
 # Gets Undergrowth onto a Linux computer (Ubuntu, Mint or another Debian-based
-# one) in one go. Run it by pasting this line into a terminal:
+# one, on an ordinary PC processor) in one go. Run it by pasting this line into
+# a terminal:
 #
 #   bash -c "$(curl -fsSL https://raw.githubusercontent.com/colepurbaugh/undergrowth-docs/main/get-undergrowth.sh)"
 #
-# It installs git and GitHub's gh tool, logs in to GitHub in the browser,
-# copies the code into ~/undergrowth, and runs its installer, which puts an
-# Undergrowth icon on the desktop. Undergrowth's code is not public, so the
-# GitHub account has to have been added to the repository first.
+# It downloads the newest release from github.com/colepurbaugh/undergrowth-releases
+# into ~/Undergrowth, unpacks it, and runs its installer, which puts an
+# Undergrowth icon on the desktop. No GitHub account is needed. After that,
+# updates come through the Update button on Undergrowth's Data page.
 set -euo pipefail
 
-repo_url="https://github.com/colepurbaugh/undergrowth.git"
-dest="$HOME/undergrowth"
+releases="https://github.com/colepurbaugh/undergrowth-releases/releases/latest/download"
+home="$HOME/Undergrowth"
 
 step() { printf '\n\033[1;32m== %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31m%s\033[0m\n' "$*"; exit 1; }
 
 command -v apt-get >/dev/null || fail "This needs a Debian-based Linux, such as Ubuntu or Mint."
+[[ "$(uname -m)" == x86_64 ]] || fail "This is for an ordinary PC (x86-64). For a Raspberry Pi, a card is made for it instead."
 
-need=()
-for p in git gh curl; do command -v "$p" >/dev/null || need+=("$p"); done
-if ((${#need[@]})); then
-  step "Installing ${need[*]} (it asks for this computer's password; nothing shows while you type it)"
-  sudo apt-get update
-  sudo apt-get install -y "${need[@]}"
+if compgen -G "$home/undergrowth-*/app" >/dev/null; then
+  fail "Undergrowth is already installed in $home. Updates are on its Data page: double-click the Undergrowth icon and open Data."
 fi
 
-if ! gh auth status --hostname github.com >/dev/null 2>&1; then
-  step "Logging in to GitHub"
-  echo "Copy the code it shows, press Enter, and paste the code into the browser page that opens."
-  gh auth login --hostname github.com --git-protocol https --web
-fi
-gh auth setup-git --hostname github.com || true
+step "Finding the newest version"
+version=$(curl -fsSL "$releases/latest.json" | sed -n 's/^  "version": "\([0-9.]*\)",*$/\1/p')
+[[ -n "$version" ]] || fail "Couldn't find the newest version on GitHub. Is this computer on the internet?"
+file="undergrowth-$version-linux-x64.tar.gz"
+echo "Undergrowth $version"
 
-if [[ -d "$dest/.git" ]]; then
-  step "Undergrowth is already in $dest; getting the newest code"
-  git -C "$dest" pull --ff-only
-else
-  step "Copying Undergrowth into $dest"
-  git clone "$repo_url" "$dest" || fail "GitHub didn't hand over the code. Has this GitHub account been added to the Undergrowth repository, and the invite email accepted?"
-fi
+step "Downloading $file (about 85 MB)"
+mkdir -p "$home"
+curl -fL --progress-bar -o "$home/$file" "$releases/$file" || fail "The download didn't finish. Paste the line again to try again."
 
-bash "$dest/linux/install.sh"
+step "Unpacking it into $home"
+tar -xzf "$home/$file" -C "$home"
+rm -f "$home/$file"
+
+bash "$home/undergrowth-$version/app/linux/install.sh"

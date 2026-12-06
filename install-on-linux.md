@@ -1,8 +1,8 @@
 # Installing on Linux
 
 This page puts Undergrowth on a Linux computer, such as Ubuntu or Linux Mint.
-You paste one line, and after that everything is a double-click. It takes
-about half an hour, and the computer needs internet the whole time.
+You paste one line, and after that everything is a double-click. It takes a
+few minutes, and the computer needs internet while it downloads.
 
 Undergrowth hasn't been tried on many Linux computers yet. If something
 doesn't go the way this page says, take a photo of the screen and look under
@@ -10,10 +10,9 @@ doesn't go the way this page says, take a photo of the screen and look under
 
 ## What you need
 
-- A Linux computer with internet.
-- A GitHub account. Undergrowth's code is not public, so ask to be added to
-  the Undergrowth repository first, and accept the invite in the email GitHub
-  sends.
+- A Linux computer with an ordinary PC processor and internet. A Raspberry Pi
+  gets a card made for it instead.
+- Nothing else. No account is needed.
 
 ## Installing
 
@@ -30,47 +29,42 @@ doesn't go the way this page says, take a photo of the screen and look under
    first, then paste the line again.
 3. When it asks for a password, type this computer's password and press
    **Enter**. Nothing shows while you type, which is normal.
-4. When it shows a code like `ABCD-1234`, copy it, press **Enter**, and paste
-   the code into the GitHub page that opens in the browser. Approve, then go
-   back to the terminal.
-5. Wait. It fetches everything it needs, which takes a while. Green lines say
-   what it's doing; yellow warnings are fine. It's done when it says
+4. Wait. It downloads the newest version (about 85 MB) and sets it up. Green
+   lines say what it's doing. It's done when it says
    **Undergrowth is installed**. Close the terminal.
 
-There are now two icons on the desktop and in the applications menu:
-**Undergrowth** and **Update Undergrowth**. On Ubuntu, if a desktop icon
-won't open, right-click it and choose **Allow Launching** once.
+There is now an **Undergrowth** icon on the desktop and in the applications
+menu. On Ubuntu, if the desktop icon won't open, right-click it and choose
+**Allow Launching** once.
 
 ## Using it
 
 Double-click **Undergrowth**. A terminal window opens, and a few seconds later
 Undergrowth opens in the browser at **http://localhost:3001**.
 
-**Leave that terminal window open.** Closing it stops Undergrowth. Your
-records are kept in `~/undergrowth/runtime/` and are still there next time.
-Double-clicking the icon while Undergrowth is already running just opens the
-browser again.
+**Leave that terminal window open.** Closing it stops Undergrowth. Everything
+is kept in the `Undergrowth` folder in your home folder, and is still there
+next time. Double-clicking the icon while Undergrowth is already running just
+opens the browser again.
 
 To look around, follow [A first look around](getting-started.md#a-first-look-around).
 
 ## Getting the newest version
 
-Double-click **Update Undergrowth**. It stops Undergrowth if it's running,
-gets the newest code, and rebuilds it, then says which version you went from
-and to. Press **Enter** to close it, then double-click **Undergrowth** again.
-The version number at the top of every screen should have gone up. Your
-records stay as they are.
+Open the **Data** page. Under *Software* it shows this computer's version and
+the newest one it knows of, from your other Undergrowth computers or from the
+internet. Press **Update**. Undergrowth starts again by itself a moment later,
+and the version at the top of every screen has gone up. Your records stay as
+they are, and **Undo update** goes back if the new version gives trouble.
 
 ## What it set up
 
-- `git`, `gh` (GitHub's tool), `curl`, the build tools, and Node.js, if they
-  weren't there already.
-- The code, in the `undergrowth` folder in your home folder.
+- The `Undergrowth` folder in your home folder, with the version that runs and
+  your records.
 - Permission to use USB boards such as an ESP32, and to listen for Bluetooth
   thermometers. It takes effect after you log out and back in.
-- BlueZ, Linux's Bluetooth service, if it wasn't there already, switched on.
-- The two icons. They run `start.sh` and `update.sh` in
-  `~/undergrowth/linux/`.
+- BlueZ, Linux's Bluetooth service, switched on if it wasn't.
+- The Undergrowth icon.
 
 ## Sharing with a phone or another computer
 
@@ -94,16 +88,20 @@ goes through it.
 
 | What you see | What to do |
 |---|---|
-| *GitHub didn't hand over the code* | Accept the GitHub invite, then paste the line from step 2 again. |
-| The GitHub page says the code is wrong or expired | Paste the line from step 2 again to get a new code. |
-| Red lines mentioning `gyp` or `make` | Paste the line from step 2 again. If it fails the same way, take a photo. |
+| *Couldn't find the newest version on GitHub* | Check the computer is on the internet, then paste the line again. |
+| *The download didn't finish* | Paste the line again. |
+| *This bundle doesn't run on this computer* | It needs Linux from 2022 or newer, such as Ubuntu 22.04 or Mint 21. |
+| *Undergrowth is already installed* | It is. Double-click the icon, and update from the Data page. |
 | The Undergrowth icon opens a text file instead | Right-click it, choose **Allow Launching** (Ubuntu) or **Properties → Permissions → Allow executing** (Mint). |
 | *address already in use* | Undergrowth is already running in another window. Use that one, or close it first. |
 | The browser says it can't connect | Check the Undergrowth terminal window is still open. |
-| *Couldn't get the newest code* when updating | Something in `~/undergrowth` was changed by hand. Take a photo. |
-
-You can always run the installer again by pasting the line from step 2. It
-skips what's already done and keeps your records.
 
 If none of these fit, take a photo of the terminal window and send it to
 whoever set you up.
+
+## Installed before December 2026?
+
+Earlier, this page copied Undergrowth's code into an `undergrowth` folder
+(small *u*) and needed a GitHub account. That copy doesn't update from the
+Data page. Install again with the line above: the new one goes in `Undergrowth` (capital
+*U*), beside the old one, and starts with no records. Run only one at a time.
