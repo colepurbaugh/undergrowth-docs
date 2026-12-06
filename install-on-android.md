@@ -1,12 +1,15 @@
 # Installing on Android
 
+[← Guide](README.md)
+
 This page puts the Undergrowth app on an Android phone or tablet. The app is
 the full Undergrowth, the same as on a computer: it keeps its own records, and
 places itself on the map with the phone's GPS and compass. It takes about ten
 minutes.
 
-Undergrowth isn't in the Play Store yet. You download the app from the
-Undergrowth repository on GitHub, and Android asks you to allow that once.
+Undergrowth isn't in the Play Store yet. You download the app from
+Undergrowth's releases on GitHub, and Android asks you to allow that once. No
+account is needed.
 
 ## What you need
 
@@ -14,28 +17,25 @@ Undergrowth repository on GitHub, and Android asks you to allow that once.
   processor. Nearly every phone made since 2017 has one. See
   [Hardware compatibility](hardware-compatibility.md#phones-and-tablets).
 - About 200 MB free.
-- A GitHub account. Undergrowth's code is not public, so ask to be added to
-  the Undergrowth repository first, and accept the invite in the email GitHub
-  sends.
 
 ## Installing
 
-1. On the phone, open the browser (Chrome, for example) and sign in at
-   **github.com**.
-2. Go to the newest release:
+1. On the phone, open the browser (Chrome, for example) and go to the newest
+   release:
 
-   **https://github.com/colepurbaugh/undergrowth/releases/latest**
+   **https://github.com/colepurbaugh/undergrowth-releases/releases/latest**
 
-3. Under **Assets**, press **undergrowth-3.8.0.apk** (the number is the
-   version, and will be higher later). If the browser asks whether to keep
-   the file, press **Download anyway**.
-4. When it has downloaded, press **Open** in the browser, or find the file in
+2. Under **Assets**, press the file ending in **.apk**, such as
+   **undergrowth-3.11.2.apk** (the number is the version). The other files
+   there are for computers. If the browser asks whether to keep the file,
+   press **Download anyway**.
+3. When it has downloaded, press **Open** in the browser, or find the file in
    the **Files** app under **Downloads**.
-5. Android says the browser isn't allowed to install apps. Press
+4. Android says the browser isn't allowed to install apps. Press
    **Settings**, turn on **Allow from this source**, and go back.
-6. Press **Install**. If Google Play Protect says it doesn't recognise the
+5. Press **Install**. If Google Play Protect says it doesn't recognise the
    app, press **More details**, then **Install anyway**.
-7. Press **Open**.
+6. Press **Open**.
 
 The **Undergrowth** icon is now with the phone's other apps.
 
@@ -45,8 +45,9 @@ The **Undergrowth** icon is now with the phone's other apps.
    using the app**. That's how it puts the phone on the map.
 2. On Android 13 and newer it asks to send **notifications**. Allow it: the
    notification is how Undergrowth keeps running with the screen off.
-3. The map opens. The phone is already a node, named after its model, such
-   as *Pixel 2*, with an arrow pointing where the top of the phone faces.
+3. The **Nodes** page opens. The phone is already a node, named after its
+   model, such as *Pixel 2*. On the **Map** it has an arrow pointing where the
+   top of the phone faces.
 
 To give it your own name, open **⚙**, press **Configure This Node**, and
 change **Map Name**.
@@ -71,26 +72,29 @@ the [Data](data.md) page.
 
 ## Getting the newest version
 
-Download the newest release the same way, from
-**https://github.com/colepurbaugh/undergrowth/releases/latest**, open it, and
-press **Update**. Your records stay as they are. The version number at the
-top of every screen should have gone up.
+Download the newest app the same way, from
+**https://github.com/colepurbaugh/undergrowth-releases/releases/latest**, open
+it, and press **Update**. Your records stay as they are. The version number at
+the top of every screen should have gone up. The [Data](data.md) page's
+**Software** section shows when a newer version is out, but can't install the
+app for you yet.
 
 Don't uninstall the old app first. Updating keeps everything; uninstalling
 doesn't.
 
 ## Sharing with your other computers
 
-The app listens on the phone's Wi-Fi, so computers on the same network find
-it by themselves under **⚙ → Sharing**. See
-[Sharing between computers](sharing.md#adding-a-computer). Undergrowth has no
-login yet, so only use it on your own Wi-Fi or the phone's own hotspot.
+The app listens on the phone's Wi-Fi, so Undergrowth computers on the same
+network find it by themselves: they show in **Nodes**, locked until they're
+introduced. Introduce them from **Nodes → + Add Node**, which puts them in an
+authentication cluster together. Until then they share nothing. See
+[Sharing between computers](sharing.md).
 
 ## If something goes wrong
 
 | What you see | What to do |
 |---|---|
-| GitHub says *404* or *Page not found* | Sign in to github.com on the phone, and check you accepted the invite to the repository. |
+| There's no *.apk* file under **Assets** | Press **Show all assets**. If there still isn't one, go back to the list of releases and use the newest one that has it. |
 | *There was a problem parsing the package* | The download didn't finish, or the phone is older than Android 8. Download it again. |
 | *App not installed* or *conflicts with an existing package* | There's already an Undergrowth app that was signed differently, such as one built on another computer. Don't uninstall it before archiving its records, and ask whoever set you up. |
 | The phone isn't on the map | Android **Settings → Apps → Undergrowth → Permissions → Location**: choose **Allow only while using the app** and **Use precise location**. Then go outside, or near a window. |
@@ -110,9 +114,12 @@ Undergrowth code):
 node android/build-app.mjs --release
 ```
 
-That makes `android/build/undergrowth-<version>.apk`. Attach it to a new
-release on GitHub (**Releases → Draft a new release**), with a tag such as
-`v3.8.0`.
+That makes `android/build/undergrowth-<version>.apk`. Make the computers'
+release first (`release\Make a release.cmd`), then add the app to it:
+
+```
+gh release upload v<version> android/build/undergrowth-<version>.apk --repo colepurbaugh/undergrowth-releases
+```
 
 Every version must be signed with **the same key**,
 `%LOCALAPPDATA%\Android\undergrowth.keystore`. A phone only updates to an app

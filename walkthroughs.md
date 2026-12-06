@@ -3,13 +3,16 @@
 [← Guide](README.md)
 
 Two jobs done from start to finish, with what Undergrowth decides at each step
-and why. Every picture was taken doing exactly these steps in *The whole farm*
-scenario, so you can follow along there without touching your real records.
-For ready-made examples that are already set up, see [Scenarios](scenarios.md).
+and why. You can follow along in *The whole farm* scenario without touching
+your real records. For ready-made examples that are already set up, see
+[Scenarios](scenarios.md).
 
 The examples are a boat and a crab tank, but the steps are the same for any
 project. The tank's thermometer and heater plug could as well be a grow room's
 or a pool's, and the boat could be anything with a GPS.
+
+*The steps are written for Undergrowth 3.11. Some pictures still show the forms
+as they looked before, with the same fields laid out differently.*
 
 1. [A test vessel, a route, and a trip](#1-a-test-vessel-a-route-and-a-trip)
 2. [A new crab tank](#2-a-new-crab-tank)
@@ -23,11 +26,12 @@ oyster basket 2, and move it along by hand to watch the decisions change.
 
 ### Step 1: the GPS
 
-Everything starts as a node. Right-click the water where the boat is and choose
-**＋ Add Node Here**. The coordinates are filled in from where you clicked.
+Everything starts as a node. On the **Map**, right-click the water where the
+boat is and choose **＋ Add Node Here**. The coordinates are filled in from
+where you clicked.
 
-- **Map Name:** Test Skiff GPS · **Node Type:** gps · **Map Icon:** GPS
-- Untick **Show on Map**: we will show the boat, not its parts.
+- **Name:** Test Skiff GPS, with the GPS map icon · **Description:** GPS
+- Under **Map**, untick **Show**: we will show the boat, not its parts.
 
 <img src="images/walkthrough-1-gps.png" width="420" alt="Adding the GPS node">
 
@@ -35,11 +39,12 @@ Everything starts as a node. Right-click the water where the boat is and choose
 
 A vessel is a cluster of parts. On **Clusters**, press **+ Add Cluster**:
 
-- **Map Name:** Test Skiff · **Cluster Type:** vessel · **Map Icon:** Triangle
-- **Position:** press **＋** and tick *Test Skiff GPS*. The boat is now wherever
-  its GPS is.
-- **Keep-out distance:** 40 ft, so other vessels give it room.
-- **Cluster Members:** tick *Test Skiff GPS*. **Show on Map:** ticked.
+- **Name:** Test Skiff, with the triangle map icon.
+- **Description:** a small test boat, with the tag **vessel**.
+- **Members:** *Test Skiff GPS*. The boat is now wherever its GPS is.
+
+Then **Edit / Membership** on *Test Skiff*, and under **Map** set the
+**keep-out distance** to 40 ft, so other vessels give it room.
 
 <img src="images/walkthrough-1-vessel.png" width="420" alt="Adding the vessel cluster">
 
@@ -56,25 +61,28 @@ Right-click three spots up the bay and choose **⌖ Add Waypoint Here** for each
 ### Step 4: the route
 
 A route is a cluster of waypoints. **+ Add Cluster** again: name *Test Route*,
-type **route**, and tick the three waypoints as members.
+the tag **route**, and the three waypoints as members.
 
 <img src="images/walkthrough-1-route.png" width="420" alt="Making the route">
 
-> **Decision note:** the order you tick them in does not matter. Undergrowth
+> **Decision note:** the order you add them in does not matter. Undergrowth
 > joins waypoints with the shortest set of connections, so a line of waypoints
 > becomes a channel and a branching set becomes a branching channel.
 
 ### Step 5: the mission
 
-On **Missions**, leave **When** on *Always* and tick **Advise a vessel the way
-somewhere**. Choose the vessel, where it is going and the route, and press
-**+ Add mission**.
+On **Missions**, press **+ New mission**:
+
+1. **+ Add trigger → Always**.
+2. **+ Add action → Guide a vessel**: the **Vessel** is *Test Skiff*, **Go to**
+   *Oyster basket 2*, **Using route** *Test Route*.
+3. Press **Create mission**.
 
 <img src="images/walkthrough-1-mission-form.png" alt="Starting the mission">
 
 ### Step 6: the trip
 
-Click *Test Skiff*. Its [display](nodes.md#displays) already has a tile for
+On the **Map**, click *Test Skiff*. Its [display](nodes.md#displays) already has a tile for
 each value inside it, including *Position* from *Test Skiff GPS*.
 Tick **Override** on that tile (this is [manual override](manual-override.md),
 standing in for a real GPS), and move the boat along. Each time it moves, the plan is worked out again from where it is
@@ -122,33 +130,37 @@ were written to **Logs** (category *mission*), marked as set by hand:
 
 ## 2. A new crab tank
 
-The crab tank house in *The whole farm* has 10 tanks. We add an eleventh: the tank, its floating
-thermometer and its heater plug, and put it in the tank house.
+The crab tank house in *The whole farm* has 10 tanks. We add an eleventh: the
+tank, its floating thermometer and its heater plug, and put it in the tank
+house.
 
-### Step 1: the tank
+### Step 1: its parts
 
-On **Clusters**, **+ Add Cluster**: name *Crab tank 11*, type **tank**. For its
-position, press **＋** and tick *Crab tanks*: the tank is wherever its
-tank house is. Untick **Show on Map**; the tank house stands for all its tanks.
+On **Nodes**, press **+ Add Node** and, at the bottom, add a node with just a
+name, twice:
 
-<img src="images/walkthrough-2-tank.png" width="420" alt="Adding the tank">
+- *Crab tank 11 thermometer*, the floating pool thermometer;
+- *Crab tank 11 heater plug*, the plug the heater is on.
 
-### Step 2: its parts
-
-On **Nodes**, **+ Add Node**, twice:
-
-- *Crab tank 11 thermometer* (type **sensor**), the floating pool thermometer;
-- *Crab tank 11 heater plug* (type **relay**), the remote plug the heater is on.
-
-For each: position from *Crab tank 11*, **Show on Map** unticked, and under
-**Belongs to Clusters** tick *Crab tank 11*.
+Then **Edit / Membership** on each. Give it a **Description** (*floating
+thermometer*, *heater plug*), and under **Map** untick **Show** and have it
+take its place from *Crab tanks*: it is wherever the tank house is.
 
 <img src="images/walkthrough-2-thermometer.png" width="420" alt="Adding the thermometer">
 
+### Step 2: the tank
+
+On **Clusters**, **+ Add Cluster**: name *Crab tank 11*, the tag **tank**, and
+its two parts as **Members**. The tank is where its members are, so it's at the
+tank house too. Then **Edit / Membership** on it, and under **Map** untick
+**Show**: the tank house stands for all its tanks.
+
+<img src="images/walkthrough-2-tank.png" width="420" alt="Adding the tank">
+
 ### Step 3: into the tank house
 
-On **Clusters**, **Edit / Membership** on *Crab tanks*, and tick
-*Crab tank 11* as a member.
+On **Clusters**, **Edit / Membership** on *Crab tanks*, and add *Crab tank 11*
+under **Members**.
 
 <img src="images/walkthrough-2-tank-house.png" width="420" alt="Adding the tank to the tank house">
 

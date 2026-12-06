@@ -19,7 +19,7 @@ vessel jumps back to where its GPS says it is:
 
 ## How to use it
 
-1. Click something on the map, such as a boat or a tank.
+1. Open something's display: press **▸** beside it on the Nodes or Clusters page, or click it on the map.
 2. In its **Display**, tick **Override** next to the reading you want to set.
 3. Change it:
    - **Position:** drag the marker on the map, or type `latitude, longitude`

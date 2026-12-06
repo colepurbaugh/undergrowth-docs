@@ -1,6 +1,6 @@
 # Clusters
 
-[← Guide](README.md) · [Map](map.md) · [Nodes](nodes.md) · **Clusters** · [Missions](missions.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](README.md) · [Nodes](nodes.md) · **Clusters** · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 ## What a cluster is
 
@@ -26,18 +26,24 @@ heading 300°" instead of listing eight parts.
 ## The Clusters page
 
 **Clusters** in the top bar lists every cluster. It works like the
-[Nodes page](nodes.md#the-nodes-page): search, show on map, edit, archive,
-locate and restore. **Members / Clusters** is how many members each one has.
+[Nodes page](nodes.md#the-nodes-page): search, sort by any column, edit,
+archive, locate and restore. **Members** is how many members each one has.
 
 ![The Clusters page](images/clusters-page.png)
 
-In a cluster's editor, **Cluster Members** has a tick box for every node and
-every other cluster.
+**+ Add Cluster** asks for one thing at a time: a **name** (typed, or
+**Generate** for a made-up one) and map icon, a **description** with tags for
+searching, its **members**, and whether it is locked with
+**authentication**. Members can be nodes or other clusters: the most recent
+are listed, and every one is on a page of its own. Its editor has the same
+sections, plus **Map** and **Radio**, each folded to one line that says what's
+in it.
 
 ## Where a cluster is
 
-A cluster takes its place from some of its members, chosen with **＋** next to
-**Position** in its editor, or has coordinates of its own:
+Under **Map** in its editor, a cluster is either **where its members are** (the
+middle of those that have a place), **at set coordinates** of its own, or **as
+it was**, following the members chosen before:
 
 - a **vessel** is wherever its GPS is, and its other parts follow;
 - a **bed** is the centre of its baskets;
@@ -121,11 +127,13 @@ node](nodes.md#why-everything-starts-as-a-node).
 Sometimes two boats become one: a boat with a failed engine is towed home, or
 a barge is pushed along by a skiff. Undergrowth does this with two edits:
 
-1. **Make the towed boat part of the other.** Open the boat doing the towing,
-   press **Edit**, and tick the towed boat under **Cluster Members**.
-2. **Give the towed boat the other's position.** Open the towed boat, press
-   **Edit**, press **＋** next to **Position**, tick the boat doing the towing,
-   untick the towed boat's own GPS, and save.
+1. **Make the towed boat part of the other.** On **Clusters**, press
+   **Edit / Membership** on the boat doing the towing, and add the towed boat
+   under **Members**.
+2. **Give the towed boat the other's position.** Edit the towed boat's GPS
+   node, and under **Map** have it take its place from the boat doing the
+   towing, instead of from its own GPS readings. The towed boat is where its
+   members are, so it follows.
 
 Now the towed boat goes wherever the other goes. Alerting missions treat it as a
 part of the boat doing the towing, so being alongside doesn't set off a

@@ -58,12 +58,12 @@ Every mission has the same three parts:
 
 | Part | What it is | Examples |
 |---|---|---|
-| **When** | A clock time or a window of time, or a condition on readings. | 6:00 to 18:00. Temperature above 85 °F. Moisture below 30%. |
-| **Do** | One or more actions. | Set or ease a value. Alert a person. Tell a person what to do. Colour a display. |
+| **Triggers** | What it watches: a window of time, or a condition on readings. | 6:00 to 18:00. Temperature above 85 °F. Moisture below 30%. |
+| **Actions** | What it does while in effect. | Set or ease a value. Alert a person. Tell a person what to do. Colour a display. |
 | **Priority** | A number. **1 is the most urgent.** | Harm right now is 1. Normal operation is 2. Displays are 3. |
 
 There are no "safety missions", "schedule missions" or "rescue missions". An
-alarm is a mission whose *do* is "alert", set to priority 1. Ranking jobs
+alarm is a mission whose action is "alert", set to priority 1. Ranking jobs
 like this is how a colony game sets work priorities. You don't give each
 worker a contingency plan. You say "putting out fires before farming".
 
@@ -164,7 +164,7 @@ someone."
 
 ## Example: a greenhouse
 
-| Mission | Priority | When | Do |
+| Mission | Priority | Triggers | Actions |
 |---|---|---|---|
 | Overheat | 1 | Temperature above the safe limit | Lights off, fans on, alert |
 | Over-watered | 1 | Moisture above 70% | Pumps off, alert |
@@ -184,12 +184,13 @@ Nothing in it needs a position, and no mission refers to another.
 | How each thing is connected, hop by hop | Built. A board says what is plugged into it, people say how hand-added things are wired, and the last hop comes from sharing. |
 | Every reading shows its age | Built |
 | Positions optional | Built. Displays open from the Nodes and Clusters lists, so nothing needs the map. |
-| One kind of mission: when, do, priority | Built. *When* can be always, between two times of day, a reading out of range, too close to a keep-out, or a sensor gone quiet. *Do* can be set a control, alert people or advise a vessel the way. |
-| Clock times as a *when* | Built: between two times of day, past midnight too. A reading, a keep-out or a silent sensor can also be limited to a time of day: "between 06:00 and 18:00, the light is below 50 lux". |
-| Priorities choosing between missions | Built. For each control, the most urgent mission in effect gets it; at the same priority, the one in effect first, with the clash written to Logs. |
+| One kind of mission: triggers, actions, priority | Built. A trigger can be always, a time of day, a reading above or below a limit, near a keep-out, or a sensor gone quiet, and triggers combine as *any of* or *all of*, or a rule of your own. An action can switch or set something, alert people or guide a vessel. Each mission has a page of its own. |
+| Clock times as a trigger | Built: between two times of day, past midnight too. A reading, a keep-out or a silent sensor can also be limited to a time of day: "between 06:00 and 18:00, the light is below 50 lux". |
+| Priorities choosing between missions | Built. For each control, the most urgent mission in effect gets it; at the same priority, the one in effect first, with the clash written to Logs. The computer a control belongs to decides, between its own missions and other computers'. |
 | The control node choosing and sending commands | Built. A command goes out once, when the decision changes, including to a device another computer owns, such as an ESP32's light. |
 | Easing, confirmations | Built, for commands from missions and from people: a number eases as one message, and a device can confirm each command. |
-| "For 1 minute" in a *do* | Planned. Today a pump runs while its mission is in effect. |
+| Putting a control back | Built. When its triggers stop, a mission turns a control back to what it was, or leaves it, whichever its action says. |
+| "For 1 minute" in an action | Planned. Today a pump runs while its mission is in effect. |
 | One display of tiles per node and cluster, the same on the map, in the lists and on every computer | Built. ▸ opens it under its row in the Nodes and Clusters lists, and things inside a cluster open inside its display. A Raspberry Pi shows its pin header on top, and a cluster its members. Displays arranged before tiles kept what they showed. |
 | Colour missions | Planned. Today, only alerts colour things red. |
 | Time zone shown | Built. The clock in the top bar shows the Undergrowth computer's time zone, the one clock times in missions use. |

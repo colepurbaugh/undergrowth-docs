@@ -44,19 +44,30 @@ arrives by two routes is only stored once.
 ## Adding a computer
 
 Two computers share only once they have been introduced into the same cluster
-with authentication turned on. On one of them, open **Nodes → + Add Node**:
-anything running Undergrowth nearby shows up under **Scanning…**, found on
-Wi-Fi or over USB, even on a phone hotspot where addresses change every time.
-Tick how to reach it, press **Add**, and check that both screens show the same
-six-digit number. [Let them trust each other](setup-greenhouse.md#4-let-them-trust-each-other)
+with authentication turned on. Undergrowth computers this one can reach show
+at the top of **Nodes** with a 🔒, marked *Not joined*, found on Wi-Fi or over
+USB, even on a phone hotspot where addresses change every time. Press **Join**
+on its row (or find it under **Scanning…** in **+ Add Node**), and check that
+both screens show the same six-digit number.
+[Let them trust each other](setup-greenhouse.md#4-let-them-trust-each-other)
 goes through it step by step.
+
+Adding a computer as a node and adding it to a cluster are different things:
+it shows in Nodes as soon as it can be reached, but shares nothing until it
+has joined.
 
 **⚙ → Sharing** then lists every computer this one shares with, and whether
 each is up to date or why it can't be reached. Anything on the network that
 hasn't been introduced gets this computer's hello and nothing else.
 
-A computer only shares with others if it is listening on the network: start
-its node service with `UG_HOST=0.0.0.0`.
+A computer only shares with others if it is listening on the network. A Pi
+and the Android app always are. A Linux or Windows computer needs the setting
+`UG_HOST=0.0.0.0`: see [Installing on Linux](install-on-linux.md#sharing-with-a-phone-or-another-computer)
+or [Installing on Windows](install-on-windows.md#sharing-with-a-phone-or-another-computer).
+
+Missions can switch things on another computer in the cluster, and that
+computer decides between all the missions that want them. See
+[Missions on more than one computer](missions.md#missions-on-more-than-one-computer).
 
 While a screen is in a [scenario](scenarios.md), **⚙** says sharing
 is off. Nothing in a scenario is shared, but the real records on that same
@@ -185,10 +196,11 @@ starts puts it into boot mode.
 - The Pi side of the USB link to an ESP32. For now the board shares over Wi-Fi.
 - Setting the clock from GPS. At sea there is no internet time, and the board
   doesn't record readings until its clock is set.
-- Adding nodes and Bluetooth sensors, or Wi-Fi details for new boards, from a
-  screen on another device. For now they are done on the computer itself.
+- Giving a new board its Wi-Fi details from a screen on another device. It's
+  done over USB, on the computer the board is plugged into.
 - Screens for the board's own page: any browser nearby can still open it and
   change things on it.
-- Sharing missions between computers.
+- Changing a mission from another computer. A mission can switch things on
+  other computers, but it is edited on the computer that runs it.
 - Calibrating the motion sensor. For now it has to lie flat with its arrow
   toward the bow.

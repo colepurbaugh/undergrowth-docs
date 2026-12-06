@@ -1,6 +1,6 @@
 # Scenarios
 
-[← Guide](README.md) · [Map](map.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · **Scenarios** · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · **Scenarios** · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 A scenario is a small, ready-made example to try things on. Open
 **Scenarios** in the top bar and press **Start** on one. Undergrowth sets it
@@ -117,7 +117,7 @@ the grow light, and its red LED for the fan.
 Each sensor's display shows how it's connected: the sensor, I2C to the board,
 Wi-Fi to the Pi. Four missions run the greenhouse:
 
-| Mission | Priority | When | Do |
+| Mission | Priority | Triggers | Actions |
 |---|---|---|---|
 | Lights on | 2 | 06:00 to 20:00 | Ease the grow light to 80 % over 30 minutes |
 | Lights off | 2 | 20:00 to 06:00 | Ease the grow light to 0 % over 30 minutes |
@@ -128,7 +128,7 @@ You set the temperature by hand to 90 °F. *Overheat* takes the grow light and
 the fan, and the lights mission shows it is overruled. At 80 °F the lights come
 back and the fan stays on. At 70 °F the fan goes off.
 
-More on this: [Setting a control](missions.md#setting-a-control),
+More on this: [Setting a control](missions.md#switching-and-setting-things),
 [How it's connected](nodes.md#how-its-connected).
 
 ## The whole farm

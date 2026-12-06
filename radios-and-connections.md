@@ -40,7 +40,7 @@ linked by more than one kind, the lines run side by side.
 
 ## Making something a radio
 
-Open the node in the editor (**+ Add Node**, or **Edit** on the Nodes page) and
+Open the node's editor (**Edit / Membership** on the Nodes page), and under **Radio**
 choose its **Kind of radio**. That is all it takes for it to appear on the map
 with its circle and with dotted lines to the radios of the same kind it can
 reach.

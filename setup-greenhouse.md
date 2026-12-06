@@ -42,7 +42,6 @@ step could be simpler, write it down: see
 | A Linux computer, such as a small PC like an Intel NUC, with Linux Mint | It needs **Bluetooth**, a power socket, and internet. It stays on. |
 | An Android tablet, Android 8 or newer | See [Installing on Android](install-on-android.md#what-you-need). |
 | Two Govee H5075 thermometers | One per grow room. Fresh AAA batteries, and spares. |
-| A GitHub account for the computer, and one signed in on the tablet | Each has to be added to the Undergrowth repository first, with the invite accepted. |
 | The greenhouse's Wi-Fi name and password | The computer and tablet must be on the same Wi-Fi. |
 | A trusted thermometer | To check the Govees read about right. |
 
@@ -70,7 +69,7 @@ Agree with the grower before the visit:
 
 5. **Log out and back in once**, so the permission to use Bluetooth takes
    effect.
-6. Once the map is open (after the next part), name it: **⚙ → Configure
+6. Once Undergrowth is open (after the next part), name it: **⚙ → Configure
    This Node**, **Map Name** *Greenhouse PC*.
 
 ### Starting with the computer
@@ -87,7 +86,7 @@ cat > ~/.config/systemd/user/undergrowth.service <<'EOF'
 Description=Undergrowth
 
 [Service]
-ExecStart=/bin/bash %h/undergrowth/linux/start.sh
+ExecStart=/bin/bash %h/Undergrowth/start.sh
 Restart=on-failure
 RestartSec=10
 
@@ -102,7 +101,7 @@ sudo loginctl enable-linger $USER
 The last line asks for the computer's password. It lets the service run
 before anyone logs in.
 
-- The **Undergrowth** icon now just opens the map in the browser.
+- The **Undergrowth** icon now just opens Undergrowth in the browser.
 - To see what it's doing: `journalctl --user -u undergrowth -f` (Ctrl + C to
   stop watching).
 - To stop or start it by hand: `systemctl --user stop undergrowth`, or
@@ -112,11 +111,11 @@ Also in **System Settings → Power Management**: *Suspend when inactive*
 **Never**, on AC power. And in the computer's BIOS (press **F2** while it
 starts, on a NUC): *After Power Failure* → **Power On**.
 
-Double-click **Undergrowth** to open the map, and name the computer as in
+Double-click **Undergrowth** to open it, and name the computer as in
 step 6 above.
 
 Test it: pull the power cord, plug it back in, and don't touch anything. After
-a minute or two, the map should open from the **Undergrowth** icon.
+a minute or two, Undergrowth should open from the **Undergrowth** icon.
 
 ### Bluetooth
 
@@ -305,21 +304,16 @@ graph should have no gaps overnight.
 - [ ] The install report is saved.
 - [ ] The grower knows: the app has to be open on the tablet; nobody is
       texted; new batteries when the battery alert comes up.
-- [ ] Note down the computer's address (`hostname -I`), its login, and which
-      GitHub accounts are on it, and leave a copy with the grower.
+- [ ] Note down the computer's address (`hostname -I`) and its login, and
+      leave a copy with the grower.
 
 ## Afterwards
 
-To update the computer, in a terminal:
-
-```bash
-systemctl --user stop undergrowth && bash ~/undergrowth/linux/update.sh; systemctl --user start undergrowth
-```
-
-Don't use the **Update Undergrowth** icon while the service is set up: the
-service would start Undergrowth again halfway through the update. Then update
-the tablet's app the same way it was installed. Do the computer first.
-Nothing needs to be set up again.
+To update the computer, open **Data** on it (or on the tablet) and press
+**Update** under *Software*: see [Updates](updates.md). The service keeps
+running, and Undergrowth starts again on the new version by itself. Then update
+the tablet's app the same way it was installed. Nothing needs to be set up
+again.
 
 ## Problems and ideas
 
@@ -355,8 +349,5 @@ and [Installing on Android](install-on-android.md#if-something-goes-wrong).
 
 - Hearing the thermometers on the tablet. The computer does the listening.
 - Texting or emailing someone when an alert comes up.
-- Opening the computer's map in another device's web browser. For now, a
-  tablet or phone runs the app and joins the authentication cluster.
-- Missions shared between nodes.
 - The service set up by the installer. For now it's the block in
   [Starting with the computer](#starting-with-the-computer).

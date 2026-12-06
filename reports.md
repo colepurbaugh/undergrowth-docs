@@ -1,6 +1,6 @@
 # Reports
 
-[← Guide](README.md) · [Map](map.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · **Reports**
+[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · **Reports**
 
 The **Reports** page makes Letter-size pages (8.5 × 11 in) that fill
 themselves in from the readings and logs. A report is live: it fills in when

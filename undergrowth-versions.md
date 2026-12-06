@@ -7,49 +7,73 @@ them, not for any job they do. One release number covers all three.
 
 | Edition | What you can open | Runs on |
 |---|---|---|
-| **Undergrowth** | The full dashboard: map, nodes, clusters, missions, scenarios, graphs, logs, data, reports | A PC or a Raspberry Pi |
+| **Undergrowth** | The full dashboard: nodes, clusters, missions, map, scenarios, graphs, logs, data, reports | A Windows or Linux computer, a Raspberry Pi, or an Android phone or tablet |
 | **Undergrowth Lite** | A plain status page: its readings, what is plugged into it, when it last shared, and a link to the map | A small board with Wi-Fi, such as an ESP32-S3 |
 | **Undergrowth Micro** | No web page at all. It shows up as a node in Undergrowth, with how it's connected. | A microcontroller with no Wi-Fi |
 
 Each one says which it is:
 
 - **Undergrowth** shows its version beside the name in the top bar. Hover it to
-  see what it's running on, such as *Undergrowth 3.10.0 · Windows PC*.
+  see what it's running on, such as *Undergrowth 3.11.2 · Windows PC*.
 - **Undergrowth Lite** shows it at the top of its page, at the bottom right of
   its screen, and full-screen for a moment when it starts. Its page says the
   map is elsewhere, and once a computer running Undergrowth has connected, it
   links to that computer's map.
-- **Settings → Sharing** in Undergrowth lists every computer it shares with,
-  and which edition and version each one runs.
+- The **Data** page lists every Undergrowth computer in your clusters,
+  with the version each one runs, and the Undergrowth computers you can reach show in **Nodes**.
 
 Computers share with each other as long as they speak the same sharing
 protocol (see [Sharing between computers](sharing.md)), whatever their
 editions and versions.
 
-## Current version: 3.10.0
+## Current version: 3.11.2
 
-*22 November 2026*
+*5 December 2026*
 
 | Edition | Version | Status |
 |---|---|---|
-| Undergrowth | 3.10.0 | In use |
+| Undergrowth | 3.11.2 | In use |
 | Undergrowth Lite | 3.9.0 | Built, for the ESP32-S3 Feathers (nothing new for Lite since) |
 | Undergrowth Micro | — | Not built yet |
 
-New in 3.10.0:
+New in 3.11 (3.11.0 on 4 December, 3.11.1 and 3.11.2 on 4 and 5 December):
 
-- **Screens.** A phone, tablet or laptop with nothing installed can use an
-  Undergrowth computer's dashboard in its web browser, once it is let in from
-  **⚙ → Screens**, either to change things or to look only. A look-only screen
-  sees everything and changes nothing. The first screen on a Pi is let in with
-  the setup code on its card. Anything changed from a screen is logged with its
-  name. See [Letting a screen in](sharing.md#letting-a-screen-in).
+- **Updates.** New versions pass between your computers with no internet, or
+  come from GitHub once a day, and are installed with **Update** or
+  **Update all** on the Data page, with **Undo update** to go back. Only
+  versions signed by Undergrowth's developer are taken. See [Updates](updates.md).
+- **Installing with no account.** Releases are public, so Linux and Windows
+  install by pasting one line, and the Android app is a plain download. See
+  [Getting Undergrowth](README.md#getting-undergrowth).
+- **A page for each mission**, with its triggers, actions, logic, connections
+  and logs. An action that switches something can **turn it back** when the
+  triggers stop. See [Missions](missions.md).
+- **Missions on more than one computer.** A mission can switch something that
+  belongs to another computer, and that computer decides between all the
+  missions that want it, by priority. See
+  [Missions on more than one computer](missions.md#missions-on-more-than-one-computer).
+- **Other Undergrowth computers** you can reach show in **Nodes**, locked
+  until they join one of your authentication clusters.
+- **Undergrowth opens on Nodes**, not the map. The Nodes and Clusters tables
+  sort by any column; a node's *type* is now its **Description**, with tags.
+- **More devices as nodes:** USB relays, Wi-Fi plugs (Tuya), and radio sticks,
+  which hear pool floats with no gateway. A Raspberry Pi is first in
+  **+ Add Node**, with the steps from a blank card.
+- **Bluetooth sensors** can be added from a screen that's let in to change
+  things.
 
 <div style="page-break-after: always"></div>
 
 ---
 
 ## Earlier versions
+
+**3.10.0** · *22 November 2026* · Screens: a phone, tablet or laptop with
+nothing installed can use an Undergrowth computer's dashboard in its web
+browser, once it is let in from **⚙ → Screens**, either to change things or to
+look only. The first screen on a Pi is let in with the setup code on its card.
+Anything changed from a screen is logged with its name. See
+[Letting a screen in](sharing.md#letting-a-screen-in).
 
 **3.9.0** · *21 November 2026* · Trust between nodes: every node has its own
 key, joins a cluster with authentication turned on by being introduced (over

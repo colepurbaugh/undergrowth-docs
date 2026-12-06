@@ -1,13 +1,21 @@
 # Data
 
-[← Guide](README.md) · [Map](map.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · **Data** · [Reports](reports.md)
+[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · **Data** · [Reports](reports.md)
 
-The **Data** page shows how much room Undergrowth takes on this computer, what
-it keeps, and the archives it has made.
+The **Data** page shows which version of Undergrowth this computer runs, how
+much room Undergrowth takes, what it keeps, and the archives it has made. Each
+section folds away with its heading, and says the gist beside it, so the page
+can be read folded.
 
 ![The Data page: drive, databases and the archive controls](images/data-page.png)
 
-## How much room
+## Software
+
+This computer's version, the newest signed version seen, and every Undergrowth
+computer in your clusters with its version. **Update**, **Update all** and
+**Undo update** are here. See [Updates](updates.md).
+
+## Space
 
 Along the top:
 
@@ -21,25 +29,29 @@ Below that, each part on its own:
 
 | Part | What it holds |
 |---|---|
-| **data.db** | Readings, logs, and the weather and tide answers. Part of it may be waiting to be merged into the file; SQLite does that by itself. |
+| **data.db** | Readings, logs, and the weather and tide answers. |
 | **config.db** | Nodes, clusters, missions, graphs and settings. |
 | **Archives** | The zips made by archiving, listed further down. |
 | **Unzipped for graphs** | Archives a graph has reached into. They are kept unzipped so the next graph is quick, and **Clear** removes them; they are unzipped again when needed. |
 | **Scenario copy** | The databases of the scenario on the [Scenarios](scenarios.md) page, if one is running. |
+| **Video clips** | Clips saved from webcams. |
+| **Helper programs** | Programs it uses to talk to radios and Bluetooth. Not data, so never deleted here. |
+| **Updates** | Newer versions of Undergrowth, kept to install or to pass on to your other computers. |
+| **Other** | Anything else in Undergrowth's folder. |
 
 **Disk free**, **Data size**, **Config size** and **Archive size** are also
 recorded every 10 minutes as readings of this computer's own node. Draw them
 on [Graphs](graphs.md), or have a [mission](missions.md) raise an alert when
 disk free drops below a number you choose.
 
-## Archiving
+## Archive
 
 Archiving moves old readings, logs and weather answers out of data.db into a
 zip in the `archives` folder beside it, named by the day, such as
 `data-2026-11-10.zip`.
 
-1. Say how many days to keep in data.db. Everything older goes into the zip.
-   0 archives everything.
+1. Say how many days to keep in data.db (**Keep the last … days**). Everything
+   older goes into the zip. 0 archives everything.
 2. Press **Archive now**, or choose to archive automatically every day, every
    Monday, or on the 1st of each month, at a time you pick, and press **Save**.
 
@@ -64,21 +76,38 @@ When a graph's range reaches back into an archive, [Graphs](graphs.md) unzips
 it once and reads it along with data.db. The graph says which archives it
 used. The Logs page does not show archived entries yet.
 
-## Choosing what to store
+## Readings and video
 
-Every reading and every log category has a **Store** box, ticked to start
-with.
+Every reading has a **Store** box, ticked to start with. Readings are listed
+largest first, with how many there are, how many arrive a day, how much room
+they take, and the oldest and newest. Search to find one.
 
-- **Readings** are listed largest first, with how many there are, how many
-  arrive a day, how much room they take, and the oldest and newest. Search to
-  find one. Untick a reading to stop keeping its history: its newest reading
-  is still kept, so the map and missions keep working, and what was already
-  recorded stays until it is archived.
-- **Logs** are listed by category. Untick one to stop writing its entries.
-  Alerts still go out and missions still act; only the record of it is not
-  kept. Safety and configuration ask first (⚠), because they are the record
-  of what went wrong and who changed what, and Restore on the
-  [Logs](logs.md) page relies on configuration entries.
+Untick a reading to stop keeping its history: its newest reading is still
+kept, so the map and missions keep working, and what was already recorded
+stays until it is archived or deleted.
 
-Weather and tide answers are always kept until archived, because the
-conditions bar falls back on them when the internet is out.
+## Logs
+
+Every log category has a **Store** box too. Untick one to stop writing its
+entries. Alerts still go out and missions still act; only the record of it is
+not kept. Safety and configuration ask first (⚠), because they are the record
+of what went wrong and who changed what, and Restore on the [Logs](logs.md)
+page relies on configuration entries.
+
+## Weather and tide answers
+
+The answers from NOAA and the National Weather Service. They are always kept
+until archived, because the conditions bar falls back on them when the
+internet is out.
+
+## Deleting
+
+Archives, readings and video, logs, and weather answers each have a
+**Delete** button beside their heading, under a cover. **Nuke it all**, at the
+bottom, deletes all of them at once. Nodes, clusters, missions, graphs,
+displays and settings are never deleted here.
+
+Deleting can't be undone, so it takes three steps: lift the cover (it drops
+again after a few seconds), read what will go and tick that it can't be
+undone, then type the words it asks for. Archive first if you might want any of
+it later.

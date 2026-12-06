@@ -18,11 +18,12 @@ reports. See [Undergrowth versions](undergrowth-versions.md) for the editions.
 
 | Computer | Status | Notes |
 |---|---|---|
-| Windows 10 PC | Tested | Where Undergrowth is built. Hears Bluetooth sensors by itself. |
-| Linux Mint | Tested | Installed by following [Installing on Linux](install-on-linux.md). |
+| Windows 10 PC | Tested | Where Undergrowth is built. Hears Bluetooth sensors by itself. See [Installing on Windows](install-on-windows.md). |
+| Linux Mint | Tested | On two computers, installed by following [Installing on Linux](install-on-linux.md). One has been updated from the Data page. |
 | Ubuntu, and other Linux computers like it | Should work | The same steps as Linux Mint. |
 | Windows 11 PC | Should work | |
-| Raspberry Pi 4 | Planned | A computer of its own for a shed, a greenhouse or a boat, with its own records and radios. |
+| Raspberry Pi 4 | Tested | A computer of its own for a shed, a greenhouse or a boat, with its own records and radios. Its memory card is made on a Windows PC with Undergrowth already on it, and it updates from the Data page. Needs a proper power supply: the official 5 V 3 A one, or a USB-C PD adapter. |
+| Raspberry Pi Zero 2 W | Tested | The same card. Small and slow: fine for a few sensors and a radio stick. |
 | Mac | Not tried | |
 
 ## Phones and tablets
@@ -154,3 +155,36 @@ within seconds of the float taking it, and the gateway's clock stayed right.
 The battery reading is the one byte that looks like battery: it reads 100 %
 on new batteries, and hasn't been seen lower yet. Not tried yet: whether the
 gateway goes back to broadcasting by itself after a power cut with no Wi-Fi.
+
+## Radio sticks
+
+A software-defined radio stick plugged in by USB listens on 433 MHz, where many
+outdoor thermometers, weather stations and pool floats talk. Undergrowth listens
+through rtl_433, which knows about 250 kinds of sensor. Each sensor it hears
+shows up in **+ Add Node** and can be added as a node, and the stick's own
+display shows how busy the airwaves are.
+
+It also hears GoveeLife pool floats directly, so they need **no gateway**. A
+float heard by both a radio stick and a gateway is recorded once.
+
+| | Stick | Status | Notes |
+|---|---|---|---|
+| | NESDR SMArTee v5 (RTL-SDR) | **Tested** on a Windows PC and a Raspberry Pi. **Should work** on Linux. | On Windows it needs the WinUSB driver once, put on with Zadig. rtl_433 comes with the Pi's card. |
+| | Other RTL-SDR sticks | Should work | The same chip. |
+
+## Zigbee sticks
+
+| | Stick | Status | Notes |
+|---|---|---|---|
+| | SONOFF Dongle Plus MG24 (EmberZNet firmware) | **Tested** on a Windows PC | Listens only, for now: how busy each Zigbee channel is, and which Zigbee networks are nearby. Joining Zigbee devices to it is planned. |
+
+## Switches
+
+Things Undergrowth switches on and off, for a heater, a pump, a fan or a light.
+Each one is a node with an on/off control that missions and people can use.
+
+| | Switch | Status | Notes |
+|---|---|---|---|
+| | LCUS-1 USB relay (one relay, CH340 chip) | **Tested** on a Windows PC | Plugged in by USB. Nothing is sent to it until you say in **+ Add Node** that it's a relay, because the same chip is in many other gadgets. It can't report whether it's on, and has no serial number, so it's known by the USB socket it's in: keep it in the same one. |
+| | Gosund WP3 Wi-Fi plug (Tuya inside) | **Tested** on a Windows PC, with three plugs | Switched over your own Wi-Fi, with no app or cloud once it's set up. Setting one up needs Tuya's Smart Life app and a free Tuya developer account once, to read the plug's key: **+ Add Node** goes through it step by step. Close Smart Life on the phone before adding a plug, or it keeps the plug to itself. |
+| | Other Tuya Wi-Fi plugs | Should work | The same way, if they use Tuya's protocol 3.3. |

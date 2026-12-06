@@ -1,6 +1,6 @@
 # Nodes
 
-[← Guide](README.md) · [Map](map.md) · **Nodes** · [Clusters](clusters.md) · [Missions](missions.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](README.md) · **Nodes** · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 ## What a node is
 
@@ -20,8 +20,8 @@ A node has:
   battery. A heater plug can be switched on and off, and reports how much power
   it is drawing.
 
-That's all a node is. Its *type* (gps, relay, keep-out, port…) is a word to help
-people, not a set of rules. Any node can have any values, much like a part with
+That's all a node is. Its *description* ("a GPS", "a relay", "a keep-out") and
+tags are words to help people, not a set of rules. Any node can have any values, much like a part with
 inputs and outputs that you wire up however the job needs.
 
 ### Why everything starts as a node
@@ -73,41 +73,61 @@ else plugged into it.
 
 ## The Nodes page
 
-**Nodes** in the top bar lists every node, whether it is on the map or hidden
-inside something else.
+Undergrowth opens on **Nodes**. It lists every node, whether it is on the map
+or hidden inside something else.
 
 ![The Nodes page, searching for Big Toot's parts](images/nodes-page.png)
 
-- **Search** by name, type or ID. Here, searching *Big Toot* finds the boat's
+- **Search** by name, description or ID. Searching *Big Toot* finds the boat's
   parts: its GPS, radios, computer, latch, motor controller and so on.
-- **Position** says whether its place is known: *✓ Ready*, *⚠ Partial* (some
-  of what it takes its place from is missing; hover for why) or *—
-  Unavailable*.
-- **Show on Map**: tick or untick, then press **Save Map Visibility**. Parts
-  inside a boat or a tank are usually hidden, so the map shows the boat, not
-  its bolts.
-- **Members / Clusters** is how many clusters the node belongs to.
+- **Name**, **Description**, **ID** and **Clusters** (how many clusters it's
+  in). Press a column's heading to sort by it, and again to turn it around.
 - **Edit / Membership** opens its editor, **Archive** puts it away, and
   **Locate** shows it on the map.
 - **Show Archived** brings archived nodes back into the list, with **Restore**.
 - **▸** beside a name opens its [display](#displays) underneath, the same
   one the map shows.
 
-**+ Add Node** makes a new one. It starts by scanning: boards plugged in by USB
-or heard on Wi-Fi, and Bluetooth sensors in range, in one list, each with
-**Add**. Only what isn't added yet is listed.
+### Other Undergrowth computers
+
+Undergrowth computers this one can reach, on the same Wi-Fi or by USB, are
+listed at the top with a 🔒, marked **Not joined**. Nothing on one can be seen
+or changed from here until it joins one of your
+[authentication clusters](sharing.md): **Join** on its row does that, with the
+same six-digit number on both screens. **▸** says which version it runs and
+how it's reached. Once it has joined, it says *Joined · on its way* until its
+records arrive.
+
+## Adding a node
+
+**+ Add Node** starts by scanning: boards plugged in by USB or heard on Wi-Fi,
+Bluetooth sensors in range, and devices heard by a radio stick, in one list,
+each with **Add**. Only what isn't added yet is listed.
 
 Beside each name are the ways to reach it: a USB, Wi-Fi or Bluetooth icon, or
 a short name such as I2C where there's no icon. Green means it's used, grey
 means it isn't. When there's a choice, press an icon to use it (it turns
-green) or press it again to stop. Something with only one way to reach it has
-that one green already.
+green) or press it again to stop.
 
-The one exception is a board that is added but that nothing has come from
-yet. It stays, marked *Added · nothing from it reaches this computer yet*,
-with **Change** to choose Wi-Fi. Anything else is **Custom node**, described
-by hand. On the map, right-clicking a spot adds a node there, with its
-coordinates already filled in.
+Below the scan, **Adding nodes to Undergrowth** lists the hardware Undergrowth
+knows, each with the steps that make it show up in the scan by itself:
+
+- a **Raspberry Pi**, from a blank memory card;
+- **another Undergrowth computer**;
+- an **Undergrowth Micro board**;
+- a **USB webcam**;
+- a **Govee Bluetooth thermometer** and a **GoveeLife pool thermometer**;
+- a **radio stick (RTL-SDR)**, which hears pool floats and other sensors on
+  their own radio, with no gateway;
+- a **Zigbee stick**;
+- a **USB relay**, which switches one thing on and off;
+- a **Wi-Fi smart plug (Tuya)**, switched over your own Wi-Fi. Tuya's app is
+  needed once, to read its key, and never after.
+
+Anything else can be added with just a name, and described by editing it. On
+the map, right-clicking a spot adds a node there, with its coordinates already
+filled in. Which devices have been tried is on
+[Hardware compatibility](hardware-compatibility.md).
 
 ### Bluetooth sensors
 
@@ -123,31 +143,32 @@ sensors and computers work is on
 
 <img src="images/node-editor.png" width="420" align="right" alt="Editing the Old piling node">
 
-- **How it talks to this computer**, for a board or computer that's been
-  added: its USB and Wi-Fi icons, green for the ones in use. **Change** lets
-  you press them to choose again. That goes over the cable, so the board has to
-  be plugged in by USB.
-- **Map Name, Node Type, Description, Map Icon.** The type is free text, with
-  the types you've already used offered as you type.
-- **Position**, from one of three places:
-  - **manual coordinates**: type them in, or paste `latitude, longitude`;
-  - **other nodes or clusters**: press **＋** and tick where it gets its place
-    from. A heater plug takes the place of its tank; every part of a boat takes
-    the place of the boat's GPS. Several sources are averaged.
-  - **GPS telemetry**: its own GPS readings, ignored once they are older than
-    you say.
-- **Show on Map.**
-- **Keep-out distance**: how far boats stay away. Anything with a keep-out
-  distance is a keep-out: an old piling, a sandbar, a basket, another boat. See
-  [Missions](missions.md).
+Each section folds to one line that says what's in it. Press a heading to open
+it.
+
+- **Name**: its ID, its name, and its map icon.
+- **Description**: what it is, in your words, with **tags** under it for
+  searching, such as *#greenhouse*.
+- **Clusters**: the clusters it's part of. A node can belong to more than one:
+  a thermometer is part of its tank, and the tank is part of the tank house.
+- **Connected**: what it's plugged into and how (I2C, USB, a pin, a cable),
+  and, for a board or computer, how it talks to this computer.
+- **Map**: whether it shows on the map, and where it is, from one of three
+  places:
+  - **coordinates**: type them in, or paste `latitude, longitude`;
+  - **other nodes or clusters**: it takes their place. A heater plug takes the
+    place of its tank; every part of a boat takes the place of the boat's GPS.
+    Several are averaged.
+  - **its own GPS**, ignored once the readings are older than you say.
+
+  Also its **keep-out distance**: how far boats stay away. Anything with one
+  is a keep-out: an old piling, a sandbar, a basket, another boat. See
+  [Missions](missions.md#advising-a-vessel).
 - **Radio**: what kind of radio it is, if any, and how far it reaches. See
   [Radios and connections](radios-and-connections.md).
-- **Belongs to Clusters**: tick the clusters it is part of. A node can belong to
-  more than one: a thermometer is part of its tank, and the tank is part of the
-  tank house.
-- **Archive** and **Make it a cluster** at the bottom.
 
-Every change is written to [Logs](logs.md).
+**Archive** and **Make it a cluster** are at the bottom. Every change is
+written to [Logs](logs.md).
 
 <br clear="right">
 
@@ -308,5 +329,7 @@ header are ready for when it does.*
 ## Who can change a node
 
 The computer that created a node owns it. Other computers running Undergrowth
-hold a read-only copy: it looks the same on their map, but its controls are
-greyed out. See [Sharing between computers](sharing.md).
+in its authentication cluster hold a copy: it looks the same on their map, and
+switching something on a copy is passed on to the owner. The record itself is
+only edited on the computer that owns it. See
+[Sharing between computers](sharing.md).

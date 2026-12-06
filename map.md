@@ -1,15 +1,15 @@
 # Map
 
-[← Guide](README.md) · **Map** · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · **Map** · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
-The map is the main screen. Everything with a position and *Show on map* ticked
-appears on it: a greenhouse, a pool, a boat, anything with a place. Here it
+The map is under **Map** in the top bar. Everything with a position and **Show** ticked
+under **Map** in its editor appears on it: a greenhouse, a pool, a boat, anything with a place. Here it
 shows *The whole farm* scenario: ports, vessels, waypoints, keep-outs, baskets
 and tank houses.
 
 A project that sits in one building, or where nothing moves, doesn't need the
-map at all: everything works from the [Nodes](nodes.md) and
-[Clusters](clusters.md) lists.
+map at all: Undergrowth opens on the [Nodes](nodes.md) list, and everything works from it and the
+[Clusters](clusters.md) list.
 
 ![The map](images/overview.png)
 
