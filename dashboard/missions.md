@@ -1,6 +1,6 @@
 # Missions
 
-[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · **Missions** · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · **Missions** · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 A mission is **a goal**, not a list of steps. "Lights on from 6:00 to 18:00."
 "Tell someone if a crab tank drops below 42 °F." "Take Big Toot to basket 4."
@@ -18,7 +18,7 @@ There is only one kind of mission. Every mission has:
 
 An alarm isn't a separate feature. It's a mission whose action is "alert
 people", and the same goes for navigation. See
-[Fundamental logic](fundamental-logic.md) for why it works this way.
+[Fundamental logic](../learn/fundamental-logic.md) for why it works this way.
 
 ## The Missions page
 
@@ -27,7 +27,7 @@ what it watches and what it does, and whether it's **in effect**, **waiting**
 or **paused** right now. Under a mission that switches things, each switch says
 whether this mission is **in charge** of it or **overruled** by another.
 
-![Missions page](images/missions.png)
+![Missions page](../images/missions.png)
 
 **+ New mission** starts one, and tapping a mission opens it on a page of its
 own. The most recent finished missions are listed at the bottom, with
@@ -166,7 +166,7 @@ Missions do not remember where a vessel was supposed to be. Every few seconds
 the plan is worked out again from **where the vessel is now**, so you can pick a
 vessel up, put it down anywhere, and the advice follows:
 
-![Dragging a vessel and watching the plan follow](images/drag-and-replan.gif)
+![Dragging a vessel and watching the plan follow](../images/drag-and-replan.gif)
 
 (Dragging needs the vessel's position to be under [manual override](manual-override.md).)
 
@@ -210,7 +210,7 @@ expected, so it stays quiet.
 - **Panels:** the alert at the top of the panel, and the tank or vessel flagged
   in red in the panel of whatever contains it (a tank in its tank house).
 
-![The alerts list](images/alerts-list.png)
+![The alerts list](../images/alerts-list.png)
 
 **Show on map** goes to the thing the alert is about. For a hidden part such as
 a tank's thermometer, it opens the tank.
@@ -220,7 +220,7 @@ has gone away, so nothing is missed because it fixed itself. Pausing or
 finishing the mission clears its alerts, and they still wait to be
 acknowledged.
 
-<img src="images/proximity-alert.png" width="560" alt="Lil Toot inside a sandbar's keep-out circle">
+<img src="../images/proximity-alert.png" width="560" alt="Lil Toot inside a sandbar's keep-out circle">
 
 ### Testing an alert
 

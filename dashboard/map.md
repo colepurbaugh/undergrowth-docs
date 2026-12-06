@@ -1,6 +1,6 @@
 # Map
 
-[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · **Map** · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · **Map** · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 The map is under **Map** in the top bar. Everything with a position and **Show** ticked
 under **Map** in its editor appears on it: a greenhouse, a pool, a boat, anything with a place. Here it
@@ -11,11 +11,11 @@ A project that sits in one building, or where nothing moves, doesn't need the
 map at all: Undergrowth opens on the [Nodes](nodes.md) list, and everything works from it and the
 [Clusters](clusters.md) list.
 
-![The map](images/overview.png)
+![The map](../images/overview.png)
 
 ## Conditions along the top
 
-![Conditions bar](images/conditions-bar.png)
+![Conditions bar](../images/conditions-bar.png)
 
 The bar shows the conditions **at the centre of the map**. Pan the map and they
 follow.
@@ -43,15 +43,15 @@ offline* and the last values keep fading.
 
 | Symbol | Meaning |
 |---|---|
-| <img src="images/icon-vessel.png" height="70" alt="Vessel"> | A vessel. The arrow points the way it is heading. The small dashed circle is how far other vessels keep away. |
-| <img src="images/icon-mission-arrow.png" height="70" alt="Mission arrow"> | Mission advice. The gold circle shows which way the mission says to go, and the gold line is the planned path. |
-| <img src="images/icon-port.png" height="70" alt="Port"> | A port or dock. |
-| <img src="images/icon-waypoint.png" height="70" alt="Waypoint"> | A route waypoint. Routes are dashed blue lines between their waypoints. |
-| <img src="images/icon-keepout.png" height="70" alt="Keep-out"> | A keep-out, such as an old piling or a sandbar. Vessels steer around the red circle. |
-| <img src="images/icon-basket.png" height="70" alt="Basket"> | An oyster basket. Vessels that aren't collecting it keep a small distance. |
-| <img src="images/icon-tank-house.png" height="70" alt="Tank house"> | A tank house, holding a group of tanks. A pulsing ring means one of its tanks has an alert. |
-| <img src="images/icon-connections.png" height="70" alt="Radio connections"> | Radio connections. Solid is connected, dotted is in range but not connected, and the colour is the kind of radio. See [Radios and connections](radios-and-connections.md). |
-| <img src="images/hand-set-label.png" height="70" alt="Set by hand"> | ✋ Set by hand. An orange name with a hand means part of it is under [manual override](manual-override.md). |
+| <img src="../images/icon-vessel.png" height="70" alt="Vessel"> | A vessel. The arrow points the way it is heading. The small dashed circle is how far other vessels keep away. |
+| <img src="../images/icon-mission-arrow.png" height="70" alt="Mission arrow"> | Mission advice. The gold circle shows which way the mission says to go, and the gold line is the planned path. |
+| <img src="../images/icon-port.png" height="70" alt="Port"> | A port or dock. |
+| <img src="../images/icon-waypoint.png" height="70" alt="Waypoint"> | A route waypoint. Routes are dashed blue lines between their waypoints. |
+| <img src="../images/icon-keepout.png" height="70" alt="Keep-out"> | A keep-out, such as an old piling or a sandbar. Vessels steer around the red circle. |
+| <img src="../images/icon-basket.png" height="70" alt="Basket"> | An oyster basket. Vessels that aren't collecting it keep a small distance. |
+| <img src="../images/icon-tank-house.png" height="70" alt="Tank house"> | A tank house, holding a group of tanks. A pulsing ring means one of its tanks has an alert. |
+| <img src="../images/icon-connections.png" height="70" alt="Radio connections"> | Radio connections. Solid is connected, dotted is in range but not connected, and the colour is the kind of radio. See [Radios and connections](radios-and-connections.md). |
+| <img src="../images/hand-set-label.png" height="70" alt="Set by hand"> | ✋ Set by hand. An orange name with a hand means part of it is under [manual override](manual-override.md). |
 
 ## Map styles
 
@@ -69,7 +69,7 @@ Markers, routes, keep-outs and mission paths stay on top whichever style is
 chosen. The satellite and topographic maps cover the United States only and
 become slightly blurry at the closest zoom levels.
 
-<img src="images/map-styles.png" width="560" alt="The whole farm on satellite imagery, with the map style menu open">
+<img src="../images/map-styles.png" width="560" alt="The whole farm on satellite imagery, with the map style menu open">
 
 ### The nautical chart
 
@@ -77,11 +77,11 @@ NOAA's chart shows depth soundings, channels, buoys and lights, with the farm
 on top. Here Big Toot's planned path follows the channel waypoints past the old
 piling, and the dock's radios reach out to it:
 
-![Big Toot leaving the dock on the nautical chart](images/chart-channel.png)
+![Big Toot leaving the dock on the nautical chart](../images/chart-channel.png)
 
 ## Map buttons
 
-<img src="images/map-buttons.png" height="230" align="right" alt="The map buttons">
+<img src="../images/map-buttons.png" height="230" align="right" alt="The map buttons">
 
 Under the zoom buttons, from the top:
 
@@ -96,7 +96,7 @@ A lit button means that layer is showing. Each device remembers its choices.
 
 ## Wind and rain radar
 
-![Wind barbs and rain radar over the Washington coast during a storm](images/map-wind-radar.png)
+![Wind barbs and rain radar over the Washington coast during a storm](../images/map-wind-radar.png)
 
 **Wind** draws a barb on an even grid across the map, from the National
 Weather Service's forecast for the hour nearest now. Each barb follows the
@@ -135,7 +135,7 @@ stay on the map and the time in the corner turns yellow once they're old.
 Archiving always asks first and lists anything that depends on the record, such
 as a mission heading there:
 
-![Archive confirmation](images/archive-dialog.png)
+![Archive confirmation](../images/archive-dialog.png)
 
 Archived records disappear from the map but nothing is deleted; they can be
 restored from the Nodes, Clusters or Logs pages.

@@ -1,6 +1,6 @@
 # Hardware compatibility
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 What Undergrowth runs on, and what it can read from. Each row says how far it
 has been tried:
@@ -30,7 +30,7 @@ reports. See [Undergrowth versions](undergrowth-versions.md) for the editions.
 
 A phone runs the full **Undergrowth** as an app, with its own GPS and compass.
 Any phone or tablet can also be a screen for another Undergrowth computer, in
-its web browser, once it is [let in](sharing.md#letting-a-screen-in).
+its web browser, once it is [let in](../dashboard/sharing.md#letting-a-screen-in).
 
 | Phone or tablet | Status | Notes |
 |---|---|---|
@@ -42,11 +42,11 @@ its web browser, once it is [let in](sharing.md#letting-a-screen-in).
 
 A board runs **Undergrowth Lite**: a small node with a plain status page, that
 owns the sensors plugged into it and shares their readings over Wi-Fi. See
-[Sharing between computers](sharing.md#a-pi-a-phone-and-a-board).
+[Sharing between computers](../dashboard/sharing.md#a-pi-a-phone-and-a-board).
 
 | | Board | Status | Notes |
 |---|---|---|---|
-| <img src="images/hardware/esp32-s3-reverse-tft-feather.png" width="80" alt="ESP32-S3 Reverse TFT Feather"> | [Adafruit ESP32-S3 Reverse TFT Feather](https://learn.adafruit.com/esp32-s3-reverse-tft-feather/overview) | Tested | Wi-Fi, USB, its screen, buttons and light. Added from **+ Add Node** over USB. |
+| <img src="../images/hardware/esp32-s3-reverse-tft-feather.png" width="80" alt="ESP32-S3 Reverse TFT Feather"> | [Adafruit ESP32-S3 Reverse TFT Feather](https://learn.adafruit.com/esp32-s3-reverse-tft-feather/overview) | Tested | Wi-Fi, USB, its screen, buttons and light. Added from **+ Add Node** over USB. |
 | | Other ESP32-S3 boards | Not tried | The firmware is built for the Reverse TFT Feather's screen and buttons. |
 
 ## Sensors on a board
@@ -56,10 +56,10 @@ seconds and it appears as a node of its own, already wired to the board.
 
 | | Sensor | Reads | Status |
 |---|---|---|---|
-| <img src="images/hardware/veml7700.png" width="80" alt="VEML7700 light sensor"> | VEML7700 | Light | Tested |
-| <img src="images/hardware/aht10.png" width="80" alt="AHT10 temperature and humidity sensor"> | AHT10 / AHT20 | Temperature and humidity | Tested |
-| <img src="images/hardware/bno08x.png" width="80" alt="BNO08x 9-DoF sensor"> | BNO08x | Heading, roll and pitch | Should work |
-| <img src="images/hardware/gps-breakout.png" width="80" alt="Adafruit Ultimate GPS breakout"> | GPS | Position, speed, course and time | Should work |
+| <img src="../images/hardware/veml7700.png" width="80" alt="VEML7700 light sensor"> | VEML7700 | Light | Tested |
+| <img src="../images/hardware/aht10.png" width="80" alt="AHT10 temperature and humidity sensor"> | AHT10 / AHT20 | Temperature and humidity | Tested |
+| <img src="../images/hardware/bno08x.png" width="80" alt="BNO08x 9-DoF sensor"> | BNO08x | Heading, roll and pitch | Should work |
+| <img src="../images/hardware/gps-breakout.png" width="80" alt="Adafruit Ultimate GPS breakout"> | GPS | Position, speed, course and time | Should work |
 
 ## Webcams
 
@@ -101,7 +101,7 @@ wrong.
 
 | | Sensor | Reads | Status |
 |---|---|---|---|
-| <img src="images/hardware/govee-h5075.png" width="80" alt="Govee H5075 thermometer"> | Govee H5075 thermometer | Temperature, humidity, battery | **Tested** on a Windows PC. **Should work** on Linux: built, not tried on a real sensor yet. **Planned** for Android phones and ESP32-S3 boards. |
+| <img src="../images/hardware/govee-h5075.png" width="80" alt="Govee H5075 thermometer"> | Govee H5075 thermometer | Temperature, humidity, battery | **Tested** on a Windows PC. **Should work** on Linux: built, not tried on a real sensor yet. **Planned** for Android phones and ESP32-S3 boards. |
 | | Govee H5072 thermometer | Temperature, humidity, battery | **Should work** on a Windows PC or Linux: it broadcasts the same way as the H5075. |
 
 A Windows PC listens with its own Bluetooth. The first time Undergrowth
@@ -146,7 +146,7 @@ took it.
 
 | | Sensor | Reads | Status |
 |---|---|---|---|
-| <img src="images/hardware/goveelife-h5109.png" width="80" alt="GoveeLife H5109 pool thermometer"><br><img src="images/hardware/govee-h5042-gateway.png" width="80" alt="Govee H5042 Smart Gateway"> | GoveeLife H5109 pool thermometer, through a Govee H5042 gateway kept off Wi-Fi | Water temperature, battery | **Tested** on a Windows PC with two floats. **Should work** on Linux: built, not tried yet. |
+| <img src="../images/hardware/goveelife-h5109.png" width="80" alt="GoveeLife H5109 pool thermometer"><br><img src="../images/hardware/govee-h5042-gateway.png" width="80" alt="Govee H5042 Smart Gateway"> | GoveeLife H5109 pool thermometer, through a Govee H5042 gateway kept off Wi-Fi | Water temperature, battery | **Tested** on a Windows PC with two floats. **Should work** on Linux: built, not tried yet. |
 
 Tested overnight: with the gateway off Wi-Fi for 17 hours, two floats sent 84
 readings each, one every 10 minutes, and none went missing. Each was heard

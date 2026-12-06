@@ -1,6 +1,6 @@
 # Fundamental logic
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 This page is the yardstick for Undergrowth. Every new feature should fit
 the rules below. If something doesn't fit, the feature changes, or this
@@ -34,7 +34,7 @@ sensors plugged into it is a cluster.
 **How things are connected is separate from what they belong to.** Each node
 can say what it is plugged into, and how: "I2C 0x10", "USB", "Wi-Fi". Its
 panel then shows the whole way its readings travel to the computer you're
-looking at (see [Nodes](nodes.md#how-its-connected)). A sensor wired to a
+looking at (see [Nodes](../dashboard/nodes.md#how-its-connected)). A sensor wired to a
 board can sit in a greenhouse cluster while the board sits in another.
 
 ## Nothing is guaranteed to answer

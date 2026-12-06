@@ -1,6 +1,6 @@
 # Installing on Windows
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 This page puts Undergrowth on a Windows 10 or 11 computer. You paste one line,
 and after that everything is a double-click. It takes a few minutes, and the
@@ -52,7 +52,7 @@ Undergrowth opens in the browser at **http://localhost:3001**.
 in the `Undergrowth` folder in your user folder, and is still there next
 time.
 
-To look around, follow [A first look around](getting-started.md#a-first-look-around).
+To look around, follow [A first look around](../learn/getting-started.md#a-first-look-around).
 
 ## Getting the newest version
 
@@ -71,7 +71,7 @@ UG_HOST=0.0.0.0
 
 Stop and start Undergrowth. Windows asks whether to let Node.js through its
 firewall: tick **Private networks** and press **Allow**. Then introduce the
-two from **Nodes → + Add Node**. See [Sharing between computers](sharing.md).
+two from **Nodes → + Add Node**. See [Sharing between computers](../dashboard/sharing.md).
 
 ## If something goes wrong
 

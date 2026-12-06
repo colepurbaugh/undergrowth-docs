@@ -1,6 +1,6 @@
 # Reports
 
-[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · **Reports**
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · **Reports**
 
 The **Reports** page makes Letter-size pages (8.5 × 11 in) that fill
 themselves in from the readings and logs. A report is live: it fills in when
@@ -11,7 +11,7 @@ Here is a morning report on a bench board in an office, covering the last 24
 hours: light, heat and humidity, graphs of each, any outages, sudden changes
 such as a door opening, and anything from Logs:
 
-![A morning report: figures, graphs, outages and sudden changes](images/report-page.png)
+![A morning report: figures, graphs, outages and sudden changes](../images/report-page.png)
 
 ## Making a report
 
@@ -24,7 +24,7 @@ it, marked **+**.
    as tall as what is in it.
 2. **Press +** and choose what it shows:
 
-   ![The list of what a tile can show](images/report-new-tile.png)
+   ![The list of what a tile can show](../images/report-new-tile.png)
 
 3. **Set it up inside the tile**, such as which readings, and press **Save**.
    The tile becomes the figure, graph, table or sentences, and a new empty tile

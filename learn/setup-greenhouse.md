@@ -1,6 +1,6 @@
 # Setting up a greenhouse
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 This page is for the people installing Undergrowth at a greenhouse. It sets
 up one small example: a Linux computer that stays on, an Android tablet as the
@@ -29,7 +29,7 @@ step could be simpler, write it down: see
 
 > **Try the computer on the bench first.** Hearing Govee thermometers on
 > **Linux** is built, but marked *Should work* on
-> [Hardware compatibility](hardware-compatibility.md#bluetooth-sensors): it
+> [Hardware compatibility](../install/hardware-compatibility.md#bluetooth-sensors): it
 > hasn't been tried with a real sensor yet. If you can, do steps 1 and 5 at
 > home with one thermometer and leave it overnight, to check readings keep
 > arriving. The tablet can't hear the thermometers itself; the computer does
@@ -40,7 +40,7 @@ step could be simpler, write it down: see
 | Thing | Notes |
 |---|---|
 | A Linux computer, such as a small PC like an Intel NUC, with Linux Mint | It needs **Bluetooth**, a power socket, and internet. It stays on. |
-| An Android tablet, Android 8 or newer | See [Installing on Android](install-on-android.md#what-you-need). |
+| An Android tablet, Android 8 or newer | See [Installing on Android](../install/install-on-android.md#what-you-need). |
 | Two Govee H5075 thermometers | One per grow room. Fresh AAA batteries, and spares. |
 | The greenhouse's Wi-Fi name and password | The computer and tablet must be on the same Wi-Fi. |
 | A trusted thermometer | To check the Govees read about right. |
@@ -59,7 +59,7 @@ Agree with the grower before the visit:
    through one wall well, and through two badly. Not on the floor, not next to
    a metal cabinet or a fan motor.
 2. Join it to the greenhouse Wi-Fi, or plug in a network cable.
-3. Follow [Installing on Linux](install-on-linux.md) from the start, up to
+3. Follow [Installing on Linux](../install/install-on-linux.md) from the start, up to
    **Undergrowth is installed**.
 4. Let the tablet reach it. In a terminal:
 
@@ -132,7 +132,7 @@ a USB Bluetooth adapter.
 ## 2. Install Undergrowth on the tablet
 
 1. Join the tablet to the same Wi-Fi as the computer.
-2. Follow [Installing on Android](install-on-android.md).
+2. Follow [Installing on Android](../install/install-on-android.md).
 3. Name it: **⚙ → Configure This Node**, **Map Name** *Greenhouse tablet*.
 4. Android **Settings → Apps → Undergrowth → Battery**: **Unrestricted**.
    Keep the tablet plugged in.
@@ -205,7 +205,7 @@ Do one thermometer at a time, on the computer, so you know which is which.
 
 On the tablet, both thermometers appear too, greyed out: they're copies,
 because the computer owns them. To change them, use the computer. See
-[Who can change what](sharing.md#who-can-change-what).
+[Who can change what](../dashboard/sharing.md#who-can-change-what).
 
 ## 6. A quick graph
 
@@ -264,7 +264,7 @@ at *Greenhouse*, so it covers both rooms, and any room added later.
 | A sensor stops reporting | 30 minutes | Dead battery, moved out of range, or the computer stopped hearing it. |
 
 Test each room: on the **computer**, set the thermometer's temperature to
-95 °F by hand ([Manual override](manual-override.md)). After the 10 minutes a
+95 °F by hand ([Manual override](../dashboard/manual-override.md)). After the 10 minutes a
 red alert comes up **on the tablet**, marked *set by hand*. Release the
 override on the computer, and **Acknowledge** the alert on the tablet.
 
@@ -280,7 +280,7 @@ grower that.
 
 On the computer, open **Reports → + New report**, and call it *Greenhouse
 install check*. Set **Covers** to *today*. Then add tiles
-([Reports](reports.md#making-a-report)):
+([Reports](../dashboard/reports.md#making-a-report)):
 
 | Tile | Set up | It shows |
 |---|---|---|
@@ -310,7 +310,7 @@ graph should have no gaps overnight.
 ## Afterwards
 
 To update the computer, open **Data** on it (or on the tablet) and press
-**Update** under *Software*: see [Updates](updates.md). The service keeps
+**Update** under *Software*: see [Updates](../install/updates.md). The service keeps
 running, and Undergrowth starts again on the new version by itself. Then update
 the tablet's app the same way it was installed. Nothing needs to be set up
 again.
@@ -342,8 +342,8 @@ as problems.
 | Nothing after a power cut | `systemctl --user status undergrowth`, and check the BIOS setting in [Starting with the computer](#starting-with-the-computer). |
 | An alert that won't go away | It's waiting for someone to press **Acknowledge**, even if the problem fixed itself. |
 
-Also see the problem tables on [Installing on Linux](install-on-linux.md#if-something-goes-wrong)
-and [Installing on Android](install-on-android.md#if-something-goes-wrong).
+Also see the problem tables on [Installing on Linux](../install/install-on-linux.md#if-something-goes-wrong)
+and [Installing on Android](../install/install-on-android.md#if-something-goes-wrong).
 
 ## Not built yet
 

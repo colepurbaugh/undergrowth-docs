@@ -1,6 +1,6 @@
 # Clusters
 
-[← Guide](README.md) · [Nodes](nodes.md) · **Clusters** · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · **Clusters** · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 ## What a cluster is
 
@@ -29,7 +29,7 @@ heading 300°" instead of listing eight parts.
 [Nodes page](nodes.md#the-nodes-page): search, sort by any column, edit,
 archive, locate and restore. **Members** is how many members each one has.
 
-![The Clusters page](images/clusters-page.png)
+![The Clusters page](../images/clusters-page.png)
 
 **+ Add Cluster** asks for one thing at a time: a **name** (typed, or
 **Generate** for a made-up one) and map icon, a **description** with tags for
@@ -53,7 +53,7 @@ it was**, following the members chosen before:
 
 *The whole farm* scenario shows two kinds of cluster up close: boats (vessels)
 and tank houses. A greenhouse's grow rooms work the same way as a tank house's
-tanks: see [Setting up a greenhouse](setup-greenhouse.md).
+tanks: see [Setting up a greenhouse](../learn/setup-greenhouse.md).
 
 ### Vessels
 
@@ -61,7 +61,7 @@ Click a vessel and its panel lists what it is made of. In *The whole farm*
 scenario, *Big Toot* has a GPS, a motor controller, a latch, a solar panel, a
 tilt sensor, a computer and radios.
 
-<img src="images/vessel-panel.png" width="320" alt="Big Toot's panel"> <img src="images/vessel-controls.png" width="320" alt="Big Toot's controls">
+<img src="../images/vessel-panel.png" width="320" alt="Big Toot's panel"> <img src="../images/vessel-controls.png" width="320" alt="Big Toot's controls">
 
 The panel shows:
 
@@ -87,7 +87,7 @@ Click a tank house to see all its tanks in one list. A tank with an alert is
 flagged in red. **Its display** on a tank's tile opens that tank's display right
 there, and **Open** goes to that tank's own panel.
 
-<img src="images/tank-house.png" width="330" alt="Crab tanks"> <img src="images/tank-panel.png" width="330" alt="Crab tank 7">
+<img src="../images/tank-house.png" width="330" alt="Crab tanks"> <img src="../images/tank-panel.png" width="330" alt="Crab tank 7">
 
 The *Crab tank goes cold* [scenario](scenarios.md) switches a heater off and
 lets a tank go cold, to see what happens on a winter night.
@@ -103,7 +103,7 @@ Across the top, locked in place as the reference, are the cluster's
 any of its values, a graph of one, a tile summing it up, or a tile saying what
 it is.
 
-![The Bedroom cluster's display in the Clusters list: its members, Bench Pi and Bedroom thermometer, on top, then tiles for the heater relay under glass, a float switch, a door, a pump, a grow light, a dump button and the temperature](images/tiles-cluster.png)
+![The Bedroom cluster's display in the Clusters list: its members, Bench Pi and Bedroom thermometer, on top, then tiles for the heater relay under glass, a float switch, a door, a pump, a grow light, a dump button and the temperature](../images/tiles-cluster.png)
 
 A tile summing up something inside shows its name and a few readings, and
 **Its display** opens that thing's own display underneath, nested inside. A

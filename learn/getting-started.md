@@ -1,6 +1,6 @@
 # Getting started
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 Undergrowth watches and runs the things in a project: a greenhouse, a pool, a
 workshop, a home, a fleet of boats. It reads sensors, switches equipment and
@@ -18,16 +18,16 @@ Three words come up everywhere:
   Undergrowth keeps checking it against what is happening right now.
 
 New to all of it?
-[Three ideas](README.md#three-ideas-for-looking-after-anything) shows them in
+[Three ideas](../README.md#three-ideas-for-looking-after-anything) shows them in
 pictures.
 
 ## Setting it up
 
 | On | Follow |
 |---|---|
-| A Linux computer (Ubuntu, Mint) | [Installing on Linux](install-on-linux.md) |
-| A Windows computer | [Installing on Windows](install-on-windows.md) |
-| An Android phone or tablet | [Installing on Android](install-on-android.md) |
+| A Linux computer (Ubuntu, Mint) | [Installing on Linux](../install/install-on-linux.md) |
+| A Windows computer | [Installing on Windows](../install/install-on-windows.md) |
+| An Android phone or tablet | [Installing on Android](../install/install-on-android.md) |
 | A Raspberry Pi | A memory card made for it, with Undergrowth already on it |
 
 Each takes a few minutes and needs no account. Undergrowth then opens in the
@@ -53,7 +53,7 @@ records of its own, apart from your real ones.
    set by hand, *Overheat* taking over, and the alert.
 
 For something bigger, *The whole farm* has boats, a route, keep-outs and 18
-holding tanks on the map: see [Scenarios](scenarios.md).
+holding tanks on the map: see [Scenarios](../dashboard/scenarios.md).
 
 When you're finished, press **Leave** on the yellow bar to go back to your own
 records. The scenario stays where you left it until you start another one or
@@ -62,10 +62,10 @@ records.
 
 ## Where next
 
-- [The guide](README.md) covers every feature, with pictures.
-- [Nodes](nodes.md#adding-a-node) shows how to add your own devices.
-- [Missions](missions.md) covers what a mission can watch and do.
+- [The guide](../README.md) covers every feature, with pictures.
+- [Nodes](../dashboard/nodes.md#adding-a-node) shows how to add your own devices.
+- [Missions](../dashboard/missions.md) covers what a mission can watch and do.
 - [Setting up a greenhouse](setup-greenhouse.md) sets up a real one, from the
   computer to the tablet people look at.
-- [Sharing between computers](sharing.md) covers running Undergrowth on more
+- [Sharing between computers](../dashboard/sharing.md) covers running Undergrowth on more
   than one computer, such as a Pi in each greenhouse or on each boat.

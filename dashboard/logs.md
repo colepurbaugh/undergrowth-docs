@@ -1,13 +1,13 @@
 # Logs
 
-[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · **Logs** · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · **Logs** · [Data](data.md) · [Reports](reports.md)
 
 The **Logs** page is the permanent record. Nothing in it is edited or deleted.
 Old entries can be moved into a zip on the [Data](data.md) page, where they
 are kept unchanged, and a category can be set not to be stored at all. The
 Logs page does not show archived entries yet.
 
-![Safety entries in Logs](images/logs.png)
+![Safety entries in Logs](../images/logs.png)
 
 ## What gets recorded
 
@@ -25,7 +25,7 @@ Filter by category, search for a name or ID, or limit to a date range.
 **Details** shows exactly what was recorded. For an alert, that is the mission,
 the reading or distance that set it off, and the position at the time:
 
-<img src="images/log-details.png" width="620" alt="Details of a proximity alert">
+<img src="../images/log-details.png" width="620" alt="Details of a proximity alert">
 
 ## Reading the story of an event
 

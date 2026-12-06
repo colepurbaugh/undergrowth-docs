@@ -1,6 +1,6 @@
 # Sharing between computers
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 There is no central server. Every computer running Undergrowth, whether a PC
 in the office, a Raspberry Pi in a shed or on a boat, or a small ESP32 board,
@@ -49,7 +49,7 @@ at the top of **Nodes** with a 🔒, marked *Not joined*, found on Wi-Fi or over
 USB, even on a phone hotspot where addresses change every time. Press **Join**
 on its row (or find it under **Scanning…** in **+ Add Node**), and check that
 both screens show the same six-digit number.
-[Let them trust each other](setup-greenhouse.md#4-let-them-trust-each-other)
+[Let them trust each other](../learn/setup-greenhouse.md#4-let-them-trust-each-other)
 goes through it step by step.
 
 Adding a computer as a node and adding it to a cluster are different things:
@@ -62,8 +62,8 @@ hasn't been introduced gets this computer's hello and nothing else.
 
 A computer only shares with others if it is listening on the network. A Pi
 and the Android app always are. A Linux or Windows computer needs the setting
-`UG_HOST=0.0.0.0`: see [Installing on Linux](install-on-linux.md#sharing-with-a-phone-or-another-computer)
-or [Installing on Windows](install-on-windows.md#sharing-with-a-phone-or-another-computer).
+`UG_HOST=0.0.0.0`: see [Installing on Linux](../install/install-on-linux.md#sharing-with-a-phone-or-another-computer)
+or [Installing on Windows](../install/install-on-windows.md#sharing-with-a-phone-or-another-computer).
 
 Missions can switch things on another computer in the cluster, and that
 computer decides between all the missions that want them. See
@@ -101,7 +101,7 @@ showing a code. Anything changed from a screen is logged with its name, such as
 Use the same address on that device each time: a browser is let in for the
 address it used, so `shed-pi.local` and the Pi's number count as two screens.
 The computer has to be listening on the network. A Pi always is; a PC needs
-`UG_HOST=0.0.0.0`, as in [Installing on Linux](install-on-linux.md).
+`UG_HOST=0.0.0.0`, as in [Installing on Linux](../install/install-on-linux.md).
 
 **The first screen on a Pi.** A Pi has no screen of its own to let the first
 browser in from, so its card carries a **setup code**, shown when the card was
@@ -119,7 +119,7 @@ any you no longer trust.
 Somewhere away from the office, such as a shed, a field or a boat, a
 Raspberry Pi 4 can keep the records, on a battery pack if there is no power
 socket. On a boat, the crew's phone is the hotspot, and runs the
-[Undergrowth app](install-on-android.md) as a node of its own, introduced into
+[Undergrowth app](../install/install-on-android.md) as a node of its own, introduced into
 the boat's cluster with the Pi. A phone without the app can use the Pi's
 dashboard in its browser once it is [let in](#letting-a-screen-in).
 
@@ -161,7 +161,7 @@ off; **Forget them** on the board's page removes it for good.
 ### The board's own page
 
 The board runs **Undergrowth Lite** (see
-[Undergrowth versions](undergrowth-versions.md)). Browse to the address on its
+[Undergrowth versions](../install/undergrowth-versions.md)). Browse to the address on its
 screen for a page in the dashboard's colours. There is no map on it. Once a
 computer running Undergrowth has pulled from it, the page links to that
 computer's map. The page shows:

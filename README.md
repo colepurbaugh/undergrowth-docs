@@ -88,11 +88,11 @@ can join a rescue and share where they are, and nothing else.
 
 *In Undergrowth, locking a cluster is called turning on **authentication**, and
 it works today: see
-[Let them trust each other](setup-greenhouse.md#4-let-them-trust-each-other).
+[Let them trust each other](learn/setup-greenhouse.md#4-let-them-trust-each-other).
 For now, every member of a locked cluster can see and change everything in it.
 Different rights for different members are planned. A guest's phone can already
 be let in to look only, in its web browser: see
-[Letting a screen in](sharing.md#letting-a-screen-in).*
+[Letting a screen in](dashboard/sharing.md#letting-a-screen-in).*
 
 ### Why it helps
 
@@ -120,7 +120,7 @@ The same pieces fit very different jobs:
 
 - **A greenhouse:** a thermometer in each grow room, lights and fans on relays,
   and a tablet as the screen people look at. See
-  [Setting up a greenhouse](setup-greenhouse.md).
+  [Setting up a greenhouse](learn/setup-greenhouse.md).
 - **A pool or a holding tank:** a floating thermometer, and a heater on a plug
   that Undergrowth switches when the water gets cold.
 - **A home or a workshop:** a heater kept to a temperature, a light on a
@@ -130,7 +130,7 @@ The same pieces fit very different jobs:
   [On the water](#on-the-water) below.
 
 None of it needs a map. Undergrowth opens on its list of
-[nodes](nodes.md), and things with a place also show on the [map](map.md).
+[nodes](dashboard/nodes.md), and things with a place also show on the [map](dashboard/map.md).
 
 ## Getting Undergrowth
 
@@ -139,46 +139,60 @@ records, and computers you introduce to each other share them.
 
 | On | How |
 |---|---|
-| A Linux computer (Ubuntu, Mint) | [Installing on Linux](install-on-linux.md): paste one line |
-| A Windows computer | [Installing on Windows](install-on-windows.md): download one file and unpack it |
-| An Android phone or tablet | [Installing on Android](install-on-android.md): download the app |
+| A Linux computer (Ubuntu, Mint) | [Installing on Linux](install/install-on-linux.md): paste one line |
+| A Windows computer | [Installing on Windows](install/install-on-windows.md): download one file and unpack it |
+| An Android phone or tablet | [Installing on Android](install/install-on-android.md): download the app |
 | A Raspberry Pi | A memory card made for it, with Undergrowth already on it |
 
 New versions come from your other Undergrowth computers, or from the internet,
-and are installed with one button: see [Updates](updates.md).
+and are installed with one button: see [Updates](install/updates.md).
 
-Then [Getting started](getting-started.md) is a first look around.
+Then [Getting started](learn/getting-started.md) is a first look around.
 
 ## The guide
+
+The guide is in three folders: [learn](learn), [dashboard](dashboard) and
+[install](install).
+
+### Learn how it works
+
+| Page | What it covers |
+|---|---|
+| [Getting started](learn/getting-started.md) | A first look around |
+| [Fundamental logic](learn/fundamental-logic.md) | The rules every feature has to fit: nodes, clusters, missions with priorities, commands, displays |
+| [Walkthroughs](learn/walkthroughs.md) | Building a boat and a crab tank from scratch, step by step |
+| [Setting up a greenhouse](learn/setup-greenhouse.md) | For installers: a Linux computer, two Bluetooth thermometers in two grow rooms, alerts, and an Android tablet as the screen |
+
+### The dashboard, page by page
 
 The top bar has **Nodes**, **Clusters** and **Missions**, then the other pages
 (under **More** on a narrow screen). One page here for each:
 
-| Section | What it covers |
+| Page | What it covers |
 |---|---|
-| [Nodes](nodes.md) | What a node is and why everything starts as one; adding devices, values, displays and the editor; other Undergrowth computers |
-| [Clusters](clusters.md) | Groups of things: rooms, tank houses, boats and routes; displays that open inside each other; taking a boat in tow |
-| [Missions](missions.md) | Triggers, actions and priority: switching things, putting them back, alerts, missions on more than one computer, and advising a boat |
-| [Map](map.md) | The map and its symbols, live weather, wind and tide, map styles and the nautical chart |
-| [Scenarios](scenarios.md) | Small ready-made examples to try, apart from your real records |
-| [Graphs](graphs.md) | Readings as dots over time or against each other, in bands of colour, with alerts and commands laid over them |
-| [Logs](logs.md) | The record of everything that happened, and how to read it |
-| [Data](data.md) | How much room Undergrowth takes, choosing what to store, archiving old data, and the software version and updates |
-| [Reports](reports.md) | Live Letter pages built from tiles (figures, graphs, tables, logs, outages, sudden changes), printed in colour or black and white |
+| [Nodes](dashboard/nodes.md) | What a node is and why everything starts as one; adding devices, values, displays and the editor; other Undergrowth computers |
+| [Clusters](dashboard/clusters.md) | Groups of things: rooms, tank houses, boats and routes; displays that open inside each other; taking a boat in tow |
+| [Missions](dashboard/missions.md) | Triggers, actions and priority: switching things, putting them back, alerts, missions on more than one computer, and advising a boat |
+| [Map](dashboard/map.md) | The map and its symbols, live weather, wind and tide, map styles and the nautical chart |
+| [Scenarios](dashboard/scenarios.md) | Small ready-made examples to try, apart from your real records |
+| [Graphs](dashboard/graphs.md) | Readings as dots over time or against each other, in bands of colour, with alerts and commands laid over them |
+| [Logs](dashboard/logs.md) | The record of everything that happened, and how to read it |
+| [Data](dashboard/data.md) | How much room Undergrowth takes, choosing what to store, archiving old data, and the software version and updates |
+| [Reports](dashboard/reports.md) | Live Letter pages built from tiles (figures, graphs, tables, logs, outages, sudden changes), printed in colour or black and white |
+| [Sharing between computers](dashboard/sharing.md) | Each computer's own records, read-only copies, letting a phone's browser in as a screen, and a Pi with its phone and ESP32 boards |
+| [Radios and connections](dashboard/radios-and-connections.md) | Which radios can reach each other, and which are connected |
+| [Manual override](dashboard/manual-override.md) | Setting a position or reading by hand to test things |
 
-Also:
+### Installing and keeping it current
 
 | Page | What it covers |
 |---|---|
-| [Updates](updates.md) | How a new version reaches each computer, Update and Undo, and why only signed versions are taken |
-| [Fundamental logic](fundamental-logic.md) | The rules every feature has to fit: nodes, clusters, missions with priorities, commands, displays |
-| [Walkthroughs](walkthroughs.md) | Building a boat and a crab tank from scratch, step by step |
-| [Manual override](manual-override.md) | Setting a position or reading by hand to test things |
-| [Radios and connections](radios-and-connections.md) | Which radios can reach each other, and which are connected |
-| [Sharing between computers](sharing.md) | Each computer's own records, read-only copies, letting a phone's browser in as a screen, and a Pi with its phone and ESP32 boards |
-| [Setting up a greenhouse](setup-greenhouse.md) | For installers: a Linux computer, two Bluetooth thermometers in two grow rooms, alerts, and an Android tablet as the screen |
-| [Hardware compatibility](hardware-compatibility.md) | Which computers, phones, boards, sensors, plugs and relays Undergrowth runs on or works with, and how far each has been tried |
-| [Undergrowth versions](undergrowth-versions.md) | Undergrowth, Undergrowth Lite and Undergrowth Micro; the current version and what each one added |
+| [Installing on Linux](install/install-on-linux.md) | Paste one line; it starts with the computer |
+| [Installing on Windows](install/install-on-windows.md) | Download one file and unpack it |
+| [Installing on Android](install/install-on-android.md) | Download the app |
+| [Updates](install/updates.md) | How a new version reaches each computer, Update and Undo, and why only signed versions are taken |
+| [Hardware compatibility](install/hardware-compatibility.md) | Which computers, phones, boards, sensors, plugs and relays Undergrowth runs on or works with, and how far each has been tried |
+| [Undergrowth versions](install/undergrowth-versions.md) | Undergrowth, Undergrowth Lite and Undergrowth Micro; the current version and what each one added |
 
 ## On the water
 
@@ -201,8 +215,8 @@ the old piling, and the dock's Wi-Fi beam and LoRa link reach out to it:
 ![Big Toot leaving the dock on the nautical chart](images/chart-channel.png)
 
 Charts are shown for reference only, not for navigation. See
-[map styles](map.md#map-styles) for the satellite and topographic maps too, and
-[advising a vessel](missions.md#advising-a-vessel) for how a mission suggests
+[map styles](dashboard/map.md#map-styles) for the satellite and topographic maps too, and
+[advising a vessel](dashboard/missions.md#advising-a-vessel) for how a mission suggests
 the way around keep-outs.
 
 ## Not built yet
@@ -213,7 +227,7 @@ the way around keep-outs.
   updated by hand for now.
 - Boats steering themselves. Missions give advice and a person still drives.
 - A single button for taking a boat in tow. Today it takes
-  [two edits](clusters.md#taking-a-boat-in-tow).
+  [two edits](dashboard/clusters.md#taking-a-boat-in-tow).
 
 ---
 

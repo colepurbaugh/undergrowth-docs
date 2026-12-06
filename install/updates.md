@@ -1,6 +1,6 @@
 # Updates
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 A new version of Undergrowth reaches your computers in one of two ways, and is
 only installed when someone presses **Update**. Nothing updates by itself.

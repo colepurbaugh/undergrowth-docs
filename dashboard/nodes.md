@@ -1,6 +1,6 @@
 # Nodes
 
-[← Guide](README.md) · **Nodes** · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · **Nodes** · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 ## What a node is
 
@@ -76,7 +76,7 @@ else plugged into it.
 Undergrowth opens on **Nodes**. It lists every node, whether it is on the map
 or hidden inside something else.
 
-![The Nodes page, searching for Big Toot's parts](images/nodes-page.png)
+![The Nodes page, searching for Big Toot's parts](../images/nodes-page.png)
 
 - **Search** by name, description or ID. Searching *Big Toot* finds the boat's
   parts: its GPS, radios, computer, latch, motor controller and so on.
@@ -127,7 +127,7 @@ knows, each with the steps that make it show up in the scan by itself:
 Anything else can be added with just a name, and described by editing it. On
 the map, right-clicking a spot adds a node there, with its coordinates already
 filled in. Which devices have been tried is on
-[Hardware compatibility](hardware-compatibility.md).
+[Hardware compatibility](../install/hardware-compatibility.md).
 
 ### Bluetooth sensors
 
@@ -137,11 +137,11 @@ heard. **Add** asks for a name and makes it a node with its temperature,
 humidity and battery already on its display, wired to this computer over
 Bluetooth. Its readings are recorded whenever this computer hears it. Which
 sensors and computers work is on
-[Hardware compatibility](hardware-compatibility.md#bluetooth-sensors).
+[Hardware compatibility](../install/hardware-compatibility.md#bluetooth-sensors).
 
 ## The editor
 
-<img src="images/node-editor.png" width="420" align="right" alt="Editing the Old piling node">
+<img src="../images/node-editor.png" width="420" align="right" alt="Editing the Old piling node">
 
 Each section folds to one line that says what's in it. Press a heading to open
 it.
@@ -188,7 +188,7 @@ Typed numbers are only sent when you press **Send** / **Record** or Enter, so
 
 Switching a heater on and recording a salinity reading:
 
-![Heater on and a salinity reading](images/heater-and-reading.gif)
+![Heater on and a salinity reading](../images/heater-and-reading.gif)
 
 In a scenario no real plug is connected, so the tile says *Sent On · device
 reports Off*. With a real plug, the device's report would follow.
@@ -211,7 +211,7 @@ While it eases, a thin gold bar and the line under the control show where it
 should have got to by now. That's what was asked for, not a reading: what the
 device actually reports is shown after it.
 
-![Big Toot's throttle easing up to 60% over 30 seconds](images/ease.png)
+![Big Toot's throttle easing up to 60% over 30 seconds](../images/ease.png)
 
 A device can **confirm** each command. The line under the control says
 *waiting for the device to confirm*, then *confirmed*, or *not confirmed* if
@@ -234,7 +234,7 @@ can still be watched and controlled from the lists. It looks the same on every
 computer too, because the display belongs to whoever owns the node (see
 [Sharing between computers](sharing.md)).
 
-![Bench Pi's display: its pin header on top, then tiles for what it is, a heater under glass that a mission is in charge of, a grow light, a float switch, a door, a pump, a dump button under glass and a temperature graph](images/tiles-pi.png)
+![Bench Pi's display: its pin header on top, then tiles for what it is, a heater under glass that a mission is in charge of, a grow light, a float switch, a door, a pump, a dump button under glass and a temperature graph](../images/tiles-pi.png)
 
 **One job per tile.** A tile is one switch, one reading or one graph. To see a
 button and its graph side by side, add both and move them next to each other.
@@ -269,7 +269,7 @@ stack in one column, in the same order.
 
 ### A tile's settings
 
-<img src="images/tiles-settings.png" width="300" align="right" alt="Tile settings for a door sensor: name, tile colour, lamp or words only, HIGH and LOW colours, what it says when HIGH and LOW, override, and the glass safety cover">
+<img src="../images/tiles-settings.png" width="300" align="right" alt="Tile settings for a door sensor: name, tile colour, lamp or words only, HIGH and LOW colours, what it says when HIGH and LOW, override, and the glass safety cover">
 
 Right-click a tile, or press **⋯** on it:
 
@@ -298,7 +298,7 @@ A control that a [mission](missions.md) sets gets glass by itself, and a gold
 line saying which mission is in charge. Untick the glass in the tile's settings
 to take it off. Changing the control by hand asks first:
 
-<img src="images/tiles-take-over.png" width="300" alt="Keep the bedroom warm is in charge of this. Take over by hand? It stays yours until the mission decides something new, or you give it back. Take over, or Leave it.">
+<img src="../images/tiles-take-over.png" width="300" alt="Keep the bedroom warm is in charge of this. Take over by hand? It stays yours until the mission decides something new, or you give it back. Take over, or Leave it.">
 
 After **Take over**, the tile says *By hand · Keep the bedroom warm waits*. The
 mission takes the control back the next time it decides something new, and
@@ -321,7 +321,7 @@ Click a pin for more. A free pin can become a switch, a hold button, a dimmer
 (on the pins that can dim) or a reading lamp. A pin in use can show its tiles,
 add a graph of itself, or stop being used.
 
-![Pin 7's menu: free, can be an input or an output, with add a switch, add a hold button and add a reading lamp](images/tiles-pin-menu.png)
+![Pin 7's menu: free, can be an input or an output, with add a switch, add a hold button and add a reading lamp](../images/tiles-pin-menu.png)
 
 *Undergrowth doesn't read or drive the Pi's pins yet. Tiles added from the
 header are ready for when it does.*

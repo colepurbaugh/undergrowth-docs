@@ -1,12 +1,12 @@
 # Graphs
 
-[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · **Graphs** · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · **Graphs** · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 The **Graphs** page draws readings over time, or one reading against another,
 with whatever happened at the time laid over them. Graphs are saved with a name
 and listed along the top of the page.
 
-![Temperature in bands of colour with humidity stacked on it](images/graph-climate.png)
+![Temperature in bands of colour with humidity stacked on it](../images/graph-climate.png)
 
 ## Dots, not lines
 
@@ -48,7 +48,7 @@ rarely taken at exactly the same instant, so each one is paired with the other
 reading as it stood then, if that was taken within the last 120 seconds (you
 can change this).
 
-![Humidity against temperature, coloured from oldest (blue) to newest (yellow)](images/graph-x-y.png)
+![Humidity against temperature, coloured from oldest (blue) to newest (yellow)](../images/graph-x-y.png)
 
 ## Laying things over a graph
 
@@ -77,7 +77,7 @@ is below 50 lux: the lamp goes off at about 13:31 and light drops to about
 5 lux, the alert is raised (the shaded span), and it clears once the lamp is
 back on.
 
-![Light readings with the alert span from the desk lamp test](images/graph-lamp-alert.png)
+![Light readings with the alert span from the desk lamp test](../images/graph-lamp-alert.png)
 
 ## How much to show
 
@@ -102,4 +102,4 @@ Changes to the range, dots and overlays show at once but are not kept until you
 Graphs read this computer's own databases. Readings from other computers and
 boards are already copied here by [sharing](sharing.md), so a graph of a
 board's temperature is up to date as of its last share. Graphs are part of
-Undergrowth only, not [Undergrowth Lite or Micro](undergrowth-versions.md).
+Undergrowth only, not [Undergrowth Lite or Micro](../install/undergrowth-versions.md).

@@ -1,6 +1,6 @@
 # Manual override
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 Manual override lets you take over one reading, such as a room's temperature,
 a boat's position or a tilt sensor's roll, and set it by hand. It's how you
@@ -15,7 +15,7 @@ in alerts and logs, so a test can't be mistaken for the real thing.
 Untick *Override* and the value goes straight back to the real reading. A
 vessel jumps back to where its GPS says it is:
 
-![Releasing an override](images/release-override.gif)
+![Releasing an override](../images/release-override.gif)
 
 ## How to use it
 
@@ -42,7 +42,7 @@ really belongs (a building you placed in the wrong spot, a basket that has
 been moved), press **Keep here** under its position. The new spot becomes its saved
 position, the override ends, and the move is written to Logs.
 
-<img src="images/keep-here.png" width="320" alt="Keep here under a hand-set position">
+<img src="../images/keep-here.png" width="320" alt="Keep here under a hand-set position">
 
 For a vessel, **Keep here** appears under its GPS's position, because that is
 where a vessel's position comes from. Something whose position comes from live
@@ -56,7 +56,7 @@ Override *Big Toot*'s roll and set it to 60°. The
 checks every five, so within about ten seconds it raises an alert, marked
 *(set by hand)*:
 
-![Setting roll to 60° raises a tip alert](images/tip-alert.gif)
+![Setting roll to 60° raises a tip alert](../images/tip-alert.gif)
 
 Every override turned on or off is written to [Logs](logs.md) under
 *override*, and every hand-set value is kept as a reading.

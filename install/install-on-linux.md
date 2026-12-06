@@ -49,7 +49,7 @@ without anyone logging in, and starts again by itself if it ever stops, after a
 power cut too. The icon only opens it. Everything is kept in the `Undergrowth`
 folder in your home folder.
 
-To look around, follow [A first look around](getting-started.md#a-first-look-around).
+To look around, follow [A first look around](../learn/getting-started.md#a-first-look-around).
 
 ## Getting the newest version
 
@@ -84,8 +84,8 @@ Then restart Undergrowth with `sudo systemctl restart undergrowth`. The phone ru
 **Nodes → + Add Node**, which puts them in an authentication cluster
 together. Until then they share nothing. A web browser on another device can
 open this computer's map once it is
-[let in as a screen](sharing.md#letting-a-screen-in).
-[Setting up a greenhouse](setup-greenhouse.md#4-let-them-trust-each-other)
+[let in as a screen](../dashboard/sharing.md#letting-a-screen-in).
+[Setting up a greenhouse](../learn/setup-greenhouse.md#4-let-them-trust-each-other)
 goes through it.
 
 ## If something goes wrong

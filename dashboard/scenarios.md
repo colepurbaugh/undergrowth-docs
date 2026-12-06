@@ -1,6 +1,6 @@
 # Scenarios
 
-[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · **Scenarios** · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · **Scenarios** · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 A scenario is a small, ready-made example to try things on. Open
 **Scenarios** in the top bar and press **Start** on one. Undergrowth sets it
@@ -26,7 +26,7 @@ alarm.
 
 The first six are small, so there is only one thing to look at in each. The
 last one has everything at once. To build a boat or a tank from scratch
-instead, see [Walkthroughs](walkthroughs.md).
+instead, see [Walkthroughs](../learn/walkthroughs.md).
 
 ## Capsize test
 
@@ -146,5 +146,5 @@ Everything at once:
 One crab tank has already gone cold, so there is an alert to find straight
 away. Every picture in this guide was taken in this scenario.
 
-More on this: [Getting started](getting-started.md) has a first look around
+More on this: [Getting started](../learn/getting-started.md) has a first look around
 it.

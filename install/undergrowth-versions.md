@@ -1,6 +1,6 @@
 # Undergrowth versions
 
-[← Guide](README.md) · [Sharing between computers](sharing.md)
+[← Guide](../README.md) · [Sharing between computers](../dashboard/sharing.md)
 
 Undergrowth comes in three editions. They are named for what you can open on
 them, not for any job they do. One release number covers all three.
@@ -23,7 +23,7 @@ Each one says which it is:
   with the version each one runs, and the Undergrowth computers you can reach show in **Nodes**.
 
 Computers share with each other as long as they speak the same sharing
-protocol (see [Sharing between computers](sharing.md)), whatever their
+protocol (see [Sharing between computers](../dashboard/sharing.md)), whatever their
 editions and versions.
 
 ## Current version: 3.11.2
@@ -44,14 +44,14 @@ New in 3.11 (3.11.0 on 4 December, 3.11.1 and 3.11.2 on 4 and 5 December):
   versions signed by Undergrowth's developer are taken. See [Updates](updates.md).
 - **Installing with no account.** Releases are public, so Linux and Windows
   install by pasting one line, and the Android app is a plain download. See
-  [Getting Undergrowth](README.md#getting-undergrowth).
+  [Getting Undergrowth](../README.md#getting-undergrowth).
 - **A page for each mission**, with its triggers, actions, logic, connections
   and logs. An action that switches something can **turn it back** when the
-  triggers stop. See [Missions](missions.md).
+  triggers stop. See [Missions](../dashboard/missions.md).
 - **Missions on more than one computer.** A mission can switch something that
   belongs to another computer, and that computer decides between all the
   missions that want it, by priority. See
-  [Missions on more than one computer](missions.md#missions-on-more-than-one-computer).
+  [Missions on more than one computer](../dashboard/missions.md#missions-on-more-than-one-computer).
 - **Other Undergrowth computers** you can reach show in **Nodes**, locked
   until they join one of your authentication clusters.
 - **Undergrowth opens on Nodes**, not the map. The Nodes and Clusters tables
@@ -73,7 +73,7 @@ nothing installed can use an Undergrowth computer's dashboard in its web
 browser, once it is let in from **⚙ → Screens**, either to change things or to
 look only. The first screen on a Pi is let in with the setup code on its card.
 Anything changed from a screen is logged with its name. See
-[Letting a screen in](sharing.md#letting-a-screen-in).
+[Letting a screen in](../dashboard/sharing.md#letting-a-screen-in).
 
 **3.9.0** · *21 November 2026* · Trust between nodes: every node has its own
 key, joins a cluster with authentication turned on by being introduced (over
@@ -86,24 +86,24 @@ another node's records passed on to their owner, and a Raspberry Pi card that
 installs with no internet. Undergrowth Lite boards got their own keys and
 handshakes too.
 
-**3.8.0** · *10 November 2026* · A [Reports](reports.md) page: Letter pages
+**3.8.0** · *10 November 2026* · A [Reports](../dashboard/reports.md) page: Letter pages
 that fill themselves in from the readings and logs, live, built from tiles you
 size by dragging. Print or save as a PDF, in colour or black and white, each
 page stamped with when it was printed and the newest reading on it.
 
-**3.7.0** · *10 November 2026* · [Wind and rain radar](map.md#wind-and-rain-radar)
+**3.7.0** · *10 November 2026* · [Wind and rain radar](../dashboard/map.md#wind-and-rain-radar)
 on the map, each with its own button: standard wind barbs across the map from
 the National Weather Service forecast, coloured by strength, and NOAA
 nowCOAST's latest radar picture. Wind in the top bar in mph, with an arrow
 pointing the way it blows.
 
-**3.6.0** · *10 November 2026* · A [Data](data.md) page: how much room
+**3.6.0** · *10 November 2026* · A [Data](../dashboard/data.md) page: how much room
 Undergrowth takes and how fast it grows, archiving old data into checked zips
 (by button or on a schedule) that Graphs can still read, a Store box for every
 reading and log category, and disk space as readings. config.db no longer
 keeps every log entry twice.
 
-**3.5.0** · *9 November 2026* · A [Graphs](graphs.md) page: readings as dots
+**3.5.0** · *9 November 2026* · A [Graphs](../dashboard/graphs.md) page: readings as dots
 so gaps show, saved graphs, readings stacked on left and right axes or put
 against each other, colours in bands, blends or by time, anything from Logs
 laid over them, and a range that can be moved, with how long each graph took.

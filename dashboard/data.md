@@ -1,19 +1,19 @@
 # Data
 
-[← Guide](README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · **Data** · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · **Data** · [Reports](reports.md)
 
 The **Data** page shows which version of Undergrowth this computer runs, how
 much room Undergrowth takes, what it keeps, and the archives it has made. Each
 section folds away with its heading, and says the gist beside it, so the page
 can be read folded.
 
-![The Data page: drive, databases and the archive controls](images/data-page.png)
+![The Data page: drive, databases and the archive controls](../images/data-page.png)
 
 ## Software
 
 This computer's version, the newest signed version seen, and every Undergrowth
 computer in your clusters with its version. **Update**, **Update all** and
-**Undo update** are here. See [Updates](updates.md).
+**Undo update** are here. See [Updates](../install/updates.md).
 
 ## Space
 

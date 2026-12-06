@@ -1,6 +1,6 @@
 # Installing on Android
 
-[← Guide](README.md)
+[← Guide](../README.md)
 
 This page puts the Undergrowth app on an Android phone or tablet. The app is
 the full Undergrowth, the same as on a computer: it keeps its own records, and
@@ -52,7 +52,7 @@ The **Undergrowth** icon is now with the phone's other apps.
 To give it your own name, open **⚙**, press **Configure This Node**, and
 change **Map Name**.
 
-To look around, follow [A first look around](getting-started.md#a-first-look-around).
+To look around, follow [A first look around](../learn/getting-started.md#a-first-look-around).
 
 ## Using it
 
@@ -68,14 +68,14 @@ Your records are kept inside the app on this phone, and are still there next
 time.
 
 **Uninstalling the app deletes them.** To keep a copy first, archive them on
-the [Data](data.md) page.
+the [Data](../dashboard/data.md) page.
 
 ## Getting the newest version
 
 Download the newest app the same way, from
 **https://github.com/colepurbaugh/undergrowth-releases/releases/latest**, open
 it, and press **Update**. Your records stay as they are. The version number at
-the top of every screen should have gone up. The [Data](data.md) page's
+the top of every screen should have gone up. The [Data](../dashboard/data.md) page's
 **Software** section shows when a newer version is out, but can't install the
 app for you yet.
 
@@ -88,7 +88,7 @@ The app listens on the phone's Wi-Fi, so Undergrowth computers on the same
 network find it by themselves: they show in **Nodes**, locked until they're
 introduced. Introduce them from **Nodes → + Add Node**, which puts them in an
 authentication cluster together. Until then they share nothing. See
-[Sharing between computers](sharing.md).
+[Sharing between computers](../dashboard/sharing.md).
 
 ## If something goes wrong
 

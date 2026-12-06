@@ -15,7 +15,7 @@ npm run capture
 
 It takes about three minutes, uses Microsoft Edge in the background, starts
 the scenario again, and rewrites everything in `images/`. `npm run capture-walkthroughs`
-does the same for the step-by-step pictures in [Walkthroughs](../walkthroughs.md),
+does the same for the step-by-step pictures in [Walkthroughs](../learn/walkthroughs.md),
 by doing each step through the dashboard's own forms.
 
 `npm run capture-charts` retakes only the two nautical chart pictures. The
@@ -26,7 +26,7 @@ names, cannot be hidden.
 pages and the node editor.
 
 `npm run capture-tiles` takes the pictures of tile displays (`images/tiles-*.png`)
-for [Nodes](../nodes.md#displays) and [Clusters](../clusters.md#a-clusters-display).
+for [Nodes](../dashboard/nodes.md#displays) and [Clusters](../dashboard/clusters.md#a-clusters-display).
 They come from a throwaway node service with an empty database of its own, which
 the script fills with a made-up Raspberry Pi, thermometer, Bedroom cluster and
 mission. From the Undergrowth repository, build the dashboard
@@ -40,7 +40,7 @@ displays before tiles, and need updating before `npm run capture` runs right
 through again.
 
 `npm run capture-three-ideas` redraws the pictures for
-[Three ideas](../three-ideas.md): a looping GIF and a still PNG of each, in
+[Three ideas](../README.md#three-ideas-for-looking-after-anything): a looping GIF and a still PNG of each, in
 light and dark. They are drawn in `three-ideas.html`, not taken from the
 dashboard, so Undergrowth doesn't need to be running. To watch one play, open
 `three-ideas.html#grow` (or another figure's name) in a browser.
