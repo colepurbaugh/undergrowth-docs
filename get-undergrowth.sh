@@ -21,7 +21,14 @@ command -v apt-get >/dev/null || fail "This needs a Debian-based Linux, such as 
 [[ "$(uname -m)" == x86_64 ]] || fail "This is for an ordinary PC (x86-64). For a Raspberry Pi, a card is made for it instead."
 
 if compgen -G "$home/undergrowth-*/app" >/dev/null; then
-  fail "Undergrowth is already installed in $home. Updates are on its Data page: double-click the Undergrowth icon and open Data."
+  # Already installed: set the version it runs up again (icons, permissions, and
+  # from 3.11.3 on, starting with the computer). Nothing is downloaded; updates
+  # are on its Data page.
+  current="$(cat "$home/current.txt" 2>/dev/null)"
+  [[ -n "$current" && -f "$home/$current/app/linux/install.sh" ]] ||
+    current="$(cd "$home" && ls -1d undergrowth-*/ | sed 's|/$||' | sort -V | tail -1)"
+  step "Undergrowth is already installed in $home. Setting $current up again"
+  exec bash "$home/$current/app/linux/install.sh"
 fi
 
 step "Finding the newest version"

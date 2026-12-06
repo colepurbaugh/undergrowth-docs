@@ -1,8 +1,9 @@
 # Installing on Linux
 
 This page puts Undergrowth on a Linux computer, such as Ubuntu or Linux Mint.
-You paste one line, and after that everything is a double-click. It takes a
-few minutes, and the computer needs internet while it downloads.
+You paste one line, and after that it runs by itself: it starts whenever the
+computer does, even with nobody logged in. It takes a few minutes, and the
+computer needs internet while it downloads.
 
 Undergrowth hasn't been tried on many Linux computers yet. If something
 doesn't go the way this page says, take a photo of the screen and look under
@@ -31,7 +32,8 @@ doesn't go the way this page says, take a photo of the screen and look under
    **Enter**. Nothing shows while you type, which is normal.
 4. Wait. It downloads the newest version (about 85 MB) and sets it up. Green
    lines say what it's doing. It's done when it says
-   **Undergrowth is installed**. Close the terminal.
+   **Undergrowth is installed**. Undergrowth is already running by then.
+   Close the terminal.
 
 There is now an **Undergrowth** icon on the desktop and in the applications
 menu. On Ubuntu, if the desktop icon won't open, right-click it and choose
@@ -39,13 +41,13 @@ menu. On Ubuntu, if the desktop icon won't open, right-click it and choose
 
 ## Using it
 
-Double-click **Undergrowth**. A terminal window opens, and a few seconds later
-Undergrowth opens in the browser at **http://localhost:3001**.
+Double-click **Undergrowth**. Undergrowth opens in the browser at
+**http://localhost:3001**.
 
-**Leave that terminal window open.** Closing it stops Undergrowth. Everything
-is kept in the `Undergrowth` folder in your home folder, and is still there
-next time. Double-clicking the icon while Undergrowth is already running just
-opens the browser again.
+Undergrowth runs in the background: it starts when the computer starts,
+without anyone logging in, and starts again by itself if it ever stops, after a
+power cut too. The icon only opens it. Everything is kept in the `Undergrowth`
+folder in your home folder.
 
 To look around, follow [A first look around](getting-started.md#a-first-look-around).
 
@@ -61,10 +63,12 @@ they are, and **Undo update** goes back if the new version gives trouble.
 
 - The `Undergrowth` folder in your home folder, with the version that runs and
   your records.
+- A service, `undergrowth`, that runs Undergrowth as you from the moment the
+  computer starts. What it says is in `journalctl -u undergrowth`.
 - Permission to use USB boards such as an ESP32, and to listen for Bluetooth
-  thermometers. It takes effect after you log out and back in.
+  thermometers.
 - BlueZ, Linux's Bluetooth service, switched on if it wasn't.
-- The Undergrowth icon.
+- The Undergrowth icon, which opens it in the browser.
 
 ## Sharing with a phone or another computer
 
@@ -75,7 +79,7 @@ another computer on the same Wi-Fi, make a settings file:
 mkdir -p ~/.config/undergrowth && printf 'UG_HOST=0.0.0.0\n' > ~/.config/undergrowth/settings
 ```
 
-Stop and start Undergrowth. The phone runs the
+Then restart Undergrowth with `sudo systemctl restart undergrowth`. The phone runs the
 [Undergrowth app](install-on-android.md), and the two are introduced from
 **Nodes → + Add Node**, which puts them in an authentication cluster
 together. Until then they share nothing. A web browser on another device can
@@ -91,13 +95,20 @@ goes through it.
 | *Couldn't find the newest version on GitHub* | Check the computer is on the internet, then paste the line again. |
 | *The download didn't finish* | Paste the line again. |
 | *This bundle doesn't run on this computer* | It needs Linux from 2022 or newer, such as Ubuntu 22.04 or Mint 21. |
-| *Undergrowth is already installed* | It is. Double-click the icon, and update from the Data page. |
+| *Undergrowth is already installed … Setting it up again* | That's fine: it sets the installed version up again and downloads nothing. Updates are on the Data page. |
 | The Undergrowth icon opens a text file instead | Right-click it, choose **Allow Launching** (Ubuntu) or **Properties → Permissions → Allow executing** (Mint). |
-| *address already in use* | Undergrowth is already running in another window. Use that one, or close it first. |
-| The browser says it can't connect | Check the Undergrowth terminal window is still open. |
+| The browser says it can't connect | Give it a minute after the computer starts. If it still can't, `journalctl -u undergrowth -n 50` says why. |
 
 If none of these fit, take a photo of the terminal window and send it to
 whoever set you up.
+
+## Installed before it started by itself?
+
+Undergrowth 3.11.2 and earlier only ran while its terminal window was open.
+After updating from the Data page to 3.11.3 or newer, paste the line from
+[Installing](#installing) once more. It downloads nothing: it sets the
+installed version up again, so Undergrowth starts with the computer from then
+on.
 
 ## Installed before December 2026?
 
