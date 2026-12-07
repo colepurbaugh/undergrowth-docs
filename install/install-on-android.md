@@ -107,22 +107,17 @@ If none of these fit, take a screenshot and send it to whoever set you up.
 ## Making a release
 
 This part is for whoever builds the app. The app is built on a Windows
-computer with the Android tools set up (see `android/build-app.mjs` in the
-Undergrowth code):
+computer with the Android tools set up (`android/build-app.mjs` in the
+Undergrowth code lists them), as part of the release for every other computer.
 
-```
-node android/build-app.mjs --release
-```
-
-That makes `android/build/undergrowth-<version>.apk`. Make the computers'
-release first (`release\Make a release.cmd`), then add the app to it:
-
-```
-gh release upload v<version> android/build/undergrowth-<version>.apk --repo colepurbaugh/undergrowth-releases
-```
+Double-click `release\Make a release.cmd` and pick **Android app**, or **All
+four** to make the computers' bundles too. When it offers to put the release on
+GitHub, the app goes onto the same release page, where phones download it.
 
 Every version must be signed with **the same key**,
 `%LOCALAPPDATA%\Android\undergrowth.keystore`. A phone only updates to an app
 signed with the key it already has. Signed with any other key, the old app has
-to be uninstalled first, and the phone's records go with it. Keep a copy of
-that file somewhere other than this computer, and never make a new one.
+to be uninstalled first, and the phone's records go with it. So never make a
+new one, and keep a copy away from this computer: in Make a release, **Back up
+the release key and the Android app's key** copies both keys onto a thumb drive
+or backup drive you pick.

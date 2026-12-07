@@ -65,10 +65,13 @@ The Data page lists these, with their versions, but can't update them yet:
 ## For whoever makes releases
 
 Releases are made on the developer's Windows PC with `release\Make a release.cmd`
-in Undergrowth's code. It builds the Windows, Linux and Raspberry Pi versions,
-signs them with the release key, and offers to put them on GitHub and to back
-the key up. `release/README.md` in the code says what it needs.
+in Undergrowth's code. It builds the Windows, Linux and Raspberry Pi versions
+and signs them with the release key. It also builds the Android app, signed
+with the app's own key. Then it offers to put them all on GitHub, and to back
+both keys up on a drive you pick. `release/README.md` in the code says what it
+needs.
 
 Lose the release key and all its copies, or its password, and no new version
 can be signed that your computers will take. Each would then have to be
-updated by hand once, to a new key.
+updated by hand once, to a new key. Lose the Android app's key, and every phone
+has to uninstall the app, losing its records, to take a new version.
