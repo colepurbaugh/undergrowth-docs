@@ -15,31 +15,34 @@ such as a door opening, and anything from Logs:
 
 ## Making a report
 
-Press **+ New report**. A new report is a blank page with one empty tile on
-it, marked **+**.
+The page lists your reports, each with what it covers and what is on it.
+Tap one to open it; **‹ Reports** at the top goes back to the list.
 
-1. **Size the tile.** Drag its bottom-right corner. Width and height snap to
-   a quarter, a third, a half, two thirds, three quarters or the whole page,
-   and the tile says which while you drag. Drag it very short and it becomes
-   as tall as what is in it.
-2. **Press +** and choose what it shows:
+Press **+ Add report** for a new one, a blank page.
+
+1. **Add a block.** Click an empty space on the page, or drag across empty
+   spaces to make a block that size. A panel opens beside the page.
+2. **What it shows:** choose a figure, graph, table and so on:
 
    ![The list of what a tile can show](../images/report-new-tile.png)
 
-3. **Set it up inside the tile**, such as which readings, and press **Save**.
-   The tile becomes the figure, graph, table or sentences, and a new empty tile
-   appears after it for the next thing.
+3. **Set it up**, such as which readings, and press **Add block**. The block
+   fills in at once.
 
-Click the title at the top of the page to change it. Point at a tile to move
-it earlier or later on the page (◀ ▶), change it (⚙) or remove it (✕). Every
-change is saved as you make it.
+Click a block to pick it out. Then drag it to move it, drag its dots to resize
+it, or press **Config** to change it or remove it. Click the title at the top
+of the page to change it. Every change is saved as you make it.
 
-Along the top of the report:
+Above the page:
 
 - **Covers:** today, yesterday, the last 12 or 24 hours, the last 7 or 30
   days, or between two times.
 - **Page:** Letter, portrait or landscape.
+- **Columns:** how many columns cross the page; more columns, smaller blocks.
 - **Print in:** colour or black and white.
+
+**Delete report** is at the bottom of the page. It asks first, and the
+readings and logs the report was made from are kept.
 
 ## What a tile can show
 
