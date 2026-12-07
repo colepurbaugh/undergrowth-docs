@@ -21,17 +21,19 @@ Tap one to open it; **‹ Reports** at the top goes back to the list.
 Press **+ Add report** for a new one, a blank page.
 
 1. **Add a block.** Click an empty space on the page, or drag across empty
-   spaces to make a block that size. A panel opens beside the page.
-2. **What it shows:** choose a figure, graph, table and so on:
+   spaces to make a block that size.
+2. **What should it show?** Tap a figure, graph, table and so on in the list
+   that pops up.
+3. **Set it up** on the block's own page, such as which readings, and press
+   **Add block**. A copy of the block at the top fills in as you go, just as it
+   will print.
 
-   ![The list of what a tile can show](../images/report-new-tile.png)
-
-3. **Set it up**, such as which readings, and press **Add block**. The block
-   fills in at once.
-
-Click a block to pick it out. Then drag it to move it, drag its dots to resize
-it, or press **Config** to change it or remove it. Click the title at the top
-of the page to change it. Every change is saved as you make it.
+Click a block to pick it out. Then drag it to move it, or drag its dots to
+resize it. **Config** opens its page again to change it (**Save changes**) or
+remove it (**Remove block**, at the bottom). Leaving a block's page with
+changes not saved asks first, and **‹** with the report's name goes back to
+the report where you were. Click the title at the top of the page to change it.
+Changes on the report itself are saved as you make them.
 
 Above the page:
 
@@ -64,8 +66,8 @@ and change in its tile, such as "at least 2 °F within 10 minutes".
 
 ## Graphs
 
-A graph tile draws readings over the time the report covers. Set it up in its
-**Config**, where **Covers** can give it a time of its own instead, from the
+A graph tile draws readings over the time the report covers. Set it up on its
+page; under **Title and time**, **Covers** can give it a time of its own instead, from the
 last 12 hours to the last 90 days up to the end of the report; the time then
 shows beside its title. When there are no readings in that time, the graph says
 so and when the newest reading was. (Until December 2026 graphs had a page of their own; the graphs
