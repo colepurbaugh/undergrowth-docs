@@ -245,24 +245,25 @@ from then on.
 
 ### Arranging tiles
 
-- **Move** a tile by dragging **⠿** beside its name, and **resize** it by
-  dragging its bottom right corner. Tiles snap to a grid 8 cells wide and
-  never overlap.
-- **＋ Tile** adds one: a reading or control from the node itself or from
-  anything inside it, a graph of a reading, a tile saying what something is
-  (its type, what it runs on, how it's connected), or, in a cluster,
-  something inside it, summed up, whose own display opens underneath (see
-  [Clusters](clusters.md#a-clusters-display)).
-- **New value…** under **＋ Tile**: give it a name, say whether people type it
-  in, a sensor reports it, or Undergrowth controls it, and give a unit and
-  range. It goes straight onto the display.
-- **Add everything inside** adds the rest at once, **Start again with a tile
-  for each value** goes back to the start, and **Remove every tile** empties
-  the display.
+- **Add a tile** by clicking an empty space on the display, or dragging across
+  empty spaces to make it that size. A pop-up asks **What should it show?**: a
+  reading or control, a tile saying what something is (its type, what it runs
+  on, how it's connected), or, in a cluster, something inside it, summed up,
+  whose own display opens underneath (see
+  [Clusters](clusters.md#a-clusters-display)). In a cluster it first asks which
+  thing inside it. Tapping one opens the new tile's own page (below).
+- **+ A new value** at the end of that list: on the tile's page, give it a
+  name, say whether people type it in, a sensor reports it, or Undergrowth
+  controls it, and give a unit and range.
+- **Move** a tile: click it to pick it out, then drag it. **Resize** it by
+  dragging the dots on its edges. Tiles snap to the grid and never overlap.
+- **Config** at the top of the display: **Add a tile for everything inside**
+  adds the rest at once, **Start again with a tile for each value** goes back
+  to the start, and **Remove every tile** empties the display.
 
 Removing a tile only takes it off the display: the value and its readings
-stay. Changes save straight away, and which displays are open is remembered on
-each device.
+stay. Moving and resizing save straight away, and which displays are open is
+remembered on each device.
 
 On a phone, or in the map's panel, there isn't room for 8 cells, so the tiles
 stack in one column, in the same order.
@@ -271,18 +272,23 @@ stack in one column, in the same order.
 
 <img src="../images/tiles-settings.png" width="300" align="right" alt="Tile settings for a door sensor: name, tile colour, lamp or words only, HIGH and LOW colours, what it says when HIGH and LOW, override, and the glass safety cover">
 
-Right-click a tile, or press **⋯** on it:
+Pick a tile and press **Config** on it (or right-click it), then
+**Configure…**. The tile's own page opens, with **‹** and the display's name
+to go back, a copy of the tile as it will look at the top, and these sections:
 
-- **Name** and **tile colour**.
-- **Looks like**: a switch can be a toggle, a rocker, a lit button, or *hold to
-  run*, which is on only while it is held down. An on/off reading can be a lamp
-  or just words.
-- **Colours and words** for on and off, such as a door that says *Open* and
-  *Closed*.
-- **Override**: set a sensor's reading by hand to test what would happen. See
-  [Manual override](manual-override.md).
-- **Glass safety cover**, and **when a mission is in charge of this** (below).
-- **Remove tile**.
+- **Which data** it shows (and, in a cluster, **Where the data comes from**).
+- **How it shows**: a switch can be a toggle, a rocker, a lit button, or *hold
+  to run*, which is on only while it is held down. An on/off reading can be a
+  lamp or just words; a reading can also be a graph over time.
+- **Name, colours and safety**: its name and tile colour; colours and words
+  for on and off, such as a door that says *Open* and *Closed*; **Override**,
+  to set a sensor's reading by hand to test what would happen (see
+  [Manual override](manual-override.md)); and the **glass safety cover** and
+  **when a mission is in charge of this** (below).
+
+**Save changes** and **Undo changes** appear once something changes; leaving
+with changes not saved asks first. **Remove tile** is at the bottom, and asks
+first too.
 
 <br clear="right">
 
