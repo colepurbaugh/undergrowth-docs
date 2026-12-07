@@ -7,7 +7,7 @@ them, not for any job they do. One release number covers all three.
 
 | Edition | What you can open | Runs on |
 |---|---|---|
-| **Undergrowth** | The full dashboard: nodes, clusters, missions, map, scenarios, graphs, logs, data, reports | A Windows or Linux computer, a Raspberry Pi, or an Android phone or tablet |
+| **Undergrowth** | The full dashboard: nodes, clusters, missions, map, scenarios, logs, data, reports (with graphs) | A Windows or Linux computer, a Raspberry Pi, or an Android phone or tablet |
 | **Undergrowth Lite** | A plain status page: its readings, what is plugged into it, when it last shared, and a link to the map | A small board with Wi-Fi, such as an ESP32-S3 |
 | **Undergrowth Micro** | No web page at all. It shows up as a node in Undergrowth, with how it's connected. | A microcontroller with no Wi-Fi |
 
@@ -103,7 +103,7 @@ Undergrowth takes and how fast it grows, archiving old data into checked zips
 reading and log category, and disk space as readings. config.db no longer
 keeps every log entry twice.
 
-**3.5.0** · *9 November 2026* · A [Graphs](../dashboard/graphs.md) page: readings as dots
+**3.5.0** · *9 November 2026* · A Graphs page (now [part of Reports](../dashboard/reports.md#graphs)): readings as dots
 so gaps show, saved graphs, readings stacked on left and right axes or put
 against each other, colours in bands, blends or by time, anything from Logs
 laid over them, and a range that can be moved, with how long each graph took.

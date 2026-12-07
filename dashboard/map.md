@@ -1,6 +1,6 @@
 # Map
 
-[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · **Map** · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · **Map** · [Scenarios](scenarios.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 The map is under **Map** in the top bar. Everything with a position and **Show** ticked
 under **Map** in its editor appears on it: a greenhouse, a pool, a boat, anything with a place. Here it

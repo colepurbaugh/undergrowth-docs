@@ -1,6 +1,6 @@
 # Clusters
 
-[← Guide](../README.md) · [Nodes](nodes.md) · **Clusters** · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · **Clusters** · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 ## What a cluster is
 

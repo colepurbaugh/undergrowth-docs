@@ -1,6 +1,6 @@
 # Scenarios
 
-[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · **Scenarios** · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · **Scenarios** · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 A scenario is a small, ready-made example to try things on. Open
 **Scenarios** in the top bar and press **Start** on one. Undergrowth sets it

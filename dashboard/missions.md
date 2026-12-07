@@ -1,6 +1,6 @@
 # Missions
 
-[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · **Missions** · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · **Missions** · [Map](map.md) · [Scenarios](scenarios.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 A mission is **a goal**, not a list of steps. "Lights on from 6:00 to 18:00."
 "Tell someone if a crab tank drops below 42 °F." "Take Big Toot to basket 4."

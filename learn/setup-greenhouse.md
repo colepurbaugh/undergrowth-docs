@@ -211,12 +211,13 @@ because the computer owns them. To change them, use the computer. See
 
 Before putting the thermometers in the rooms, check readings arrive.
 
-1. On the computer, open **Graphs** and make a new graph, *Grow rooms*.
-2. Add both thermometers' **temperature** on the left and **humidity** on the
-   right.
+1. On the computer, open **Reports**, press **+ New report** and call it
+   *Grow rooms*, covering the last 12 hours. Add a **Graph** tile.
+2. In the tile's Config, add both thermometers' **temperature** on the left
+   and **humidity** on the right (**+ Stack another reading**).
 3. Dots appear every minute or so. Breathe on one thermometer: its humidity
    jumps.
-4. On the tablet, make the same graph. The same dots should appear there,
+4. On the tablet, make the same report. The same dots should appear there,
    a few seconds later. That proves the tablet is getting the readings.
 
 Now place the thermometers:

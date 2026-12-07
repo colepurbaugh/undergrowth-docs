@@ -1,6 +1,6 @@
 # Nodes
 
-[← Guide](../README.md) · **Nodes** · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
+[← Guide](../README.md) · **Nodes** · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Logs](logs.md) · [Data](data.md) · [Reports](reports.md)
 
 ## What a node is
 

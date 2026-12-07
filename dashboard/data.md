@@ -1,6 +1,6 @@
 # Data
 
-[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Graphs](graphs.md) · [Logs](logs.md) · **Data** · [Reports](reports.md)
+[← Guide](../README.md) · [Nodes](nodes.md) · [Clusters](clusters.md) · [Missions](missions.md) · [Map](map.md) · [Scenarios](scenarios.md) · [Logs](logs.md) · **Data** · [Reports](reports.md)
 
 The **Data** page shows which version of Undergrowth this computer runs, how
 much room Undergrowth takes, what it keeps, and the archives it has made. Each
@@ -30,7 +30,7 @@ Below that, each part on its own:
 | Part | What it holds |
 |---|---|
 | **data.db** | Readings, logs, and the weather and tide answers. |
-| **config.db** | Nodes, clusters, missions, graphs and settings. |
+| **config.db** | Nodes, clusters, missions, reports and settings. |
 | **Archives** | The zips made by archiving, listed further down. |
 | **Unzipped for graphs** | Archives a graph has reached into. They are kept unzipped so the next graph is quick, and **Clear** removes them; they are unzipped again when needed. |
 | **Scenario copy** | The databases of the scenario on the [Scenarios](scenarios.md) page, if one is running. |
@@ -41,7 +41,7 @@ Below that, each part on its own:
 
 **Disk free**, **Data size**, **Config size** and **Archive size** are also
 recorded every 10 minutes as readings of this computer's own node. Draw them
-on [Graphs](graphs.md), or have a [mission](missions.md) raise an alert when
+in a [report's graph](reports.md#graphs), or have a [mission](missions.md) raise an alert when
 disk free drops below a number you choose.
 
 ## Archive
@@ -72,7 +72,7 @@ DB Browser for SQLite. Each archive is listed with the dates it covers, how
 many readings, log entries and weather answers it holds, and its size.
 **Click the name to download it.**
 
-When a graph's range reaches back into an archive, [Graphs](graphs.md) unzips
+When a [report's graph](reports.md#graphs) reaches back into an archive, Undergrowth unzips
 it once and reads it along with data.db. The graph says which archives it
 used. The Logs page does not show archived entries yet.
 
@@ -104,7 +104,7 @@ internet is out.
 
 Archives, readings and video, logs, and weather answers each have a
 **Delete** button beside their heading, under a cover. **Nuke it all**, at the
-bottom, deletes all of them at once. Nodes, clusters, missions, graphs,
+bottom, deletes all of them at once. Nodes, clusters, missions, reports,
 displays and settings are never deleted here.
 
 Deleting can't be undone, so it takes three steps: lift the cover (it drops
