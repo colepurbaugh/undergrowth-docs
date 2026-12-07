@@ -37,8 +37,16 @@ Changes on the report itself are saved as you make them.
 
 Above the page:
 
-- **Covers:** today, yesterday, the last 12 or 24 hours, the last 7 or 30
-  days, or between two times.
+- **Covers:** tap it to choose, in three ways:
+  - **Recent:** the last 12 or 24 hours, 7, 30 or 90 days, or *Or the last*
+    so many minutes, hours, days, weeks or months, picked from lists.
+  - **Calendar:** today, yesterday, this week, last week (weeks start on
+    Sunday), this month or last month.
+  - **Between:** tap a first day and a last day on the month calendar (one
+    day tapped on its own is that day), then pick the hour it starts and ends.
+
+  A line at the bottom says what that comes to, such as *Nov 9, midnight to
+  Nov 23, midnight after · 15 days*, before you press **Use this**.
 - **Page:** Letter, portrait or landscape.
 - **Columns:** how many columns cross the page; more columns, smaller blocks.
 - **Print in:** colour or black and white.
@@ -67,9 +75,9 @@ and change in its tile, such as "at least 2 °F within 10 minutes".
 ## Graphs
 
 A graph tile draws readings over the time the report covers. Set it up on its
-page; under **Title and time**, **Covers** can give it a time of its own instead, from the
-last 12 hours to the last 90 days up to the end of the report; the time then
-shows beside its title. When there are no readings in that time, the graph says
+page; under **Title and time**, **Covers** can give it a time of its own instead,
+chosen the same way, or **Same as the report**. A last so many counts back from
+the end of the report; the time shows beside the graph's title. When there are no readings in that time, the graph says
 so and when the newest reading was. (Until December 2026 graphs had a page of their own; the graphs
 saved there were carried into the reports that used them, and the rest into a
 report called *Saved graphs*.)
