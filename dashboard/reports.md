@@ -65,7 +65,10 @@ and change in its tile, such as "at least 2 °F within 10 minutes".
 ## Graphs
 
 A graph tile draws readings over the time the report covers. Set it up in its
-**Config**. (Until December 2026 graphs had a page of their own; the graphs
+**Config**, where **Covers** can give it a time of its own instead, from the
+last 12 hours to the last 90 days up to the end of the report; the time then
+shows beside its title. When there are no readings in that time, the graph says
+so and when the newest reading was. (Until December 2026 graphs had a page of their own; the graphs
 saved there were carried into the reports that used them, and the rest into a
 report called *Saved graphs*.)
 
