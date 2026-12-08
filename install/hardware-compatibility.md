@@ -22,7 +22,7 @@ reports. See [Undergrowth versions](undergrowth-versions.md) for the editions.
 | Linux Mint | Tested | On two computers, installed by following [Installing on Linux](install-on-linux.md). One has been updated from the Data page. |
 | Ubuntu, and other Linux computers like it | Should work | The same steps as Linux Mint. |
 | Windows 11 PC | Should work | |
-| Raspberry Pi 4 | Tested | A computer of its own for a shed, a greenhouse or a boat, with its own records and radios. Its memory card is made on a Windows PC with Undergrowth already on it, and it updates from the Data page. Needs a proper power supply: the official 5 V 3 A one, or a USB-C PD adapter. |
+| Raspberry Pi 4 | Tested | A computer of its own for a shed, a greenhouse or a boat, with its own records and radios. Its memory card is made on a Windows PC ([Installing on a Raspberry Pi](install-on-raspberry-pi.md)), and it updates from the Data page. Needs a proper power supply: the official 5 V 3 A one, or a USB-C PD adapter. |
 | Raspberry Pi Zero 2 W | Tested | The same card. Small and slow: fine for a few sensors and a radio stick. |
 | Mac | Not tried | |
 
