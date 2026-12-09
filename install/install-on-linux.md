@@ -23,7 +23,7 @@ doesn't go the way this page says, take a photo of the screen and look under
    **Ctrl + Shift + V**, and press **Enter**:
 
    ```bash
-   bash -c "$(curl -fsSL https://raw.githubusercontent.com/colepurbaugh/undergrowth-docs/main/get-undergrowth.sh)"
+   bash -c "$(curl -fsSL https://raw.githubusercontent.com/colepurbaugh/undergrowth-releases/main/get-undergrowth.sh)"
    ```
 
    If it says `curl: command not found`, run `sudo apt install -y curl`

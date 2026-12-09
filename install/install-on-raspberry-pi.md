@@ -68,7 +68,7 @@ It should say
    press **Enter**:
 
    ```powershell
-   irm https://raw.githubusercontent.com/colepurbaugh/undergrowth-docs/main/install/get-pi-card.ps1 | iex
+   irm https://raw.githubusercontent.com/colepurbaugh/undergrowth-releases/main/get-pi-card.ps1 | iex
    ```
 
 3. It finds the card and downloads Undergrowth for the Pi (about 90 MB). Then

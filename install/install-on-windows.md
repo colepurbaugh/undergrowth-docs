@@ -18,7 +18,7 @@ computer needs internet while it downloads.
    press **Enter**:
 
    ```powershell
-   irm https://raw.githubusercontent.com/colepurbaugh/undergrowth-docs/main/get-undergrowth.ps1 | iex
+   irm https://raw.githubusercontent.com/colepurbaugh/undergrowth-releases/main/get-undergrowth.ps1 | iex
    ```
 
 3. Wait. It downloads the newest version (about 75 MB) and unpacks it. Green
