@@ -28,7 +28,7 @@ pictures.
 | A Linux computer (Ubuntu, Mint) | [Installing on Linux](../install/install-on-linux.md) |
 | A Windows computer | [Installing on Windows](../install/install-on-windows.md) |
 | An Android phone or tablet | [Installing on Android](../install/install-on-android.md) |
-| A Raspberry Pi | [Installing on a Raspberry Pi](../install/install-on-raspberry-pi.md): write the card, paste one line |
+| A Raspberry Pi | [Installing on a Raspberry Pi](../install/install-on-raspberry-pi.md): write the card, set it up from a phone |
 
 Each takes a few minutes and needs no account. Undergrowth then opens in the
 browser on that computer, at **http://localhost:3001**.

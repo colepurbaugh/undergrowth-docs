@@ -142,7 +142,7 @@ records, and computers you introduce to each other share them.
 | A Linux computer (Ubuntu, Mint) | [Installing on Linux](install/install-on-linux.md): paste one line |
 | A Windows computer | [Installing on Windows](install/install-on-windows.md): download one file and unpack it |
 | An Android phone or tablet | [Installing on Android](install/install-on-android.md): download the app |
-| A Raspberry Pi | [Installing on a Raspberry Pi](install/install-on-raspberry-pi.md): write the card, paste one line |
+| A Raspberry Pi | [Installing on a Raspberry Pi](install/install-on-raspberry-pi.md): write the card, set it up from a phone |
 
 New versions come from your other Undergrowth computers, or from the internet,
 and are installed with one button: see [Updates](install/updates.md).
@@ -188,7 +188,7 @@ The top bar has **Nodes**, **Clusters** and **Missions**, then the other pages
 |---|---|
 | [Installing on Linux](install/install-on-linux.md) | Paste one line; it starts with the computer |
 | [Installing on Windows](install/install-on-windows.md) | Download one file and unpack it |
-| [Installing on a Raspberry Pi](install/install-on-raspberry-pi.md) | Write the card, paste one line; the Pi needs no internet |
+| [Installing on a Raspberry Pi](install/install-on-raspberry-pi.md) | Write the card, set it up from a phone; the Pi needs no internet |
 | [Installing on Android](install/install-on-android.md) | Download the app |
 | [Updates](install/updates.md) | How a new version reaches each computer, Update and Undo, and why only signed versions are taken |
 | [Hardware compatibility](install/hardware-compatibility.md) | Which computers, phones, boards, sensors, plugs and relays Undergrowth runs on or works with, and how far each has been tried |

@@ -44,3 +44,9 @@ through again.
 light and dark. They are drawn in `three-ideas.html`, not taken from the
 dashboard, so Undergrowth doesn't need to be running. To watch one play, open
 `three-ideas.html#grow` (or another figure's name) in a browser.
+
+`node pi-setup.mjs ../../undergrowth/pi/setup.mjs` takes the pictures of a
+Raspberry Pi's setup page (`images/pi-setup-*.png`) for
+[Installing on a Raspberry Pi](../install/install-on-raspberry-pi.md). It runs
+the page from the Undergrowth repository on this computer, with made-up Wi-Fi
+networks, name and setup code; nothing else needs to be running.
