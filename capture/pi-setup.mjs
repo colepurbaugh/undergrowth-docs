@@ -1,7 +1,7 @@
 // Takes the pictures of a Raspberry Pi's setup page (images/pi-setup-*.png) for
 // install/install-on-raspberry-pi.md. The page is pi/setup.mjs in the
 // Undergrowth repository, run here on this computer with made-up Wi-Fi
-// networks and a made-up name, address and setup code:
+// networks and a made-up name, address, setup code and one-time pass:
 //   node pi-setup.mjs ../../undergrowth/pi/setup.mjs
 import { spawn } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs'
@@ -20,6 +20,7 @@ swap("const ADDRESS = '10.42.0.1'", "const ADDRESS = '127.0.0.1:8401'")
 swap("import { hostname } from 'node:os'", "const hostname = () => 'mossy-otter'")
 swap("const setupCode = () =>", "const setupCode = () => 'k7m2xq9p'; const setupCode_real = () =>")
 swap("async function join(", "async function join_real(")
+swap("let pass = '', passAskedAt = 0, passUntil = 0", "let pass = 'made-up-pass', passAskedAt = 0, passUntil = Date.now() + 600_000")
 swap("if (!/^(::ffff:)?10", "if (false && /^(::ffff:)?10")
 swap("main().catch(", "false && main().catch(")
 t = t.replace(/const log = line => \{[^\n]*/, 'const log = line => {}')
@@ -29,7 +30,7 @@ server.listen(PORT, '127.0.0.1')
 async function join({ ssid: name }) {
   Object.assign(state, { phase: 'joining', ssid: name, error: '', moving: false })
   await sleep(4000)
-  Object.assign(state, { phase: 'joined', address: '192.168.1.50' })
+  Object.assign(state, { phase: 'joined', address: '192.168.1.50' }); offAt = Date.now() + 600_000
 }
 `
 const preview = join(mkdtempSync(join(tmpdir(), 'ug-pi-setup-')), 'preview.mjs')
@@ -48,7 +49,7 @@ try {
   await page.getByLabel(/Password/).fill('correct horse')
   await shot('pi-setup-password.png')
   await page.getByRole('button', { name: 'Join' }).click()
-  await page.getByText('192.168.1.50').waitFor({ timeout: 15000 })
+  await page.getByRole('link', { name: 'Open mossy-otter' }).waitFor({ timeout: 15000 })
   await shot('pi-setup-joined.png')
   console.log('took images/pi-setup-wifi.png, pi-setup-password.png, pi-setup-joined.png')
 } finally {

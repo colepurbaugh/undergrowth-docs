@@ -104,8 +104,11 @@ The computer has to be listening on the network. A Pi always is; a PC needs
 `UG_HOST=0.0.0.0`, as in [Installing on Linux](../install/install-on-linux.md).
 
 **The first screen on a Pi.** A Pi has no screen of its own to let the first
-browser in from, so its card carries a **setup code**, shown when the card was
-made. Type it on the waiting page under *Setting this node up?*, with a name for
+browser in from. The phone that sets it up is let in by the **Open** button at
+the end of setting it up (see
+[Installing on a Raspberry Pi](../install/install-on-raspberry-pi.md#4-open-it)).
+Any other browser can use the Pi's **setup code**, under *Other ways in* on that
+page and in `undergrowth.txt` on its card. Type it on the waiting page under *Setting this node up?*, with a name for
 the screen, and that browser is let in, able to change things. **⚙ → Screens**
 can change the setup code or turn it off. After five wrong codes it makes
 everyone wait a minute.

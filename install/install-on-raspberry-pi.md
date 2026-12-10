@@ -14,7 +14,7 @@ Computer                Raspberry Pi                    Phone
                            its own Wi-Fi  ─────────────► 3 Join it, pick
                                                            your Wi-Fi
                          4 It joins your Wi-Fi ◄───────    and its password
-                                                         5 Open http://its-name.local
+                                                         5 Tap Open
 ```
 
 Undergrowth hasn't been tried on many Pis yet. If something doesn't go the way
@@ -77,31 +77,39 @@ minutes. The green light shows how it's going:
    opens within half a minute, open a browser and go to
    **http://10.42.0.1**.
 3. Pick your Wi-Fi, type its password, and press **Join**. The page also takes
-   the phone's time zone, for the clock times in missions.
+   the phone's time zone, for the clock times in missions. There is no rush:
+   the setup Wi-Fi stays on until the Pi is on a Wi-Fi.
 
-<picture><img src="../images/pi-setup-wifi.png" width="240" alt="The Pi's page on a phone: Set up mossy-otter, which Wi-Fi should it use? Barn, Farmhouse, Library guest"></picture>
+<picture><img src="../images/pi-setup-wifi.png" width="240" alt="The Pi's page on a phone: Set up mossy-otter, no time limit, which Wi-Fi should it use? Barn, Farmhouse, Library guest"></picture>
 <picture><img src="../images/pi-setup-password.png" width="240" alt="Barn picked: a password box, the time zone and country from the phone, and Join"></picture>
 
-4. A few seconds later the page says *It's on Barn*, with the Pi's **address**
-   and its **setup code**. **Take a screenshot.**
-5. Press **Done: turn the hotspot off**.
+4. A few seconds later the page says *It's on Barn*, with an **Open** button
+   and how long it works for: **10 minutes**.
 
-<picture><img src="../images/pi-setup-joined.png" width="240" alt="It's on Barn: address mossy-otter.local or 192.168.1.50, and the setup code"></picture>
+<picture><img src="../images/pi-setup-joined.png" width="240" alt="It's on Barn: switch this phone back to Barn, tap Open mossy-otter, works for 9:54 more, Copy the link, Other ways in"></picture>
 
 If the password was wrong, the page says so: type it again. If the phone drops
 off the Pi's Wi-Fi for a moment, join it again: the page carries on.
 
 ## 4. Open it
 
-Switch the phone back to your own Wi-Fi, then open the address from the
-screenshot, such as **http://mossy-otter.local**. Some Android phones can't
-open *.local* addresses: use the number instead, such as
-`http://192.168.1.50`.
+1. Switch the phone back to your own Wi-Fi.
+2. Go back to the Pi's page and tap **Open mossy-otter**.
 
-The page says the screen isn't let in yet. Under *Setting this node up?*, type
-the **setup code** and a name for this screen. That browser is let in, able to
-change things. Other screens are let in from there: see
+Undergrowth opens on the phone, which is let in, able to change things, with
+no code to type. The setup Wi-Fi turns off by itself. The Open button works
+**once**: other phones and computers are let in from this one, see
 [Letting a screen in](../dashboard/sharing.md#letting-a-screen-in).
+
+If the Pi's page closes when the phone leaves the setup Wi-Fi (some phones'
+*Sign in to network* window does), press **Copy the link** first, then paste
+it into the phone's browser once it is back on your Wi-Fi.
+
+**Other ways in**, at the bottom of the page, has the Pi's address, such as
+**http://mossy-otter.local** or `http://192.168.1.50`, and its **setup code**.
+Any browser on your Wi-Fi can open that address and type the setup code under
+*Setting this node up?*. Some Android phones can't open *.local* addresses: use
+the number instead.
 
 To look around, follow
 [A first look around](../learn/getting-started.md#a-first-look-around).
@@ -138,6 +146,8 @@ the first time it starts.
 | *The password didn't work* | Check it: capitals count. A Pi Zero 2 W can't see 5 GHz Wi-Fi, so pick the 2.4 GHz one if there are two. |
 | Your Wi-Fi isn't in the list | Press **Look again**. For a hidden Wi-Fi, press **Not listed? Type its name**. |
 | The green light blinks fast | Put the card in a computer and open `undergrowth-setup.log` on it. The last lines say what went wrong. Take a photo of them. |
+| Tapping Open says the phone is still on the setup hotspot | Switch the phone to your own Wi-Fi first, then tap Open again. |
+| *The Open link has run out* or *was used already* | Open the Pi's address under **Other ways in** and type the setup code. |
 | The address doesn't open | Check the phone is back on your own Wi-Fi. Try the number instead of the name. |
 | Lost the setup code | Put the card in a computer and open `undergrowth.txt` on it: the code is after *UG_SETUP_CODE=*. |
 

@@ -49,4 +49,4 @@ dashboard, so Undergrowth doesn't need to be running. To watch one play, open
 Raspberry Pi's setup page (`images/pi-setup-*.png`) for
 [Installing on a Raspberry Pi](../install/install-on-raspberry-pi.md). It runs
 the page from the Undergrowth repository on this computer, with made-up Wi-Fi
-networks, name and setup code; nothing else needs to be running.
+networks, name, setup code and Open link; nothing else needs to be running.
