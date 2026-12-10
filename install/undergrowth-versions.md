@@ -14,7 +14,7 @@ them, not for any job they do. One release number covers all three.
 Each one says which it is:
 
 - **Undergrowth** shows its version beside the name in the top bar. Hover it to
-  see what it's running on, such as *Undergrowth 3.11.2 · Windows PC*.
+  see what it's running on, such as *Undergrowth 3.12.2 · Windows PC*.
 - **Undergrowth Lite** shows it at the top of its page, at the bottom right of
   its screen, and full-screen for a moment when it starts. Its page says the
   map is elsewhere, and once a computer running Undergrowth has connected, it
@@ -26,47 +26,38 @@ Computers share with each other as long as they speak the same sharing
 protocol (see [Sharing between computers](../dashboard/sharing.md)), whatever their
 editions and versions.
 
-## Current version: 3.11.2
+## Current version: 3.12.2
 
-*5 December 2026*
+*9 December 2026*
 
 | Edition | Version | Status |
 |---|---|---|
-| Undergrowth | 3.11.2 | In use |
+| Undergrowth | 3.12.2 | In use |
 | Undergrowth Lite | 3.9.0 | Built, for the ESP32-S3 Feathers (nothing new for Lite since) |
 | Undergrowth Micro | — | Not built yet |
 
-New in 3.11 (3.11.0 on 4 December, 3.11.1 and 3.11.2 on 4 and 5 December):
+New in 3.12 (3.12.0 and 3.12.1 on 8 December, 3.12.2 on 9 December):
 
-- **Updates.** New versions pass between your computers with no internet, or
-  come from GitHub once a day, and are installed with **Update** or
-  **Update all** on the Data page, with **Undo update** to go back. Only
-  versions signed by Undergrowth's developer are taken. See [Updates](updates.md).
-- **Installing with no account.** Releases are public, so Linux and Windows
-  install by pasting one line, and the Android app is a plain download. See
-  [Getting Undergrowth](../README.md#getting-undergrowth).
-- **A page for each mission**, with its triggers, actions, logic, connections
-  and logs. An action that switches something can **turn it back** when the
-  triggers stop. See [Missions](../dashboard/missions.md).
-- **Missions on more than one computer.** A mission can switch something that
-  belongs to another computer, and that computer decides between all the
-  missions that want it, by priority. See
-  [Missions on more than one computer](../dashboard/missions.md#missions-on-more-than-one-computer).
-- **Other Undergrowth computers** you can reach show in **Nodes**, locked
-  until they join one of your authentication clusters.
-- **Undergrowth opens on Nodes**, not the map. The Nodes and Clusters tables
-  sort by any column; a node's *type* is now its **Description**, with tags.
-- **More devices as nodes:** USB relays, Wi-Fi plugs (Tuya), and radio sticks,
-  which hear pool floats with no gateway. A Raspberry Pi is first in
-  **+ Add Node**, with the steps from a blank card.
-- **Bluetooth sensors** can be added from a screen that's let in to change
-  things.
+- **A Raspberry Pi from one file.** Write the Pi image to a card with Etcher,
+  power the Pi, and tell it your Wi-Fi from a phone: it makes a Wi-Fi of its
+  own for that. No screen, keyboard or Windows script. See
+  [Installing on a Raspberry Pi](install-on-raspberry-pi.md). (3.12.2)
+- **Phones and tablets** use their own camera and microphone as part of their
+  node, and hear Bluetooth sensors through the app. See
+  [Installing on Android](install-on-android.md).
+- **A tidier dashboard.** Lists are rows you can open, and adding or editing a
+  node, cluster, report block or display tile happens on a page of its own
+  instead of a pop-up.
+- **Graphs are part of Reports.** A graph block can cover its own time, picked
+  with a new time picker (Recent, Calendar, Between).
 
 <div style="page-break-after: always"></div>
 
 ---
 
 ## Earlier versions
+
+**3.11** · *4 and 5 December 2026* · Updates passed between computers or taken from GitHub, with Update and Undo update on the Data page; installing with no account; a page for each mission; missions on more than one computer; other Undergrowth computers listed in Nodes; USB relays, Wi-Fi plugs and radio sticks as nodes. See [Updates](updates.md) and [Missions](../dashboard/missions.md).
 
 **3.10.0** · *22 November 2026* · Screens: a phone, tablet or laptop with
 nothing installed can use an Undergrowth computer's dashboard in its web
