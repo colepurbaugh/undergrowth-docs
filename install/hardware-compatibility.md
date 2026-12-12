@@ -24,6 +24,7 @@ reports. See [Undergrowth versions](undergrowth-versions.md) for the editions.
 | Windows 11 PC | Should work | |
 | Raspberry Pi 4 | Tested | A computer of its own for a shed, a greenhouse or a boat, with its own records and radios. Its memory card is written from one file and set up from a phone ([Installing on a Raspberry Pi](install-on-raspberry-pi.md)), and it updates from the Data page. Needs a proper power supply: the official 5 V 3 A one, or a USB-C PD adapter. |
 | Raspberry Pi Zero 2 W | Tested | The same card. Small and slow: fine for a few sensors and a radio stick. |
+| Raspberry Pi 5, Pi 3 | Should work | The same card. A Pi 3 has the same processor as a Zero 2 W. An older Pi 2 or Pi 1 won't: it can't run the card's 64-bit system, and has no Wi-Fi to be set up with. |
 | Mac | Not tried | |
 
 ## Phones and tablets

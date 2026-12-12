@@ -45,6 +45,16 @@ light and dark. They are drawn in `three-ideas.html`, not taken from the
 dashboard, so Undergrowth doesn't need to be running. To watch one play, open
 `three-ideas.html#grow` (or another figure's name) in a browser.
 
+`npm run capture-install` draws the pictures on the install pages
+(`images/install-*.png`): the phone strips for the Pi and Android, and how
+PowerShell and a Linux terminal look when the install is done. They are drawn
+in `install-pictures.html`, close enough to the real screens rather than
+screenshots, so Undergrowth doesn't need to be running. The Pi's strip puts
+the pictures from `pi-setup.mjs` (below) into phone frames: run that first if
+the Pi's setup page has changed. The icons on the install pages
+(`images/icons/*.svg`) come from the dashboard's own set: in the Undergrowth
+repository, run `node design/make-guide-icons.mjs`.
+
 `node pi-setup.mjs ../../undergrowth/pi/setup.mjs` takes the pictures of a
 Raspberry Pi's setup page (`images/pi-setup-*.png`) for
 [Installing on a Raspberry Pi](../install/install-on-raspberry-pi.md). It runs

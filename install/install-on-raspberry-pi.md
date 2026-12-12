@@ -2,166 +2,134 @@
 
 [← Guide](../README.md)
 
-This page puts Undergrowth on a Raspberry Pi with no screen or keyboard. You
-write one file to its memory card, power the Pi, and tell it your Wi-Fi from a
-phone. **The Pi needs no internet.** It takes about 15 minutes.
+Put Undergrowth on a Raspberry Pi in about 15 minutes. The Pi needs no screen
+or keyboard, and no internet.
 
-```
-Computer                Raspberry Pi                    Phone
-────────                ────────────                    ─────
-1 Write the image
-  to the card  ──card──► 2 Power it: it makes
-                           its own Wi-Fi  ─────────────► 3 Join it, pick
-                                                           your Wi-Fi
-                         4 It joins your Wi-Fi ◄───────    and its password
-                                                         5 Tap Open
-```
+<table>
+<tr><td><img src="../images/icons/computer.svg" width="40" alt=""></td><td><b>1 · Write the card</b><br>On your computer, with Etcher</td></tr>
+<tr><td><img src="../images/icons/pi.svg" width="40" alt=""></td><td><b>2 · Start the Pi</b><br>Card in, power on, wait for the green light</td></tr>
+<tr><td><img src="../images/icons/phone.svg" width="40" alt=""></td><td><b>3 · Connect from your phone</b><br>Pick your Wi-Fi, then tap Open</td></tr>
+</table>
 
-Undergrowth hasn't been tried on many Pis yet. If something doesn't go the way
-this page says, take a photo and look under
-[If something goes wrong](#if-something-goes-wrong).
+> [!TIP]
+> **Having trouble?** If any step doesn't go as described, see
+> [Troubleshooting](#troubleshooting).
 
 ## What you need
 
-- A **Raspberry Pi 4 or 5**. A Pi Zero 2 W works too, slowly, for a few
-  sensors.
-- A **microSD card**, 16 GB or more. Everything on it is wiped.
-- A **proper power supply**: the official 5 V 3 A one, or a USB-C PD
-  adapter. A USB hub or a computer's USB port isn't enough: the Pi keeps
-  restarting.
-- A **computer with a card reader**: Windows, Mac or Linux.
-- A **phone** (or tablet) with Wi-Fi.
-- The **Wi-Fi** the Pi will join, and its password. A Pi Zero 2 W only joins
-  2.4 GHz Wi-Fi.
-- No account.
+<table>
+<tr>
+<td><img src="../images/icons/pi.svg" width="40" alt=""></td><td><b>Raspberry Pi 4 or Zero 2 W</b><br>Tested. A Pi 3 or Pi 5 should work too: see <a href="hardware-compatibility.md#computers">Hardware compatibility</a>.</td>
+<td><img src="../images/icons/card.svg" width="40" alt=""></td><td><b>microSD card</b><br>16 GB or more. It gets wiped.</td>
+</tr>
+<tr>
+<td><img src="../images/icons/computer.svg" width="40" alt=""></td><td><b>Computer with a card reader</b><br>Windows, Mac or Linux</td>
+<td><img src="../images/icons/flash.svg" width="40" alt=""></td><td><b>balenaEtcher</b><br>Free, from <a href="https://etcher.balena.io">etcher.balena.io</a></td>
+</tr>
+<tr>
+<td><img src="../images/icons/phone.svg" width="40" alt=""></td><td><b>Phone, tablet or computer</b><br>With Wi-Fi and a browser</td>
+<td><img src="../images/icons/wifi.svg" width="40" alt=""></td><td><b>Your Wi-Fi</b><br>Its name and password</td>
+</tr>
+</table>
 
-## 1. Write the image to the card
+## <img src="../images/icons/computer.svg" width="32" align="absmiddle" alt=""> 1. Write the card
 
-1. From **https://github.com/colepurbaugh/undergrowth-releases/releases/latest**,
-   download the file ending in **-pi.img.xz**, such as
-   `undergrowth-3.12.2-pi.img.xz` (about 650 MB). Leave it as it is: it
-   needn't be unpacked.
-2. Download and install **balenaEtcher** from
-   [etcher.balena.io](https://etcher.balena.io).
-3. Put the card in the computer. Open Etcher and choose:
-   **Flash from file** → the file you downloaded → **Select target** → the
-   card → **Flash!** Windows asks to let Etcher make changes: say yes.
-4. When it says *Flash Complete*, Windows may say a drive needs formatting.
-   **Press Cancel**: that is the Pi's own part of the card.
+1. **[Download the Pi image](https://github.com/colepurbaugh/undergrowth-releases/releases/latest)**:
+   the file ending in `-pi.img.xz`. No need to unzip it.
+2. Put the card in your computer and open **Etcher**: **Flash from file** →
+   the image → **Select target** → the card → **Flash!**
+3. When it says *Flash Complete*, take the card out. If Windows offers to
+   format a drive, press **Cancel**.
 
 <details>
 <summary>Using Raspberry Pi Imager instead</summary>
 
-Choose your Pi, then **Choose OS** → **Use custom** → the file you downloaded
-→ **Choose storage** → the card. When it asks about OS customisation, choose
-**No**: the phone does that part.
+Choose your Pi, then **Choose OS** → **Use custom** → the image → **Choose
+storage** → the card. When it asks about OS customisation, choose **No**: your
+phone does that part.
 </details>
 
-## 2. Start the Pi
+## <img src="../images/icons/pi.svg" width="32" align="absmiddle" alt=""> 2. Start the Pi
 
-Put the card in the Pi and plug in the power. The first start takes a few
-minutes. The green light shows how it's going:
+Put the card in the Pi and plug in the power. After about 3 minutes, the green
+light beats **two by two**: it's ready for your phone.
+
+## <img src="../images/icons/phone.svg" width="32" align="absmiddle" alt=""> 3. Connect from your phone
+
+1. In your phone's Wi-Fi settings, join **Undergrowth setup**. It has the Pi's
+   name after it, such as *Undergrowth setup mossy-otter*, and no password.
+2. The setup page opens by itself. Pick your Wi-Fi, type its password and tap
+   **Join**.
+3. When it says *It's on* your Wi-Fi, switch your phone back to your own
+   Wi-Fi, then tap **Open**.
+
+<img src="../images/install-pi-phones.png" width="754" alt="The Pi's setup page on a phone: 1, pick your Wi-Fi from the list; 2, type its password and tap Join; 3, it's on Barn, tap Open mossy-otter">
+
+**That's it.** Undergrowth opens on your phone. Next, take
+[a first look around](../learn/getting-started.md#a-first-look-around).
+
+## Good to know
+
+- **Other phones and computers:** the Open button works once. Let others in
+  from this phone: see [Letting a screen in](../dashboard/sharing.md#letting-a-screen-in).
+- **Power cuts:** Undergrowth starts again by itself whenever the Pi does.
+- **A new Wi-Fi:** if the Pi can't reach its Wi-Fi when it starts, it makes
+  its setup Wi-Fi again. Repeat [step 3](#-3-connect-from-your-phone). Its name and
+  records stay.
+- **Updates:** open **Data** and press **Update**. See [Updates](updates.md).
+- **Another Pi:** write the same image to another card. Each Pi picks its own
+  name.
+
+## Troubleshooting
+
+### <img src="../images/icons/pi.svg" width="24" align="absmiddle" alt=""> Starting the Pi
 
 | Green light | Means |
 |---|---|
-| Flickering | Raspberry Pi OS is starting |
-| Beating, two by two | Undergrowth is setting itself up, or waiting for a phone |
-| **On, steady** | **Undergrowth is running, on your Wi-Fi** |
-| Blinking fast | Something went wrong: see [below](#if-something-goes-wrong) |
-
-## 3. Tell it your Wi-Fi from a phone
-
-1. Within about 3 minutes, a new Wi-Fi appears on the phone, with the Pi's
-   made-up name: **Undergrowth setup mossy-otter**. It has no password. Join it.
-2. The phone shows *Sign in to network* and opens the Pi's page. If nothing
-   opens within half a minute, open a browser and go to
-   **http://10.42.0.1**.
-3. Pick your Wi-Fi, type its password, and press **Join**. The page also takes
-   the phone's time zone, for the clock times in missions. There is no rush:
-   the setup Wi-Fi stays on until the Pi is on a Wi-Fi.
-
-<picture><img src="../images/pi-setup-wifi.png" width="240" alt="The Pi's page on a phone: Set up mossy-otter, no time limit, which Wi-Fi should it use? Barn, Farmhouse, Library guest"></picture>
-<picture><img src="../images/pi-setup-password.png" width="240" alt="Barn picked: a password box, the time zone and country from the phone, and Join"></picture>
-
-4. A few seconds later the page says *It's on Barn*, with an **Open** button
-   and how long it works for: **10 minutes**.
-
-<picture><img src="../images/pi-setup-joined.png" width="240" alt="It's on Barn: switch this phone back to Barn, tap Open mossy-otter, works for 9:54 more, Copy the link, Other ways in"></picture>
-
-If the password was wrong, the page says so: type it again. If the phone drops
-off the Pi's Wi-Fi for a moment, join it again: the page carries on.
-
-## 4. Open it
-
-1. Switch the phone back to your own Wi-Fi.
-2. Go back to the Pi's page and tap **Open mossy-otter**.
-
-Undergrowth opens on the phone, which is let in, able to change things, with
-no code to type. The setup Wi-Fi turns off by itself. The Open button works
-**once**: other phones and computers are let in from this one, see
-[Letting a screen in](../dashboard/sharing.md#letting-a-screen-in).
-
-If the Pi's page closes when the phone leaves the setup Wi-Fi (some phones'
-*Sign in to network* window does), press **Copy the link** first, then paste
-it into the phone's browser once it is back on your Wi-Fi.
-
-**Other ways in**, at the bottom of the page, has the Pi's address, such as
-**http://mossy-otter.local** or `http://192.168.1.50`, and its **setup code**.
-Any browser on your Wi-Fi can open that address and type the setup code under
-*Setting this node up?*. Some Android phones can't open *.local* addresses: use
-the number instead.
-
-To look around, follow
-[A first look around](../learn/getting-started.md#a-first-look-around).
-
-Undergrowth starts whenever the Pi does, and starts again by itself after a
-power cut.
-
-## Moving it to another Wi-Fi
-
-When the Pi starts and can't reach its Wi-Fi within a minute (a new place, or
-a changed password), it makes its setup Wi-Fi again. Join it and pick the new
-Wi-Fi as in [step 3](#3-tell-it-your-wi-fi-from-a-phone). Its name, setup code
-and records stay as they were.
-
-## Getting the newest version
-
-Open the **Data** page. Under *Software* it shows the Pi's version and the
-newest one it knows of, from your other Undergrowth computers or from the
-internet. Press **Update**. Undergrowth starts again by itself a moment later.
-Your records stay as they are, and **Undo update** goes back if the new
-version gives trouble. See [Updates](updates.md).
-
-## Another Pi
-
-Write the same file to another card. Each Pi makes its own name and setup code
-the first time it starts.
-
-## If something goes wrong
+| Flickering | The Pi is starting |
+| Beating, two by two | Setting itself up, or waiting for your phone |
+| **On, steady** | **Running, on your Wi-Fi** |
+| Blinking fast | Something went wrong: see below |
 
 | What you see | What to do |
 |---|---|
-| No *Undergrowth setup* Wi-Fi after 5 minutes | If the green light never stays on and the Pi keeps restarting, the power supply is too weak. Otherwise, unplug the power, wait 10 seconds and plug it in again. |
-| The Pi's page doesn't open by itself | Open **http://10.42.0.1** in the phone's browser, while the phone is on the Pi's Wi-Fi. |
-| *The password didn't work* | Check it: capitals count. A Pi Zero 2 W can't see 5 GHz Wi-Fi, so pick the 2.4 GHz one if there are two. |
-| Your Wi-Fi isn't in the list | Press **Look again**. For a hidden Wi-Fi, press **Not listed? Type its name**. |
-| The green light blinks fast | Put the card in a computer and open `undergrowth-setup.log` on it. The last lines say what went wrong. Take a photo of them. |
-| Tapping Open says the phone is still on the setup hotspot | Switch the phone to your own Wi-Fi first, then tap Open again. |
-| *The Open link has run out* or *was used already* | Open the Pi's address under **Other ways in** and type the setup code. |
-| The address doesn't open | Check the phone is back on your own Wi-Fi. Try the number instead of the name. |
-| Lost the setup code | Put the card in a computer and open `undergrowth.txt` on it: the code is after *UG_SETUP_CODE=*. |
+| No *Undergrowth setup* Wi-Fi after 5 minutes | Unplug the power, wait 10 seconds and plug it in again. |
+| The Pi keeps restarting | The power supply is too weak. Use the official one (5 V 3 A) or a USB-C PD adapter, not a computer's USB port or a hub. |
+| The green light blinks fast | Put the card in a computer and open `undergrowth-setup.log` on it. The last lines say what went wrong. |
 
-If none of these fit, send the photos to whoever set you up.
+### <img src="../images/icons/wifi.svg" width="24" align="absmiddle" alt=""> Joining your Wi-Fi
 
-## What's on the Pi
+| What you see | What to do |
+|---|---|
+| The setup page doesn't open | Stay on the setup Wi-Fi and open **http://10.42.0.1** in your browser. |
+| *The password didn't work* | Type it again: capitals count. A Pi Zero 2 W only sees 2.4 GHz Wi-Fi, so pick that one if there are two. |
+| Your Wi-Fi isn't in the list | Tap **Look again**. For a hidden Wi-Fi, tap **Not listed? Type its name**. |
+| The phone dropped off the setup Wi-Fi | Join it again: the page carries on. There's no time limit. |
+
+### <img src="../images/icons/phone.svg" width="24" align="absmiddle" alt=""> Opening Undergrowth
+
+| What you see | What to do |
+|---|---|
+| The page closed when you switched Wi-Fi | Some phones close it. Next time, tap **Copy the link** before switching, then paste it into your browser. Or use **Other ways in**, below. |
+| *Still on the setup hotspot* | Switch the phone to your own Wi-Fi first, then tap **Open** again. |
+| *The Open link has run out* or *was used already* | Under **Other ways in** on the setup page is the Pi's address, such as **http://mossy-otter.local**, and its setup code. Open the address on your Wi-Fi and type the code under *Setting this node up?* |
+| The address doesn't open | Check the phone is on your own Wi-Fi. Some Android phones can't open *.local* names: use the number instead, such as `http://192.168.1.50`. |
+| Lost the setup code | Put the card in a computer and open `undergrowth.txt` on it: the code is after `UG_SETUP_CODE=`. |
+
+Still stuck? Take a photo of the light or the screen and send it to whoever set
+you up.
+
+<details>
+<summary>What's on the Pi</summary>
 
 | Where | What |
 |---|---|
 | `/opt/undergrowth` | The version that runs, with older ones beside it for Undo update |
 | `/var/lib/undergrowth` | Your records |
 | `/etc/undergrowth/settings` | Undergrowth's settings |
-| `undergrowth.txt` and `undergrowth-setup.log` on the card | The Pi's name and setup code, and what the setup did, readable from any computer |
+| `undergrowth.txt` and `undergrowth-setup.log` on the card | The Pi's name and setup code, and what setup did, readable from any computer |
 
 The Pi has no user to log in with: it is reached through Undergrowth's pages.
-The Wi-Fi password stays on the Pi, never on the card, since anyone holding
+Your Wi-Fi password stays on the Pi, never on the card, since anyone holding
 the card could read it.
+</details>

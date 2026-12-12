@@ -1,118 +1,126 @@
 # Installing on Linux
 
-This page puts Undergrowth on a Linux computer, such as Ubuntu or Linux Mint.
-You paste one line, and after that it runs by itself: it starts whenever the
-computer does, even with nobody logged in. It takes a few minutes, and the
-computer needs internet while it downloads.
+[← Guide](../README.md)
 
-Undergrowth hasn't been tried on many Linux computers yet. If something
-doesn't go the way this page says, take a photo of the screen and look under
-[If something goes wrong](#if-something-goes-wrong).
+Put Undergrowth on a Linux computer, such as Ubuntu or Linux Mint, in a few
+minutes. After that it runs by itself, whenever the computer is on.
+
+<table>
+<tr><td><img src="../images/icons/terminal.svg" width="40" alt=""></td><td><b>1 · Paste one line</b><br>Into a terminal</td></tr>
+<tr><td><img src="../images/icons/download.svg" width="40" alt=""></td><td><b>2 · Let it install</b><br>Type your password when it asks</td></tr>
+<tr><td><img src="../images/icons/computer.svg" width="40" alt=""></td><td><b>3 · Open Undergrowth</b><br>Double-click its icon</td></tr>
+</table>
+
+> [!TIP]
+> **Having trouble?** If any step doesn't go as described, see
+> [Troubleshooting](#troubleshooting).
 
 ## What you need
 
-- A Linux computer with an ordinary PC processor and internet. A Raspberry Pi
-  gets a card made for it instead.
-- Nothing else. No account is needed.
+<table>
+<tr>
+<td><img src="../images/icons/computer.svg" width="40" alt=""></td><td><b>Linux computer</b><br>From 2022 or newer, with an ordinary PC processor. Linux Mint is tested; Ubuntu should work.</td>
+<td><img src="../images/icons/wifi.svg" width="40" alt=""></td><td><b>Internet</b><br>Only while it downloads, about 85 MB</td>
+</tr>
+</table>
 
-## Installing
+No account needed. On a Raspberry Pi? Use
+[Installing on a Raspberry Pi](install-on-raspberry-pi.md) instead.
 
-1. Open a terminal with **Ctrl + Alt + T**, or find *Terminal* in the
-   applications menu.
-2. Copy this whole line, paste it into the terminal with
-   **Ctrl + Shift + V**, and press **Enter**:
+## <img src="../images/icons/terminal.svg" width="32" align="absmiddle" alt=""> 1. Paste one line
+
+1. Open a terminal with **Ctrl + Alt + T**.
+2. Copy this line, paste it with **Ctrl + Shift + V**, and press **Enter**:
 
    ```bash
    bash -c "$(curl -fsSL https://raw.githubusercontent.com/colepurbaugh/undergrowth-releases/main/get-undergrowth.sh)"
    ```
 
-   If it says `curl: command not found`, run `sudo apt install -y curl`
-   first, then paste the line again.
-3. When it asks for a password, type this computer's password and press
-   **Enter**. Nothing shows while you type, which is normal.
-4. Wait. It downloads the newest version (about 85 MB) and sets it up. Green
-   lines say what it's doing. It's done when it says
-   **Undergrowth is installed**. Undergrowth is already running by then.
-   Close the terminal.
+## <img src="../images/icons/download.svg" width="32" align="absmiddle" alt=""> 2. Let it install
 
-There is now an **Undergrowth** icon on the desktop and in the applications
-menu. On Ubuntu, if the desktop icon won't open, right-click it and choose
-**Allow Launching** once.
+1. When it asks for a password, type this computer's password and press
+   **Enter**. Nothing shows as you type: that's normal.
+2. It's done when it says **Undergrowth is installed**. Close the terminal.
 
-## Using it
+<img src="../images/install-linux-done.png" width="736" alt="The terminal at the end: making Undergrowth start with this computer, adding the icon, then Undergrowth is installed">
 
-Double-click **Undergrowth**. Undergrowth opens in the browser at
-**http://localhost:3001**.
+## <img src="../images/icons/computer.svg" width="32" align="absmiddle" alt=""> 3. Open Undergrowth
 
-Undergrowth runs in the background: it starts when the computer starts,
-without anyone logging in, and starts again by itself if it ever stops, after a
-power cut too. The icon only opens it. Everything is kept in the `Undergrowth`
-folder in your home folder.
+Double-click the **Undergrowth** icon on your desktop. Undergrowth opens in
+your browser.
 
-To look around, follow [A first look around](../learn/getting-started.md#a-first-look-around).
+**That's it.** Next, take
+[a first look around](../learn/getting-started.md#a-first-look-around).
 
-## Getting the newest version
+## Good to know
 
-Open the **Data** page. Under *Software* it shows this computer's version and
-the newest one it knows of, from your other Undergrowth computers or from the
-internet. Press **Update**. Undergrowth starts again by itself a moment later,
-and the version at the top of every screen has gone up. Your records stay as
-they are, and **Undo update** goes back if the new version gives trouble.
+- **It runs by itself:** it starts with the computer, even with nobody logged
+  in, and again after a power cut. The icon only opens it.
+- **Your records** are kept in the `Undergrowth` folder in your home folder.
+- **Updates:** open **Data** and press **Update**. **Undo update** goes back if
+  the new version gives trouble. See [Updates](updates.md).
 
-## What it set up
+### Sharing with a phone or another computer
 
-- The `Undergrowth` folder in your home folder, with the version that runs and
-  your records.
-- A service, `undergrowth`, that runs Undergrowth as you from the moment the
-  computer starts. What it says is in `journalctl -u undergrowth`.
-- Permission to use USB boards such as an ESP32, and to listen for Bluetooth
-  thermometers.
-- BlueZ, Linux's Bluetooth service, switched on if it wasn't.
-- The Undergrowth icon, which opens it in the browser.
-
-## Sharing with a phone or another computer
-
-Undergrowth only answers this computer at first. To share with a phone or
-another computer on the same Wi-Fi, make a settings file:
+At first Undergrowth only answers this computer. To share on your Wi-Fi, run:
 
 ```bash
 mkdir -p ~/.config/undergrowth && printf 'UG_HOST=0.0.0.0\n' > ~/.config/undergrowth/settings
+sudo systemctl restart undergrowth
 ```
 
-Then restart Undergrowth with `sudo systemctl restart undergrowth`. The phone runs the
-[Undergrowth app](install-on-android.md), and the two are introduced from
-**Nodes → + Add Node**, which puts them in an authentication cluster
-together. Until then they share nothing. A web browser on another device can
+The phone runs the [Undergrowth app](install-on-android.md), and the two are
+introduced from **Nodes → + Add Node**. A web browser on another device can
 open this computer's map once it is
 [let in as a screen](../dashboard/sharing.md#letting-a-screen-in).
 [Setting up a greenhouse](../learn/setup-greenhouse.md#4-let-them-trust-each-other)
 goes through it.
 
-## If something goes wrong
+## Troubleshooting
+
+### <img src="../images/icons/terminal.svg" width="24" align="absmiddle" alt=""> Installing
 
 | What you see | What to do |
 |---|---|
+| `curl: command not found` | Run `sudo apt install -y curl`, then paste the line again. |
 | *Couldn't find the newest version on GitHub* | Check the computer is on the internet, then paste the line again. |
 | *The download didn't finish* | Paste the line again. |
 | *This bundle doesn't run on this computer* | It needs Linux from 2022 or newer, such as Ubuntu 22.04 or Mint 21. |
-| *Undergrowth is already installed … Setting it up again* | That's fine: it sets the installed version up again and downloads nothing. Updates are on the Data page. |
-| The Undergrowth icon opens a text file instead | Right-click it, choose **Allow Launching** (Ubuntu) or **Properties → Permissions → Allow executing** (Mint). |
+| *Undergrowth is already installed … Setting it up again* | That's fine: it downloads nothing. Updates are on the Data page. |
+
+### <img src="../images/icons/computer.svg" width="24" align="absmiddle" alt=""> Opening Undergrowth
+
+| What you see | What to do |
+|---|---|
+| The icon won't open, or opens a text file | Right-click it and choose **Allow Launching** (Ubuntu) or **Properties → Permissions → Allow executing** (Mint). |
 | The browser says it can't connect | Give it a minute after the computer starts. If it still can't, `journalctl -u undergrowth -n 50` says why. |
 
-If none of these fit, take a photo of the terminal window and send it to
-whoever set you up.
+Still stuck? Take a photo of the terminal and send it to whoever set you up.
 
-## Installed before it started by itself?
+<details>
+<summary>What it set up</summary>
 
-Undergrowth 3.11.2 and earlier only ran while its terminal window was open.
-After updating from the Data page to 3.11.3 or newer, paste the line from
-[Installing](#installing) once more. It downloads nothing: it sets the
-installed version up again, so Undergrowth starts with the computer from then
-on.
+- The `Undergrowth` folder in your home folder, with the version that runs and
+  your records.
+- A service, `undergrowth`, that runs Undergrowth as you from the moment the
+  computer starts. What it says is in `journalctl -u undergrowth`.
+- Permission to use USB boards, such as an ESP32, and to listen for Bluetooth
+  sensors.
+- BlueZ, Linux's Bluetooth service, switched on if it wasn't.
+- The Undergrowth icon, which opens it in the browser.
+</details>
 
-## Installed before December 2026?
+<details>
+<summary>Installed an older version?</summary>
 
-Earlier, this page copied Undergrowth's code into an `undergrowth` folder
-(small *u*) and needed a GitHub account. That copy doesn't update from the
-Data page. Install again with the line above: the new one goes in `Undergrowth` (capital
-*U*), beside the old one, and starts with no records. Run only one at a time.
+**3.11.2 or earlier** only ran while its terminal window was open. Update from
+the Data page to 3.11.3 or newer, then paste the line from step 1 once more. It
+downloads nothing: it sets the installed version up again, so Undergrowth
+starts with the computer from then on.
+
+**Before December 2026**, this page copied Undergrowth's code into an
+`undergrowth` folder (small *u*) and needed a GitHub account. That copy doesn't
+update from the Data page. Install again with the line in step 1: the new one
+goes in `Undergrowth` (capital *U*), beside the old one, and starts with no
+records. Run only one at a time.
+</details>

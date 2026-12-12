@@ -140,7 +140,7 @@ records, and computers you introduce to each other share them.
 | On | How |
 |---|---|
 | A Linux computer (Ubuntu, Mint) | [Installing on Linux](install/install-on-linux.md): paste one line |
-| A Windows computer | [Installing on Windows](install/install-on-windows.md): download one file and unpack it |
+| A Windows computer | [Installing on Windows](install/install-on-windows.md): paste one line |
 | An Android phone or tablet | [Installing on Android](install/install-on-android.md): download the app |
 | A Raspberry Pi | [Installing on a Raspberry Pi](install/install-on-raspberry-pi.md): write the card, set it up from a phone |
 
@@ -187,7 +187,7 @@ The top bar has **Nodes**, **Clusters** and **Missions**, then the other pages
 | Page | What it covers |
 |---|---|
 | [Installing on Linux](install/install-on-linux.md) | Paste one line; it starts with the computer |
-| [Installing on Windows](install/install-on-windows.md) | Download one file and unpack it |
+| [Installing on Windows](install/install-on-windows.md) | Paste one line, then double-click its icon |
 | [Installing on a Raspberry Pi](install/install-on-raspberry-pi.md) | Write the card, set it up from a phone; the Pi needs no internet |
 | [Installing on Android](install/install-on-android.md) | Download the app |
 | [Updates](install/updates.md) | How a new version reaches each computer, Update and Undo, and why only signed versions are taken |

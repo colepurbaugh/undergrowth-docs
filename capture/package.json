@@ -9,7 +9,8 @@
     "capture-charts": "node capture.mjs charts",
     "capture-pages": "node capture.mjs pages",
     "capture-three-ideas": "node three-ideas.mjs",
-    "capture-tiles": "node tiles.mjs"
+    "capture-tiles": "node tiles.mjs",
+    "capture-install": "node install-pictures.mjs"
   },
   "devDependencies": {
     "gifenc": "1.0.3",

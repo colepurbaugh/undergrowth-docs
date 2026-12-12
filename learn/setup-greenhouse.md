@@ -343,8 +343,8 @@ as problems.
 | Nothing after a power cut | `systemctl --user status undergrowth`, and check the BIOS setting in [Starting with the computer](#starting-with-the-computer). |
 | An alert that won't go away | It's waiting for someone to press **Acknowledge**, even if the problem fixed itself. |
 
-Also see the problem tables on [Installing on Linux](../install/install-on-linux.md#if-something-goes-wrong)
-and [Installing on Android](../install/install-on-android.md#if-something-goes-wrong).
+Also see the problem tables on [Installing on Linux](../install/install-on-linux.md#troubleshooting)
+and [Installing on Android](../install/install-on-android.md#troubleshooting).
 
 ## Not built yet
 

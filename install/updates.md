@@ -56,7 +56,7 @@ says when it last looked and what it found.
 The Data page lists these, with their versions, but can't update them yet:
 
 - **The Android app.** Download the newest app and install it over the old one:
-  see [Installing on Android](install-on-android.md#getting-the-newest-version).
+  see [Installing on Android](install-on-android.md#good-to-know).
 - **ESP32 boards** (Undergrowth Lite).
 - **Computers on a version from before updates** (3.10 and earlier). Install
   the newest version on them once, the same way as on a new computer, and they

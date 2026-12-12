@@ -7,7 +7,7 @@ Putting Undergrowth on a computer, phone or Pi, and updating it.
 | Page | What it covers |
 |---|---|
 | [Installing on Linux](install-on-linux.md) | Paste one line; it starts with the computer |
-| [Installing on Windows](install-on-windows.md) | Download one file and unpack it |
+| [Installing on Windows](install-on-windows.md) | Paste one line, then double-click its icon |
 | [Installing on a Raspberry Pi](install-on-raspberry-pi.md) | Write the card, set it up from a phone; the Pi needs no internet |
 | [Installing on Android](install-on-android.md) | Download the app |
 | [Updates](updates.md) | How a new version reaches each computer, Update and Undo, and why only signed versions are taken |
