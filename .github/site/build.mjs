@@ -8,7 +8,7 @@
 // What it does to each page:
 // - the side menu comes from the front page's three tables, in their order
 // - GitHub's > [!TIP] boxes become coloured boxes
-// - a table of icons beside text becomes cards (steps become step cards)
+// - a table of icons beside text becomes cards; numbered steps become a numbered line
 // - "← Guide" at the top becomes the back link, "That's it." a green box
 // - links to .md pages go to their .html page, other files to GitHub
 // - headings get GitHub's own anchors, so links like #troubleshooting work
@@ -189,12 +189,13 @@ function render(md) {
     }
     const steps = pairs.every(p => /^<b>\d+ · /.test(p.body))
     if (steps) {
-      return `<div class="steps" style="--n:${pairs.length}">${pairs.map(p => {
+      return `<ol class="steps" style="--n:${pairs.length}">${pairs.map(p => {
         const [, n, name, sub] = p.body.match(/^<b>(\d+) · ([\s\S]*?)<\/b>(?:<br>)?([\s\S]*)$/)
         const target = headings.find(h => h.text.replace(/^\s+/, '').toLowerCase() === `${n}. ${textOf(name)}`.toLowerCase())
         const tag = target ? `a href="#${target.id}"` : 'div'
-        return `<${tag} class="step"><span class="n">${n}</span><img src="${p.src}" alt="" width="40" height="40"><span class="t"><b>${name}</b><span>${sub}</span></span></${tag.split(' ')[0]}>`
-      }).join('')}</div>`
+        const ic = p.src.match(/([a-z-]+)\.svg$/)?.[1]
+        return `<li><${tag} class="step"><span class="n">${n}</span><span class="t"><b>${ICONS[ic] ? icon(ic) : ''}${name}</b><span>${sub}</span></span></${tag.split(' ')[0]}></li>`
+      }).join('')}</ol>`
     }
     return `<div class="cards">${pairs.map(p => {
       const [, name, sub] = p.body.match(/^<b>([\s\S]*?)<\/b>(?:<br>)?([\s\S]*)$/) ?? [, '', p.body]
