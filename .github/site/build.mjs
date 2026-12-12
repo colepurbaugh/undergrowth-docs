@@ -189,7 +189,7 @@ function render(md) {
     }
     const steps = pairs.every(p => /^<b>\d+ · /.test(p.body))
     if (steps) {
-      return `<div class="steps">${pairs.map(p => {
+      return `<div class="steps" style="--n:${pairs.length}">${pairs.map(p => {
         const [, n, name, sub] = p.body.match(/^<b>(\d+) · ([\s\S]*?)<\/b>(?:<br>)?([\s\S]*)$/)
         const target = headings.find(h => h.text.replace(/^\s+/, '').toLowerCase() === `${n}. ${textOf(name)}`.toLowerCase())
         const tag = target ? `a href="#${target.id}"` : 'div'
