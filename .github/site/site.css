@@ -170,6 +170,7 @@ details .in strong, details .in code { color: var(--text); }
   .side .results { position: static; width: auto; margin-top: 6px; box-shadow: none; }
   .gh span, .brand small { display: none; }
   .gh { margin-left: auto; }
+  .gh + .gh { margin-left: 0; }
   main { padding: 20px 18px 60px; }
   h1 { font-size: 28px; }
   .cards { grid-template-columns: 1fr; }

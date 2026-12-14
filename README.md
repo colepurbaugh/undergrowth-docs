@@ -137,6 +137,9 @@ None of it needs a map. Undergrowth opens on its list of
 It's free to download, and needs no account. Each computer keeps its own
 records, and computers you introduce to each other share them.
 
+To look around first, the [live demo](https://colepurbaugh.github.io/undergrowth-demo/)
+runs Undergrowth in your browser, with a greenhouse of made-up gear to set up.
+
 | On | How |
 |---|---|
 | A Linux computer (Ubuntu, Mint) | [Installing on Linux](install/install-on-linux.md): paste one line |

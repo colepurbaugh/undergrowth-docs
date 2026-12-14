@@ -236,6 +236,8 @@ function render(md) {
 }
 
 // ---- the page around it ----
+// Undergrowth running in the browser, with made-up gear (the undergrowth-demo repository).
+const DEMO = 'https://colepurbaugh.github.io/undergrowth-demo/'
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function page(p) {
@@ -269,6 +271,7 @@ function page(p) {
   <a class="brand" href="${link('README.md')}">${LOGO}Undergrowth <small>Guide</small></a>
   ${version ? `<a class="ver" href="${link('install/undergrowth-versions.md')}" title="The current version">${version}</a>` : ''}
   <div class="search"><label>${icon('search')}<input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"></label><div class="results" hidden></div></div>
+  <a class="gh" href="${DEMO}" rel="noopener">${icon('greenhouse')}<span>Live demo</span></a>
   <a class="gh" href="${REPO}" rel="noopener">${icon('share')}<span>GitHub</span></a>
 </header>
 <div class="wrap">
