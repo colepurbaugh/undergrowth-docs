@@ -100,29 +100,31 @@ records arrive.
 
 ## Adding a node
 
-**+ Add Node** starts by scanning: boards plugged in by USB or heard on Wi-Fi,
-Bluetooth sensors in range, and devices heard by a radio stick, in one list,
-each with **Add**. Only what isn't added yet is listed.
+**+ Add Node** starts with **Found nearby**: boards plugged in by USB or heard
+on Wi-Fi, Bluetooth sensors and plugs in range, and devices heard by a radio
+stick, in one list, each with **Add**. Only what isn't added yet is listed.
 
 Beside each name are the ways to reach it: a USB, Wi-Fi or Bluetooth icon, or
 a short name such as I2C where there's no icon. Green means it's used, grey
 means it isn't. When there's a choice, press an icon to use it (it turns
 green) or press it again to stop.
 
-Below the scan, **Adding nodes to Undergrowth** lists the hardware Undergrowth
-knows, each with the steps that make it show up in the scan by itself:
+Below it, **Hook up something new** lists the hardware Undergrowth knows, each
+with the steps that make it show up under **Found nearby** by itself:
 
 - a **Raspberry Pi**, from a blank memory card;
 - **another Undergrowth computer**;
 - an **Undergrowth Micro board**;
 - a **USB webcam**;
-- a **Govee Bluetooth thermometer** and a **GoveeLife pool thermometer**;
+- a **Govee Bluetooth thermometer**, a **SwitchBot Bluetooth thermometer** and
+  a **GoveeLife pool thermometer**;
 - a **radio stick (RTL-SDR)**, which hears pool floats and other sensors on
   their own radio, with no gateway;
 - a **Zigbee stick**;
 - a **USB relay**, which switches one thing on and off;
 - a **Wi-Fi smart plug (Tuya)**, switched over your own Wi-Fi. Tuya's app is
-  needed once, to read its key, and never after.
+  needed once, to read its key, and never after;
+- a **SwitchBot Bluetooth plug**, switched over Bluetooth, with no app at all.
 
 Anything else can be added with just a name, and described by editing it. On
 the map, right-clicking a spot adds a node there, with its coordinates already
@@ -138,6 +140,11 @@ humidity and battery already on its display, wired to this computer over
 Bluetooth. Its readings are recorded whenever this computer hears it. Which
 sensors and computers work is on
 [Hardware compatibility](../install/hardware-compatibility.md#bluetooth-sensors).
+
+A SwitchBot Plug Mini shows up the same way, saying whether it's on and how
+many watts it's passing. **Add** makes it a switch: its display has **Switch
+on**, **Power** and **In range**, and missions can switch it like any other
+control. See [Switches](../install/hardware-compatibility.md#switches).
 
 ## The editor
 

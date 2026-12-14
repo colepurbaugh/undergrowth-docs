@@ -51,6 +51,8 @@ Undergrowth isn't in the Play Store yet, so Android asks you to allow it once.
    it puts the phone on the map.
 3. For **notifications** (Android 13 and newer), tap **Allow**. That's how it
    keeps running with the screen off.
+4. For **nearby devices** (Android 12 and newer), tap **Allow**. That's how it
+   hears Bluetooth thermometers and switches Bluetooth plugs.
 
 <img src="../images/install-android-phones.png" width="754" alt="Three phone screens: 1, Allow from this source turned on; 2, Install Undergrowth, tap Install; 3, location, Precise and While using the app">
 
@@ -93,6 +95,7 @@ arrow on the map pointing where it faces. Next, take
 | The phone isn't on the map | **Settings → Apps → Undergrowth → Permissions → Location**: choose **Allow only while using the app** and **Use precise location**. Then go outside, or near a window. |
 | The arrow points the wrong way | Wave the phone in a figure 8 to settle its compass. |
 | Undergrowth stops on its own | **Settings → Apps → Undergrowth → Battery**: choose **Unrestricted**. |
+| **+ Add Node** says Undergrowth isn't allowed to find nearby devices | **Settings → Apps → Undergrowth → Permissions → Nearby devices**: **Allow**. On Android 11 and older, it's **Location** instead. |
 | The screen is blank after opening | Wait a few seconds: the first start after installing or updating takes longest. If it stays blank, tap **Stop** in the notification and open it again. |
 
 Still stuck? Take a screenshot and send it to whoever set you up.

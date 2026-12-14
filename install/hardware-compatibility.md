@@ -18,11 +18,11 @@ reports. See [Undergrowth versions](undergrowth-versions.md) for the editions.
 
 | Computer | Status | Notes |
 |---|---|---|
-| Windows 10 PC | Tested | Where Undergrowth is built. Hears Bluetooth sensors by itself. See [Installing on Windows](install-on-windows.md). |
+| Windows 10 PC | Tested | Where Undergrowth is built. Hears Bluetooth sensors and switches Bluetooth plugs by itself. See [Installing on Windows](install-on-windows.md). |
 | Linux Mint | Tested | On two computers, installed by following [Installing on Linux](install-on-linux.md). One has been updated from the Data page. |
 | Ubuntu, and other Linux computers like it | Should work | The same steps as Linux Mint. |
 | Windows 11 PC | Should work | |
-| Raspberry Pi 4 | Tested | A computer of its own for a shed, a greenhouse or a boat, with its own records and radios. Its memory card is written from one file and set up from a phone ([Installing on a Raspberry Pi](install-on-raspberry-pi.md)), and it updates from the Data page. Needs a proper power supply: the official 5 V 3 A one, or a USB-C PD adapter. |
+| Raspberry Pi 4 | Tested | A computer of its own for a shed, a greenhouse or a boat, with its own records and radios. Its memory card is written from one file and set up from a phone ([Installing on a Raspberry Pi](install-on-raspberry-pi.md)), and it updates from the Data page. Needs a proper power supply: the official 5 V 3 A one, or a USB-C PD adapter. Its own Bluetooth hears sensors, but shares its radio with 2.4 GHz Wi-Fi: to switch a Bluetooth plug it needs 5 GHz Wi-Fi, a network cable or a USB Bluetooth adapter (see [Switches](#switches)). |
 | Raspberry Pi Zero 2 W | Tested | The same card. Small and slow: fine for a few sensors and a radio stick. |
 | Raspberry Pi 5, Pi 3 | Should work | The same card. A Pi 3 has the same processor as a Zero 2 W. An older Pi 2 or Pi 1 won't: it can't run the card's 64-bit system, and has no Wi-Fi to be set up with. |
 | Mac | Not tried | |
@@ -35,7 +35,8 @@ its web browser, once it is [let in](../dashboard/sharing.md#letting-a-screen-in
 
 | Phone or tablet | Status | Notes |
 |---|---|---|
-| Google Pixel 2 (Android 11) | Tested | The Undergrowth app, installed by following [Installing on Android](install-on-android.md). Its GPS places it on the map, and its compass points its arrow to true north. |
+| Google Pixel 2 (Android 11) | Tested | The Undergrowth app, installed by following [Installing on Android](install-on-android.md). Its GPS places it on the map, and its compass points its arrow to true north. It switches a Bluetooth plug. |
+| MT09 tablet (Android 13) | Tested | The same app. Hears Bluetooth thermometers and switches a Bluetooth plug. |
 | Other Android phones and tablets, Android 8 or newer | Should work | The same app. |
 | iPhone and iPad | Planned | Until then, they work as a screen for another Undergrowth computer, in Safari. |
 
@@ -102,7 +103,7 @@ wrong.
 
 | | Sensor | Reads | Status |
 |---|---|---|---|
-| <img src="../images/hardware/govee-h5075.png" width="80" alt="Govee H5075 thermometer"> | Govee H5075 thermometer | Temperature, humidity, battery | **Tested** on a Windows PC, and heard by an Android tablet through the app. **Should work** on Linux: built, not tried on a real sensor yet. **Planned** for ESP32-S3 boards. |
+| <img src="../images/hardware/govee-h5075.png" width="80" alt="Govee H5075 thermometer"> | Govee H5075 thermometer | Temperature, humidity, battery | **Tested** on a Windows PC and a Raspberry Pi 4, and heard by an Android tablet through the app. **Should work** on other Linux computers. **Planned** for ESP32-S3 boards. |
 | | Govee H5072 thermometer | Temperature, humidity, battery | **Should work** on a Windows PC, Linux or Android: it broadcasts the same way as the H5075. |
 | | SwitchBot Outdoor Meter | Temperature, humidity, battery | **Tested** on a Windows PC, and heard by an Android tablet. **Should work** on Linux. Don't set it up in SwitchBot's app: it broadcasts from the moment its batteries go in. It sends a reading every few seconds, sometimes with gaps of 20 seconds. |
 | | SwitchBot Meter and Meter Plus | Temperature, humidity, battery | **Should work**: they broadcast the same way as the Outdoor Meter. |
@@ -118,6 +119,9 @@ says so.
 A Linux computer listens through BlueZ, Linux's own Bluetooth service, which
 [Installing on Linux](install-on-linux.md) sets up. If **+ Add Node** says
 something is wrong with Bluetooth, it also says what to type to fix it.
+
+A phone or tablet listens through the Undergrowth app. On Android 12 and newer
+it asks to find **Nearby devices** when it first opens: tap **Allow**.
 
 ## Pool floats through their gateway
 

@@ -161,7 +161,7 @@ The guide is in three folders: [learn](learn), [dashboard](dashboard) and
 | [Getting started](learn/getting-started.md) | A first look around |
 | [Fundamental logic](learn/fundamental-logic.md) | The rules every feature has to fit: nodes, clusters, missions with priorities, commands, displays |
 | [Walkthroughs](learn/walkthroughs.md) | Building a boat and a crab tank from scratch, step by step |
-| [Setting up a greenhouse](learn/setup-greenhouse.md) | For installers: a Linux computer, two Bluetooth thermometers in two grow rooms, alerts, and an Android tablet as the screen |
+| [Setting up a greenhouse](learn/setup-greenhouse.md) | For installers: a Linux computer, two Bluetooth thermometers in two grow rooms, a Bluetooth plug, alerts, and an Android tablet as the screen |
 
 ### The dashboard, page by page
 

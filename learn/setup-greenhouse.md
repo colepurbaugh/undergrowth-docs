@@ -4,8 +4,8 @@
 
 This page is for the people installing Undergrowth at a greenhouse. It sets
 up one small example: a Linux computer that stays on, an Android tablet as the
-screen people look at, and two Bluetooth thermometers watching two grow rooms.
-It takes an afternoon.
+screen people look at, two Bluetooth thermometers watching two grow rooms and,
+if you bring one, a Bluetooth plug for a heater or fan. It takes an afternoon.
 
 The names on this page (*Greenhouse PC*, *Greenhouse tablet*, *Greenhouse
 crew*, *Grow room 1*, *Grow room 2*) are examples. Use whatever the grower
@@ -27,13 +27,12 @@ step could be simpler, write it down: see
 
 ## Before you go
 
-> **Try the computer on the bench first.** Hearing Govee thermometers on
-> **Linux** is built, but marked *Should work* on
-> [Hardware compatibility](../install/hardware-compatibility.md#bluetooth-sensors): it
-> hasn't been tried with a real sensor yet. If you can, do steps 1 and 5 at
-> home with one thermometer and leave it overnight, to check readings keep
-> arriving. The tablet can't hear the thermometers itself; the computer does
-> the listening.
+> **Try the computer on the bench first.** If you can, do steps 1 and 5 at
+> home with one thermometer (and the plug) and leave it overnight, to check
+> readings keep arriving. What has been tried where is on
+> [Hardware compatibility](../install/hardware-compatibility.md#bluetooth-sensors).
+> The tablet can hear thermometers too, but here the computer does the
+> listening, because it stays on.
 
 ## What to bring
 
@@ -41,9 +40,10 @@ step could be simpler, write it down: see
 |---|---|
 | A Linux computer, such as a small PC like an Intel NUC, with Linux Mint | It needs **Bluetooth**, a power socket, and internet. It stays on. |
 | An Android tablet, Android 8 or newer | See [Installing on Android](../install/install-on-android.md#what-you-need). |
-| Two Govee H5075 thermometers | One per grow room. Fresh AAA batteries, and spares. |
+| Two Bluetooth thermometers: Govee H5075 or SwitchBot Outdoor Meter | One per grow room. Fresh batteries, and spares. Don't set them up in their makers' apps. |
+| A SwitchBot Plug Mini (US), if you want to switch something | For a heater, fan or light. Don't set it up in SwitchBot's app. |
 | The greenhouse's Wi-Fi name and password | The computer and tablet must be on the same Wi-Fi. |
-| A trusted thermometer | To check the Govees read about right. |
+| A trusted thermometer | To check the Bluetooth thermometers read about right. |
 
 Agree with the grower before the visit:
 
@@ -60,62 +60,41 @@ Agree with the grower before the visit:
    a metal cabinet or a fan motor.
 2. Join it to the greenhouse Wi-Fi, or plug in a network cable.
 3. Follow [Installing on Linux](../install/install-on-linux.md) from the start, up to
-   **Undergrowth is installed**.
+   **Undergrowth is installed**. It also makes Undergrowth start with the
+   computer, even with nobody logged in.
 4. Let the tablet reach it. In a terminal:
 
    ```bash
    mkdir -p ~/.config/undergrowth && printf 'UG_HOST=0.0.0.0\n' > ~/.config/undergrowth/settings
+   sudo systemctl restart undergrowth
    ```
 
-5. **Log out and back in once**, so the permission to use Bluetooth takes
-   effect.
-6. Once Undergrowth is open (after the next part), name it: **⚙ → Configure
-   This Node**, **Map Name** *Greenhouse PC*.
+5. Double-click **Undergrowth** to open it, and name it: **⚙ → Edit this
+   node**, *Greenhouse PC*.
 
-### Starting with the computer
+> [!WARNING]
+> **Set up from an older copy of this page?** It had you make a service of
+> your own, which now starts a second Undergrowth beside the installer's.
+> Take it away with:
+>
+> ```bash
+> systemctl --user disable --now undergrowth; rm -f ~/.config/systemd/user/undergrowth.service
+> sudo systemctl restart undergrowth
+> ```
 
-Undergrowth only watches while it's running, so it runs as a service: it
-starts when the computer starts, with nobody logged in, and starts again by
-itself if it stops. If Undergrowth is open in a terminal window, close that
-window first. Then paste this whole block into a terminal:
+### Staying on
 
-```bash
-mkdir -p ~/.config/systemd/user
-cat > ~/.config/systemd/user/undergrowth.service <<'EOF'
-[Unit]
-Description=Undergrowth
-
-[Service]
-ExecStart=/bin/bash %h/Undergrowth/start.sh
-Restart=on-failure
-RestartSec=10
-
-[Install]
-WantedBy=default.target
-EOF
-systemctl --user daemon-reload
-systemctl --user enable --now undergrowth
-sudo loginctl enable-linger $USER
-```
-
-The last line asks for the computer's password. It lets the service run
-before anyone logs in.
-
-- The **Undergrowth** icon now just opens Undergrowth in the browser.
-- To see what it's doing: `journalctl --user -u undergrowth -f` (Ctrl + C to
-  stop watching).
-- To stop or start it by hand: `systemctl --user stop undergrowth`, or
-  `start`.
-
-Also in **System Settings → Power Management**: *Suspend when inactive*
-**Never**, on AC power. And in the computer's BIOS (press **F2** while it
-starts, on a NUC): *After Power Failure* → **Power On**.
-
-Double-click **Undergrowth** to open it, and name the computer as in
-step 6 above.
+Undergrowth only watches while the computer is on. In **System Settings →
+Power Management**: *Suspend when inactive* **Never**, on AC power. And in the
+computer's BIOS (press **F2** while it starts, on a NUC): *After Power Failure*
+→ **Power On**.
 
 Test it: pull the power cord, plug it back in, and don't touch anything. After
 a minute or two, Undergrowth should open from the **Undergrowth** icon.
+
+- To see what it's doing: `journalctl -u undergrowth -f` (Ctrl + C to stop
+  watching).
+- To stop or start it by hand: `sudo systemctl stop undergrowth`, or `start`.
 
 ### Bluetooth
 
@@ -133,7 +112,7 @@ a USB Bluetooth adapter.
 
 1. Join the tablet to the same Wi-Fi as the computer.
 2. Follow [Installing on Android](../install/install-on-android.md).
-3. Name it: **⚙ → Configure This Node**, **Map Name** *Greenhouse tablet*.
+3. Name it: **⚙ → Edit this node**, *Greenhouse tablet*.
 4. Android **Settings → Apps → Undergrowth → Battery**: **Unrestricted**.
    Keep the tablet plugged in.
 
@@ -154,7 +133,7 @@ Nodes share only with nodes in an **authentication cluster** with them.
 
 On the computer:
 
-1. Open **Nodes → + Add Node**. Under **Scanning…**, *Greenhouse tablet*
+1. Open **Nodes → + Add Node**. Under **Found nearby**, *Greenhouse tablet*
    shows up within a few seconds, found on Wi-Fi. (The app has to be open on
    the tablet.)
 2. Press its **Wi-Fi** icon, so it's chosen, then **Add**.
@@ -189,9 +168,9 @@ its two members.
 
 Do one thermometer at a time, on the computer, so you know which is which.
 
-1. Put the batteries in the first Govee. Its screen comes on.
+1. Put the batteries in the first thermometer.
 2. Hold it next to the computer. On **Nodes → + Add Node**, it shows up under
-   **Scanning…** within a minute, with a reading.
+   **Found nearby** within a minute, with a reading.
 3. Check the reading against your trusted thermometer. A degree or two out is
    normal for these; much more, and use a spare.
 4. Name it *Grow room 1 thermometer* and press **Add**. It's now a node:
@@ -207,14 +186,32 @@ On the tablet, both thermometers appear too, greyed out: they're copies,
 because the computer owns them. To change them, use the computer. See
 [Who can change what](../dashboard/sharing.md#who-can-change-what).
 
+### A plug, if you brought one
+
+1. Plug the SwitchBot Plug Mini in within a few meters of the computer, with a
+   lamp in it to start with.
+2. On **Nodes → + Add Node**, it shows up under **Found nearby** as *SwitchBot
+   Plug Mini*, saying whether it's on and how many watts it's passing.
+3. Name it for what it will switch, such as *Grow room 1 heater*, and press
+   **Add**.
+4. Open it. Press **Switch on** to turn the lamp off and on: the plug confirms
+   each in a second or two. **Power** follows about 15 seconds later.
+5. Then swap the lamp for the heater or fan.
+
+It has no password: anyone nearby with SwitchBot's app could switch it too. Use
+it for things that can safely be switched off, not for anything that must stay
+on. If the computer is a Raspberry Pi, read the Wi-Fi note on
+[Hardware compatibility](../install/hardware-compatibility.md#switches) first.
+
 ## 6. A quick graph
 
 Before putting the thermometers in the rooms, check readings arrive.
 
-1. On the computer, open **Reports**, press **+ New report** and call it
-   *Grow rooms*, covering the last 12 hours. Add a **Graph** tile.
-2. In the tile's Config, add both thermometers' **temperature** on the left
-   and **humidity** on the right (**+ Stack another reading**).
+1. On the computer, open **Reports**, press **+ Add report** and call it
+   *Grow rooms*, covering the last 12 hours. Click an empty space and choose
+   **Graph**.
+2. Pick the graph, then **Config**: add both thermometers' **temperature** on
+   the left and **humidity** on the right (**+ Stack another reading**).
 3. Dots appear every minute or so. Breathe on one thermometer: its humidity
    jumps.
 4. On the tablet, make the same report. The same dots should appear there,
@@ -232,18 +229,19 @@ Now place the thermometers:
 
 Now group the nodes. On the computer:
 
-1. **Clusters → + Add Cluster**: *Greenhouse*, type **greenhouse**. Put it on
-   the map where the greenhouse is.
-2. **+ Add Cluster** twice more: *Grow room 1* and *Grow room 2*, type
-   **room**. For the position, press **＋** and tick *Greenhouse*. Untick
-   **Show on Map**; the greenhouse stands for its rooms.
-3. **Edit / Membership** on *Greenhouse*, and tick both rooms.
-4. On **Nodes**, edit each thermometer: position from its room, **Show on
-   Map** unticked, and under **Belongs to Clusters** tick its room.
-5. On **Clusters**, press **▸** beside each room: its display already has a
-   tile for its thermometer's temperature, humidity and battery. Then **▸**
-   beside *Greenhouse*: it has a tile for each room, and **Its display** on
-   each opens that room's tiles, so one screen shows both.
+1. **Clusters → + Add cluster**: *Grow room 1*, with the tag **room**. Under
+   **+ Add members**, tick its thermometer (and its plug, if it has one). Turn
+   off **Shown on the map**: the greenhouse stands for its rooms. **Save
+   changes**.
+2. The same for *Grow room 2*.
+3. **+ Add cluster** once more: *Greenhouse*, with the tag **greenhouse**.
+   Under **Where it is**, put it where the greenhouse is. Under **+ Add
+   members**, tick both rooms. **Save changes**.
+4. On **Nodes**, open each thermometer, **Edit**, and turn off **Shown on the
+   map**.
+5. On **Clusters**, open each room: **Readings and controls** already has a
+   tile for its thermometer's temperature, humidity and battery. Then open
+   *Greenhouse*: it has a tile for each room, so one screen shows both.
 
 *Greenhouse* is an ordinary cluster: it says how things are arranged, and
 grants nothing. *Greenhouse crew* is the one that decides who sees what.
@@ -279,11 +277,11 @@ grower that.
 
 ## 9. A report that proves it works
 
-On the computer, open **Reports → + New report**, and call it *Greenhouse
-install check*. Set **Covers** to *today*. Then add tiles
+On the computer, open **Reports → + Add report**, and call it *Greenhouse
+install check*. Set **Covers** to *today*. Then add blocks
 ([Reports](../dashboard/reports.md#making-a-report)):
 
-| Tile | Set up | It shows |
+| Block | Set up | It shows |
 |---|---|---|
 | **Heading** | *Greenhouse install check, {date}* | |
 | **Table of readings** | Both rooms' temperature and humidity, with the limits from step 8 | Latest, lowest and highest, and time outside the limits |
@@ -293,7 +291,7 @@ install check*. Set **Covers** to *today*. Then add tiles
 | **Text** | The version at the top of each screen, computer and tablet | |
 | **Signature lines** | | Who installed it, and when |
 
-Save it as a PDF and leave a copy with the grower. Open it again tomorrow: the
+Print it, choose **Save as PDF**, and leave a copy with the grower. Open it again tomorrow: the
 graph should have no gaps overnight.
 
 ## Before you leave
@@ -310,8 +308,8 @@ graph should have no gaps overnight.
 
 ## Afterwards
 
-To update the computer, open **Data** on it (or on the tablet) and press
-**Update** under *Software*: see [Updates](../install/updates.md). The service keeps
+To update the computer, open **Data** on it (or on the tablet), press **Look
+now**, then **Update** under *Software*: see [Updates](../install/updates.md). The service keeps
 running, and Undergrowth starts again on the new version by itself. Then update
 the tablet's app the same way it was installed. Nothing needs to be set up
 again.
@@ -325,7 +323,7 @@ write down:
 - which step, and what you pressed;
 - what you expected, and what happened instead;
 - a photo or screenshot, and the version at the top of the screen;
-- on the computer, what `journalctl --user -u undergrowth -n 50` says.
+- on the computer, what `journalctl -u undergrowth -n 50` says.
 
 Send it to whoever set you up. Ideas for doing it differently are as welcome
 as problems.
@@ -334,13 +332,14 @@ as problems.
 
 | What you see | What to do |
 |---|---|
-| The tablet isn't under **Scanning…** on the computer | Is the app open on the tablet? Are both on the same Wi-Fi? |
+| The tablet isn't under **Found nearby** on the computer | Is the app open on the tablet? Are both on the same Wi-Fi? |
 | *It didn't go through* when adding the tablet | Try again, keeping both screens open until the number shows. |
 | The numbers don't match | Press **They don't match**. Something else answered: try again, and if it happens twice, write it down. |
-| **+ Add Node** says Bluetooth is off, or lists no thermometer | `bluetoothctl show`, as in step 1. Check the Govee's screen is on, and hold it next to the computer. |
-| The graph on the tablet stays empty | Is the tablet in *Greenhouse crew* (**⚙ → Authentication clusters**)? Is the settings file from step 1.4 there on the computer? |
+| **+ Add Node** says Bluetooth is off, or lists no thermometer | `bluetoothctl show`, as in step 1. Check the thermometer's batteries, and hold it next to the computer. |
+| The plug doesn't switch, or **Switch on** isn't confirmed | Move it closer to the computer. Check it isn't set up in SwitchBot's app on someone's phone. |
+| The graph on the tablet stays empty | Is the tablet in *Greenhouse crew* (**⚙ → Authentication clusters**)? Did the computer get the settings line from step 1? |
 | A room's readings keep going old | Out of range. Move the computer or the thermometer closer, and check the battery. |
-| Nothing after a power cut | `systemctl --user status undergrowth`, and check the BIOS setting in [Starting with the computer](#starting-with-the-computer). |
+| Nothing after a power cut | `systemctl status undergrowth`, and check the BIOS setting in [Staying on](#staying-on). |
 | An alert that won't go away | It's waiting for someone to press **Acknowledge**, even if the problem fixed itself. |
 
 Also see the problem tables on [Installing on Linux](../install/install-on-linux.md#troubleshooting)
@@ -348,7 +347,4 @@ and [Installing on Android](../install/install-on-android.md#troubleshooting).
 
 ## Not built yet
 
-- Hearing the thermometers on the tablet. The computer does the listening.
 - Texting or emailing someone when an alert comes up.
-- The service set up by the installer. For now it's the block in
-  [Starting with the computer](#starting-with-the-computer).
