@@ -46,6 +46,10 @@ New in 3.12 (3.12.0 and 3.12.1 on 8 December, 3.12.2 on 9 December, 3.12.3 on 10
   page has an **Open** button: the phone that set it up comes straight in,
   without typing the setup code. The setup Wi-Fi turns itself off once Open
   is used, or after 10 minutes. (3.12.3)
+- **SwitchBot over Bluetooth.** The SwitchBot Outdoor Meter, Meter and Meter
+  Plus are read like the Govee thermometers, and the SwitchBot Plug Mini (US)
+  is a switch with a live power reading. No SwitchBot app or account. See
+  [Hardware](hardware-compatibility.md). (3.12.4)
 - **Phones and tablets** use their own camera and microphone as part of their
   node, and hear Bluetooth sensors through the app. See
   [Installing on Android](install-on-android.md).

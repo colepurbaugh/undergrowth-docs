@@ -102,8 +102,13 @@ wrong.
 
 | | Sensor | Reads | Status |
 |---|---|---|---|
-| <img src="../images/hardware/govee-h5075.png" width="80" alt="Govee H5075 thermometer"> | Govee H5075 thermometer | Temperature, humidity, battery | **Tested** on a Windows PC. **Should work** on Linux: built, not tried on a real sensor yet. **Planned** for Android phones and ESP32-S3 boards. |
-| | Govee H5072 thermometer | Temperature, humidity, battery | **Should work** on a Windows PC or Linux: it broadcasts the same way as the H5075. |
+| <img src="../images/hardware/govee-h5075.png" width="80" alt="Govee H5075 thermometer"> | Govee H5075 thermometer | Temperature, humidity, battery | **Tested** on a Windows PC, and heard by an Android tablet through the app. **Should work** on Linux: built, not tried on a real sensor yet. **Planned** for ESP32-S3 boards. |
+| | Govee H5072 thermometer | Temperature, humidity, battery | **Should work** on a Windows PC, Linux or Android: it broadcasts the same way as the H5075. |
+| | SwitchBot Outdoor Meter | Temperature, humidity, battery | **Tested** on a Windows PC, and heard by an Android tablet. **Should work** on Linux. Don't set it up in SwitchBot's app: it broadcasts from the moment its batteries go in. It sends a reading every few seconds, sometimes with gaps of 20 seconds. |
+| | SwitchBot Meter and Meter Plus | Temperature, humidity, battery | **Should work**: they broadcast the same way as the Outdoor Meter. |
+
+A SwitchBot Bluetooth plug shows up here too, and becomes a switch: see
+[Switches](#switches).
 
 A Windows PC listens with its own Bluetooth. The first time Undergrowth
 starts, it builds a small listener with a tool that comes with Windows, so
@@ -189,3 +194,5 @@ Each one is a node with an on/off control that missions and people can use.
 | | LCUS-1 USB relay (one relay, CH340 chip) | **Tested** on a Windows PC | Plugged in by USB. Nothing is sent to it until you say in **+ Add Node** that it's a relay, because the same chip is in many other gadgets. It can't report whether it's on, and has no serial number, so it's known by the USB socket it's in: keep it in the same one. |
 | | Gosund WP3 Wi-Fi plug (Tuya inside) | **Tested** on a Windows PC, with three plugs | Switched over your own Wi-Fi, with no app or cloud once it's set up. Setting one up needs Tuya's Smart Life app and a free Tuya developer account once, to read the plug's key: **+ Add Node** goes through it step by step. Close Smart Life on the phone before adding a plug, or it keeps the plug to itself. |
 | | Other Tuya Wi-Fi plugs | Should work | The same way, if they use Tuya's protocol 3.3. |
+| | SwitchBot Plug Mini (US), model W1901400 | **Tested** on a Windows PC, an Android phone and an Android tablet. On a Raspberry Pi 4 it was tried outside Undergrowth, the same way: see the note about Wi-Fi. | Switched over Bluetooth, and shows how much power what's plugged into it is drawing. No app, account or key: don't set it up in SwitchBot's app. Keep it within a few meters of the computer. It has no password, so anyone nearby with SwitchBot's app could switch it too: use it for lamps and the like, not for anything that must stay on. The power reading catches up about 15 seconds after switching. From a phone or tablet, switching takes a few seconds. **On a Raspberry Pi**, its own Bluetooth shares its radio with Wi-Fi: on 2.4 GHz Wi-Fi most switches fail, but with 5 GHz Wi-Fi, a network cable or a USB Bluetooth adapter it works (every switch got through with the Pi's Wi-Fi off). |
+| | SwitchBot Plug Mini (US), model W1901401 | Should work | The same way. The European Plug Mini needs a key from a SwitchBot account and doesn't work. |
