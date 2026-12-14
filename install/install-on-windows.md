@@ -45,7 +45,7 @@ in it, and unpack the file (with the version number of the one you
 downloaded):
 
 ```
-tar -xzf "%USERPROFILE%\Downloads\undergrowth-3.12.3-win-x64.tar.gz"
+tar -xzf "%USERPROFILE%\Downloads\undergrowth-3.12.4-win-x64.tar.gz"
 ```
 
 Open the folder it made and double-click **Start Undergrowth.cmd**. After
